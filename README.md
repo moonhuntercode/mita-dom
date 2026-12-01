@@ -1,10 +1,15 @@
-# MitaDOM v2.8.0 🚀
+# MitaDOM v2.9.0 🚀
 
-MitaDOM es una librería hiper-ligera, sin dependencias de runtime, para crear **Web Components Nativos** usando JavaScript puro (Vanilla JS) con reactividad granular por Signals, ciclo de vida completo en español (`MitaElement`), Async Graph estilo Solid 2.0 (`crearMemoAsincrono`, `crearFuncionServidorEnVivo`), `linkedSignal`, `sinRastrear`, protección de memoria estilo Rust (`rustGuard`), estrategias universales en 1 línea (`CSR`/`SSR`/`SSG`/`Hybrid`/`Resumable`), `@defer`, `Signal Forms`, Subpath Exports, Agent Repair Guide (`skills/`) y CLI (`npx mita`).
+MitaDOM es una librería hiper-ligera, sin dependencias de runtime, para crear **Web Components Nativos** usando JavaScript puro (Vanilla JS) con reactividad granular por Signals, ciclo de vida completo en español (`MitaElement`), **Data Router Maduro** (`mita-dom/router`: nested routes, `loader`/`action`/`fetcher`, middlewares, blocker, cookies/sesiones HMAC, `crearStubRutas`), **Streaming SSR real (`ReadableStream` out-of-order) + Suspense/`<Await>`** (`mita-dom/streaming`), Async Graph estilo Solid 2.0, `linkedSignal`, `sinRastrear`, Rust Memory Guard, 10 Subpath Exports y Agent Repair Guide (`skills/`).
 
-- 📚 **Documentación Oficial y 16 Laboratorios Interactivos:** [docs-mita-dom.vercel.app](https://docs-mita-dom.vercel.app/)
+- 📚 **Documentación Oficial y 17 Laboratorios Interactivos:** [docs-mita-dom.vercel.app](https://docs-mita-dom.vercel.app/)
+- 📖 **Referencia API Oficial (Estilo `react.dev/reference` — Overview, Signals, Directivas, Client/Server/Static, Rules y Legacy):** [docs/referencia/REF_OVERVIEW_MITADOM.md](./docs/referencia/REF_OVERVIEW_MITADOM.md)
 - 🛠️ **Guía de Contribución, SemVer y Release:** [CONTRIBUTING.md](./CONTRIBUTING.md)
-- 📝 **Changelog v2.8.0 (Antes vs Después):** [changelogs/2026-11-23-v2.8.0.md](./changelogs/2026-11-23-v2.8.0.md)
+- 📝 **Changelog v2.9.0 (2026-11-29 — Router Maduro, Streaming SSR y Suspense):** [changelogs/2026-11-29-v2.9.0.md](./changelogs/2026-11-29-v2.9.0.md)
+- 🎓 **Guía Maestra (Anti-RSC, Glosario Dual, Hidratación, Rutas Protegidas 3 Capas, Express/Node y DevTools):** [docs/referencia/GUIA_MAESTRA_RSC_HIDRATACION_ESTRATEGIAS_EXPRESS_Y_RUTAS_PROTEGIDAS_2026-11-29.md](./docs/referencia/GUIA_MAESTRA_RSC_HIDRATACION_ESTRATEGIAS_EXPRESS_Y_RUTAS_PROTEGIDAS_2026-11-29.md)
+- 🌊 **Guía Modular SSR 6 Niveles (Express 5 + Node 24 + Vite Manifest + SSE/WS + ISR/ETags/Gzip):** [docs/referencia/GUIA_SSR_HIDRATACION_TIEMPO_REAL_INFRA_Y_VITE_6_NIVELES_2026-11-29.md](./docs/referencia/GUIA_SSR_HIDRATACION_TIEMPO_REAL_INFRA_Y_VITE_6_NIVELES_2026-11-29.md)
+- 🔍 **Auditoría Honesta vs React Router v8 y Roadmap de Ecosistema (`2026-11-29`):** [docs/referencia/AUDITORIA_ROUTER_SSR_STREAMING_SUSPENSE_Y_ECOSISTEMA_2026-11-29.md](./docs/referencia/AUDITORIA_ROUTER_SSR_STREAMING_SUSPENSE_Y_ECOSISTEMA_2026-11-29.md)
+- 📘 **Informe Técnico v2.8.0 (Sintaxis + 17 Labs):** [docs/referencia/INFORME_TECNICO_V2.8.0_2026-11-24.md](./docs/referencia/INFORME_TECNICO_V2.8.0_2026-11-24.md)
 
 ```bash
 npm install mita-dom

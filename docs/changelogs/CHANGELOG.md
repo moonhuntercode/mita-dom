@@ -1,39 +1,521 @@
-# 📜 Changelog Consolidado de MitaDOM (hasta v2.8.0)
+# 📜 Changelog Consolidado de MitaDOM (hasta v2.9.0)
 
-> Auto-consolidado el `2026-11-24` desde `changelogs/*.md` mediante `npm run docs:auto`.
+> Auto-consolidado el `2026-12-01` desde `changelogs/*.md` mediante `npm run docs:auto`.
 
 ---
 
-<!-- Fuente: changelogs/2026-11-23-v2.8.0.md -->
-# 📝 Changelog v2.8.0 — 2026-11-23 (Ciclo de Vida Completo, Solid 2.0 Async Graph, `sinRastrear`, Subpath Exports y Agent Diagnostics)
+<!-- Fuente: changelogs/2026-11-29-v2.9.0.md -->
+# 📝 Changelog v2.9.0 — 2026-11-29 (Data Router Maduro, SSR Request-Scoped, Streaming SSR Out-of-Order, Suspense/`<Await>` y Cookies/Sesiones HMAC)
 
-- **Fecha de lanzamiento:** `2026-11-23`
+- **Fecha de lanzamiento oficial:** `2026-11-29`
+- **Versión:** `v2.9.0` (SemVer **MINOR** — 100% retrocompatible con `v2.8.0`, `0` breaking changes, `0` dependencias externas)
 - **Autor:** Victor Code (Bolivia) — `mita-dom`
-- **Compatibilidad:** **100% retrocompatible con `v2.7.0`** (`0` breaking changes; bump MINOR según SemVer).
+- **Auditoría Completa y Brechas Restantes:** [AUDITORIA_ROUTER_SSR_STREAMING_SUSPENSE_Y_ECOSISTEMA_2026-11-29.md](../docs/referencia/AUDITORIA_ROUTER_SSR_STREAMING_SUSPENSE_Y_ECOSISTEMA_2026-11-29.md)
+- **Guía Maestra (Anti-RSC, Glosario Dual, Hidratación, Rutas Protegidas 3 Capas, Express/Node y DevTools):** [GUIA_MAESTRA_RSC_HIDRATACION_ESTRATEGIAS_EXPRESS_Y_RUTAS_PROTEGIDAS_2026-11-29.md](../docs/referencia/GUIA_MAESTRA_RSC_HIDRATACION_ESTRATEGIAS_EXPRESS_Y_RUTAS_PROTEGIDAS_2026-11-29.md)
+- **Guía Modular SSR 6 Niveles (Vite Manifest, SSE, WebSockets, Resumability, ISR, ETags, Gzip, File-Based Routing):** [GUIA_SSR_HIDRATACION_TIEMPO_REAL_INFRA_Y_VITE_6_NIVELES_2026-11-29.md](../docs/referencia/GUIA_SSR_HIDRATACION_TIEMPO_REAL_INFRA_Y_VITE_6_NIVELES_2026-11-29.md)
 
 ---
 
-## ✨ Novedades Principales de `v2.8.0`
+## 📊 Resumen Ejecutivo: `v2.8.0` vs `v2.9.0`
 
-### 1. 🧬 Ciclo de Vida Completo y Unificado en `MitaElement`
-- Orden oficial garantizado sin dobles renders: **`alCrear()` → `alAntesDeRenderizar()` → `render()` (Error Boundary `fallbackUI`/`alError`) → `alMontar()` (DOM listo) → `alCambiarProp()` / `alCambiarAtributo()` → `alActualizar()` → Auto-Limpieza `_limpiezas` + `alDesmontar()`**.
-- Nuevos atajos ergonómicos: `this.vincularTexto(signal, selectorONodo, fn)` (auto-limpiado), `this.solicitarActualizacion(motivo)` y `this.obtenerCicloDeVida()`.
+| Capacidad | `v2.8.0` (`2026-11-24`) | `v2.9.0` (`2026-11-29`) |
+| :--- | :--- | :--- |
+| **Router** | `rutaActual` Signal + `<mita-router>` con match exacto | **`mita-dom/router`**: 3 modos (`memoria`/`navegador`/`hash`/`estatico`), rutas anidadas (`<mita-outlet>`), `:params`/`*`, `loader` paralelo + `AbortSignal`, `action` + revalidación, `crearFetcher()`, `middlewares`, `registrarBloqueador()`, `precargarRuta()`, `restaurarScroll()`, `ViewTransitions`, `crearStubRutas()` |
+| **SSR Concurrente** | Singleton global (`globalThis.__SSR_CONTEXT__` y `estadoHeadGlobal`) | **`crearManejadorPeticionSSR()`** + **`crearHeadPorPeticion()`**: 100% Request-Scoped (`0` contaminación entre usuarios concurrentes), Resource Routes JSON, status `302`/`404`/`500` y `crearMiddlewareExpressSSR()` |
+| **Streaming SSR** | ❌ No existía (espera bloqueante antes del primer byte) | **`renderizarStreamSSR()` + `diferirEnStream()`**: `ReadableStream<Uint8Array>` estándar con *out-of-order streaming* (`<template>` + `window.__mitaSwap`) y escape anti-XSS `window.__MITA_HYDRATION__` |
+| **Suspense / `<Await>`** | ❌ Solo `@defer` por visibilidad | **`esperarDatos()` (`Await`) + `crearLimiteSuspense()`**: coordina 1 o `N` promesas con `fallback`, `umbralMs` anti-parpadeo, Error Boundary local y `cancelar()` |
+| **Cookies & Sesiones** | Manual | **`crearCookie()` (HMAC-SHA256 + rotación de secretos)**, `crearAlmacenSesionCookie()`, `crearAlmacenSesionMemoria()` (con `flash`) |
+| **Rutas Protegidas (3 Capas)** | Guard único manual | **`crearGuardiaTresCapas()`** (Middleware HTTP + Pathless Route Guard + Server Function Guard) + **`validarSiguienteRutaSegura()` (`safeNext`)** anti-Open-Redirect |
+| **Hidratación Universal** | Manual | **`hidratarConsultaUnaVez()`** ("Queries Render Once", `0` doble fetch) + **`hidratarSegunEstrategia()`** (`CSR`/`SSR`/`SSG`/`HYBRID` Islands) |
+| **Navigation API + DevTools** | Separados / solo consola | `window.navigation` integrado en `crearRouterNavegador()` + Web Component **`<mita-devtools>`** (`mita-dom/devtools-panel`) |
+| **SSR Pro 6 Niveles (`mita-dom/ssr-pro`)** | No existía | `detectarDesajusteHidratacion`, `resolverManifiestoVite`, `generarLinksPrefetch`, `crearRespuestaSSE`/`crearClienteSSE`, `crearClienteWebSocket`, `definirComponenteServidor`, Resumability, `crearCacheLRU`/`crearCacheISR` (Redis-ready), `aplicarETagAResponse` (`304`), `comprimirRespuestaHTTP` (`gzip`), `construirRutasDesdeMapaArchivos` |
+| **Vue 3 DX + TS/Alias Vite (`mita-dom/vue-dx`)** | Sin helpers Vue / tipos solo en `.` | `computado`, `observar`, `observarEfecto`, `definirProps`, `definirEmits`, `proveer`/`inyectar`, `vincularModelo` (`v-model`), `crearAliasViteMita`, `generarJsConfigAlias` + `types` en **los 13 Subpath Exports** + `AUTO_INDICE_KEYWORDS.json` |
+| **Subpath Exports** | 8 subpaths | **13 Subpath Exports con tipos TS/JS** (`+ /router`, `+ /streaming`, `+ /ssr-pro`, `+ /vue-dx`, `+ /devtools-panel`) |
 
-### 2. ⚡ Async Graph (`Solid 2.0`), `linkedSignal` (`Angular 20`), Optimistic Rollback (`React 19`) y Estrategias en 1 Línea (`src/core/asyncGraph.js`)
-- **`crearMemoAsincrono(fnAsync, opts)`:** promesas dentro del grafo reactivo, cancelación automática de *race conditions* con `AbortSignal`, UI *stale* (`estaPendiente()`) y detección `MITA_ESPERA_PROLONGADA` (`LONG_HOLD`).
-- **`crearEstadoVinculado(leerFuente, calcular)`:** estado derivado escribible que se reinicia automáticamente al cambiar su fuente padre.
-- **`crearEstadoOptimistaConRollback(inicial)`:** actualización optimista instantánea con rollback automático si falla el servidor.
-- **`crearFuncionServidor()` y `crearFuncionServidorEnVivo()` (`live()` `async function*` / SSE):** RPC y streaming reactivo directo a Signals.
-- **`definirEstrategiaRenderRuta()` / `cambiarEstrategiaRender()`:** cambia cualquier ruta en 1 línea entre `CSR`, `SSR`, `SSG`, `HYBRID` y `RESUMABLE`.
+---
 
-### 3. 🙈 `sinRastrear(fn)` (`untrack`) y Consola Silenciosa en Tests/Producción
-- **`sinRastrear(fn)`** en `src/core/signals.js`: permite leer o mutar Signals internos dentro de `crearEfecto()` sin auto-suscribirse (evitando bucles infinitos).
-- **Consola limpia por defecto** en `VITEST`, `NODE_TEST_CONTEXT`, `CI` y `production` (activable con `{ debug: true }` o `globalThis.__MITA_DEBUG__ = true`).
+## 🔄 Cambios Detallados con Ejemplos **Antes vs Después**
 
-### 4. 🤖 Built to Be Written by Agents + 📦 Subpath Exports
-- **`emitirDiagnosticoAgente()` + `skills/reactivity-diagnostics/SKILL.md`** incluida en el paquete NPM (`"files": ["skills"]`).
-- **Subpath Exports granulares** en `package.json`: `mita-dom/signals`, `mita-dom/async`, `mita-dom/rust`, `mita-dom/ssr`, `mita-dom/props`, `mita-dom/element`, `mita-dom/ui`, `mita-dom/devtools`.
-- **Auto-Documentación categorizada estilo `react.dev/reference/react`** (`22` módulos) + Glosario A–Z + Guía Express 5 / Routing / Data Fetching / Alias / Vite 8 Oxc.
+### 1. 🧭 Data Router Maduro con Rutas Anidadas, `loader`, `action`, `fetcher` y Bloqueador (`mita-dom/router`)
+
+#### ❌ Antes (`v2.8.0`)
+```js
+import { rutaActual, navegarA } from 'mita-dom';
+
+// Solo había un Signal con el pathname; cada vista hacía su propio fetch, parseo de :id y manejo de errores
+rutaActual.suscribir(async (ruta) => {
+  if (ruta.startsWith('/empleos/')) {
+    const id = ruta.split('/')[2];
+    const datos = await fetch(`/api/empleos/${id}`).then((r) => r.json());
+    document.querySelector('#app').innerHTML = `<h1>${datos.titulo}</h1>`;
+  }
+});
+```
+
+#### ✅ Después (`v2.9.0`)
+```js
+import {
+  crearRouterNavegador,
+  montarRouterEnContenedor,
+  redirigir,
+  crearErrorDeRuta
+} from 'mita-dom/router';
+
+const router = crearRouterNavegador(
+  [
+    {
+      id: 'root',
+      path: '/',
+      render: () => '<main><header>MitaJobs</header><mita-outlet></mita-outlet></main>',
+      children: [
+        {
+          id: 'empleo-detalle',
+          path: 'empleos/:id',
+          middlewares: [
+            ({ contexto }) => {
+              contexto.set('inicioMs', Date.now());
+            }
+          ],
+          loader: async ({ params, signal }) => {
+            const res = await fetch(`/api/v2/empleos/${params.id}`, { signal });
+            if (res.status === 404) throw crearErrorDeRuta(404, 'Empleo no encontrado');
+            return res.json();
+          },
+          action: async ({ formData }) => {
+            if (!formData?.cvUrl) return { error: 'Adjunta tu CV' };
+            return redirigir('/postulacion-exitosa');
+          },
+          render: ({ datos, params }) => `<article><h1>${datos.titulo} (#${params.id})</h1></article>`,
+          errorBoundary: ({ error }) => `<section role="alert"><h2>${error.status}</h2><p>${error.statusText}</p></section>`
+        }
+      ]
+    }
+  ],
+  { viewTransition: true, restaurarScrollAuto: true }
+);
+
+montarRouterEnContenedor(router, document.querySelector('#app'));
+await router.iniciar();
+
+// Fetcher sin cambiar URL (likes, favoritos, badges)
+const fetcher = router.crearFetcher();
+await fetcher.enviar('/api/favoritos', { metodo: 'POST', datos: { id: '42' } });
+
+// Bloquear salida si hay formulario sin guardar
+const quitarBloqueo = router.registrarBloqueador(() => formularioSucio.get());
+```
+
+---
+
+### 2. 🌊 Streaming SSR Real (`ReadableStream` Out-of-Order) + Request-Scoped Express 5 (`mita-dom/streaming`)
+
+#### ❌ Antes (`v2.8.0`)
+```js
+import { renderizarVistaUniversal } from 'mita-dom/ssr';
+
+// Esperaba a que TODAS las consultas SQL terminaran antes de enviar el primer byte
+// y compartía estado global en globalThis.__SSR_CONTEXT__
+const { htmlDocumento } = await renderizarVistaUniversal(VistaEmpleos, { url: req.url, modo: 'ssr' });
+res.send(htmlDocumento);
+```
+
+#### ✅ Después (`v2.9.0`)
+```js
+import {
+  crearManejadorPeticionSSR,
+  crearMiddlewareExpressSSR,
+  diferirEnStream
+} from 'mita-dom/streaming';
+
+const manejador = crearManejadorPeticionSSR({
+  streaming: true,
+  rutas: [
+    {
+      id: 'empleo',
+      path: '/empleos/:id',
+      meta: ({ params }) => ({ title: `Empleo #${params.id} — Bolivia` }),
+      loader: async ({ params }) => ({
+        titulo: `Frontend MitaDOM #${params.id}`,
+        // Promesa lenta NO bloquea el primer byte (TTFB instantáneo)
+        similaresPromesa: consultarEmpleosSimilaresMySQL(params.id)
+      }),
+      render: ({ datos, diferir }) => `
+        <main>
+          <h1>${datos.titulo}</h1>
+          ${diferir(
+            diferirEnStream(datos.similaresPromesa, {
+              id: 'similares',
+              fallback: '<p aria-busy="true">Buscando empleos similares...</p>',
+              renderizar: (lista) => `<ul>${lista.map((e) => `<li>${e.titulo}</li>`).join('')}</ul>`,
+              enError: (err) => `<p role="alert">No se pudieron cargar similares: ${err.message}</p>`
+            })
+          )}
+        </main>
+      `
+    },
+    // Resource Route JSON (sin `render` -> responde application/json automáticamente)
+    {
+      id: 'api-salud',
+      path: '/api/health',
+      loader: () => ({ ok: true, streaming: true })
+    }
+  ]
+});
+
+// En Express 5 (food-show-1) o Cloudflare Workers / Deno / Bun:
+app.use(crearMiddlewareExpressSSR(manejador));
+```
+
+---
+
+### 3. ⏳ Suspense y `<Await>` en Light DOM (`esperarDatos` + `crearLimiteSuspense`)
+
+```js
+import { esperarDatos, crearLimiteSuspense } from 'mita-dom/streaming';
+
+// Await individual con anti-parpadeo (umbralMs) y Error Boundary
+const { cancelar } = esperarDatos({
+  promesa: fetch('/api/perfil').then((r) => r.json()),
+  contenedor: document.querySelector('#perfil-slot'),
+  umbralMs: 120,
+  fallback: '<p aria-busy="true">Cargando perfil...</p>',
+  mostrar: (u) => `<article><h2>${u.nombre}</h2></article>`,
+  enError: (err) => `<p role="alert">Error: ${err.message}</p>`
+});
+
+// Frontera Suspense coordinada para múltiples promesas en paralelo
+const suspense = crearLimiteSuspense({
+  contenedor: document.querySelector('#dashboard-slot'),
+  fallback: '<section aria-busy="true">Cargando métricas...</section>'
+});
+suspense.ejecutar(
+  { ventas: fetchVentas(), usuarios: fetchUsuarios() },
+  ({ ventas, usuarios }) => `<section><p>Ventas: ${ventas.total}</p><p>Usuarios: ${usuarios.total}</p></section>`
+);
+```
+
+---
+
+### 4. 🍪 Cookies y Sesiones Firmadas con HMAC-SHA256 + Testing Stub (`crearStubRutas`)
+
+```js
+import { crearCookie, crearAlmacenSesionCookie, crearStubRutas } from 'mita-dom/router';
+
+// Cookie firmada con rotación de claves (Web Crypto API)
+const cookieSesion = crearCookie('__mita_session', {
+  httpOnly: true,
+  sameSite: 'Lax',
+  secrets: ['clave-actual-2026', 'clave-anterior-2025']
+});
+const storage = crearAlmacenSesionCookie({ cookie: cookieSesion });
+const sesion = await storage.obtenerSesion(request.headers.get('cookie'));
+sesion.set('usuarioId', 'usr_42');
+const setCookieHeader = await storage.confirmarSesion(sesion);
+
+// Testing aislado de rutas sin navegador (createRoutesStub)
+const stub = crearStubRutas([{ id: 'home', path: '/', loader: () => ({ msg: 'OK' }), render: ({ datos }) => `<p>${datos.msg}</p>` }]);
+const { desmontar } = await stub.montarEn(document.body);
+desmontar();
+```
+
+---
+
+<!-- Fuente: changelogs/2026-11-24-v2.8.0.md -->
+# 📝 Changelog v2.8.0 — 2026-11-24 (Ciclo de Vida Completo, Solid 2.0 Async Graph, `sinRastrear`, Subpath Exports y Laboratorios v2.8)
+
+- **Fecha de lanzamiento oficial:** `2026-11-24`
+- **Versión:** `v2.8.0` (SemVer **MINOR** — 100% retrocompatible con `v2.7.0`, `0` breaking changes)
+- **Autor:** Victor Code (Bolivia) — `mita-dom`
+- **Informe Técnico Complementario:** [INFORME_TECNICO_V2.8.0_2026-11-24.md](../docs/referencia/INFORME_TECNICO_V2.8.0_2026-11-24.md)
+- **Laboratorio Interactivo:** `/laboratorio` (Lecciones **16** y **17** en vivo)
+
+---
+
+## 📊 Resumen Ejecutivo: `v2.7.0` vs `v2.8.0`
+
+| Capacidad | `v2.7.0` (`2026-11-22`) | `v2.8.0` (`2026-11-24`) |
+| :--- | :--- | :--- |
+| **Ciclo de Vida `MitaElement`** | `render()` + `disconnectedCallback()` manual | Flujo completo garantizado: `alCrear()` → `alAntesDeRenderizar()` → `render()` (Error Boundary) → `alMontar()` → `alCambiarProp()` → `alActualizar()` → auto-limpieza + `alDesmontar()` + `obtenerCicloDeVida()` |
+| **Reactividad Asíncrona** | `crearFetcherConCacheYEstados` (manual) | **Solid 2.0 Async Graph**: `crearMemoAsincrono()` (auto-cancela *race conditions* con `AbortSignal` + `LONG_HOLD`) + `crearEstadoVinculado()` (Angular 20 `linkedSignal`) |
+| **Mutaciones y Streaming** | Server Actions simples | `crearEstadoOptimistaConRollback()` (React 19) + `crearFuncionServidor()` + `crearFuncionServidorEnVivo()` (`live()` `async function*` / SSE) |
+| **Control de Rastreo y Logs** | Consola siempre verbosa en tests/CI | `sinRastrear(fn)` (`untrack`) contra bucles infinitos + **consola silenciosa por defecto** en `VITEST`/`CI`/`production` (`{ debug: true }` opcional) |
+| **Estrategias de Render** | Configuración por objeto | Cambio en **1 línea**: `definirEstrategiaRenderRuta()` y `cambiarEstrategiaRender()` (`CSR`/`SSR`/`SSG`/`HYBRID`/`RESUMABLE`) |
+| **Imports Granulares** | Solo entrada monolítica `'mita-dom'` | **8 Subpath Exports**: `mita-dom/signals`, `mita-dom/async`, `mita-dom/rust`, `mita-dom/ssr`, `mita-dom/props`, `mita-dom/element`, `mita-dom/ui`, `mita-dom/devtools` |
+| **DX para Agentes IA** | Documentación humana únicamente | `emitirDiagnosticoAgente()` + `skills/reactivity-diagnostics/SKILL.md` empaquetada en NPM |
+| **Build & Testing Ecosistema** | Terser + Legacy (`4.1s`, warnings) | Vite 8 Oxc nativo (`448ms`), Rolldown `codeSplitting` (`< 71 kB`), Vitest 5 `vmThreads`, `0` warnings |
+
+---
+
+## 🔄 Cambios Detallados con Ejemplos **Antes vs Después**
+
+### 1. 🧬 Ciclo de Vida Unificado en `MitaElement` (`alCrear`, `render`, `alMontar`, `alCambiarProp`, `alDesmontar`)
+
+Se unificó el ciclo de vida oficial para evitar dobles renders manuales y fugas de memoria. Además se agregaron `this.vincularTexto()`, `this.solicitarActualizacion(motivo)` y `this.obtenerCicloDeVida()`.
+
+#### ❌ Antes (`v2.7.0`)
+```js
+import { MitaElement, crearEstadoLocal, vincularTexto } from 'mita-dom';
+
+export class MiContador extends MitaElement {
+  constructor() {
+    super();
+    this._limpiezas = [];
+  }
+
+  connectedCallback() {
+    super.connectedCallback();
+    this.contador = crearEstadoLocal(0);
+    this.innerHTML = '<button class="btn">0</button>';
+    const stop = vincularTexto(this.contador, this.querySelector('.btn'), (n) => `Clics: ${n}`);
+    this._limpiezas.push(stop);
+  }
+
+  disconnectedCallback() {
+    this._limpiezas.forEach((fn) => fn());
+    this.contador.destroy();
+  }
+}
+```
+
+#### ✅ Después (`v2.8.0`)
+```js
+import { MitaElement, crearEstadoLocal } from 'mita-dom';
+
+export class MiContador extends MitaElement {
+  static get observedAttributes() {
+    return ['color-acento'];
+  }
+
+  // 1. Antes del DOM: inicializa Signals
+  alCrear() {
+    this.contador = crearEstadoLocal(0);
+  }
+
+  // 2. Pinta Light DOM una sola vez (protegido por Error Boundary automático)
+  render() {
+    this.innerHTML = '<button type="button" class="btn">0</button>';
+  }
+
+  // 3. DOM garantizado: enlaza texto y eventos con limpieza automática al desmontar
+  alMontar() {
+    this.vincularTexto(this.contador, '.btn', (n) => `Clics: ${n}`);
+
+    const btn = this.querySelector('.btn');
+    const alClick = () => this.contador.set(this.contador.get() + 1);
+    btn?.addEventListener('click', alClick);
+    this.registrarLimpieza(() => btn?.removeEventListener('click', alClick));
+  }
+
+  // 4. Reacción granular a atributos observados en camelCase
+  alCambiarProp(prop, _antes, valorNuevo) {
+    if (prop === 'colorAcento') {
+      this.querySelector('.btn')?.style.setProperty('border-color', valorNuevo);
+    }
+  }
+
+  // 5. Inspección instantánea de salud del ciclo de vida
+  inspeccionar() {
+    return this.obtenerCicloDeVida();
+    // => { etiqueta: 'mi-contador', fase: 'montado', montado: true, renderizado: true, limpiezasPendientes: 2 }
+  }
+
+  // 6. Limpieza adicional opcional (todas las suscripciones registradas ya fueron liberadas)
+  alDesmontar() {
+    this.contador.destroy();
+  }
+}
+```
+
+---
+
+### 2. ⚡ Solid 2.0 Async Graph (`crearMemoAsincrono`) + Angular 20 `linkedSignal` (`crearEstadoVinculado`)
+
+Permite escribir cascadas asíncronas declarativas sin condiciones de carrera (*race conditions*), manteniendo el valor anterior (*stale*) mientras carga el nuevo y reiniciando selecciones hijas automáticamente cuando cambia el padre.
+
+#### ❌ Antes (`v2.7.0`)
+```js
+let abortCtrl = null;
+departamento.suscribir(async (dep) => {
+  if (abortCtrl) abortCtrl.abort();
+  abortCtrl = new AbortController();
+  try {
+    const res = await fetch(`/api/ciudades?dep=${dep}`, { signal: abortCtrl.signal });
+    const lista = await res.json();
+    ciudades.set(lista);
+    ciudadActiva.set(lista[0] || '');
+  } catch (err) {
+    if (err.name !== 'AbortError') console.error(err);
+  }
+});
+```
+
+#### ✅ Después (`v2.8.0`)
+```js
+import { crearEstadoLocal } from 'mita-dom/signals';
+import { crearMemoAsincrono, crearEstadoVinculado } from 'mita-dom/async';
+
+const departamento = crearEstadoLocal('Santa Cruz');
+
+// Cancela automáticamente requests viejos con AbortSignal y detecta LONG_HOLD
+const ciudades = crearMemoAsincrono(
+  async (signalAbort) => {
+    const dep = departamento.get();
+    const res = await fetch(`/api/ciudades?dep=${encodeURIComponent(dep)}`, { signal: signalAbort });
+    return res.json();
+  },
+  { valorInicial: [], umbralEsperaProlongadaMs: 2500, nombre: 'ciudades:bolivia' }
+);
+
+// linkedSignal: seleccionable por el usuario, se resetea solo si cambia la lista padre
+const ciudadActiva = crearEstadoVinculado(
+  () => ciudades.estado.get().valor || [],
+  (lista) => lista[0] || ''
+);
+```
+
+---
+
+### 3. 📡 Optimistic Rollback (React 19) + Live Server Functions (`async function*` / SSE)
+
+Mutaciones instantáneas con reversión garantizada si el backend falla, y streams reactivos en tiempo real directos a Signals.
+
+#### ❌ Antes (`v2.7.0`)
+```js
+const anterior = likes.get();
+likes.set(anterior + 1);
+try {
+  const confirmado = await apiGuardarLike();
+  likes.set(confirmado);
+} catch (err) {
+  likes.set(anterior); // Rollback manual repetido en cada botón
+}
+```
+
+#### ✅ Después (`v2.8.0`)
+```js
+import {
+  crearEstadoOptimistaConRollback,
+  crearFuncionServidor,
+  crearFuncionServidorEnVivo
+} from 'mita-dom/async';
+
+// 1. Optimistic UI + Rollback automático en caso de error de red/SQL
+const likes = crearEstadoOptimistaConRollback(25);
+await likes.aplicarConServidor(likes.valor() + 1, () => apiGuardarLike());
+
+// 2. Server Function RPC con metadatos de servidor
+const guardarPedido = crearFuncionServidor('pedidos/crear', async (payload) => {
+  return { ok: true, id: Date.now(), ...payload };
+});
+
+// 3. Live Stream (async function* / SSE conectado a Signal)
+const pedidosEnVivo = crearFuncionServidorEnVivo('cocina/pedidos', async function* () {
+  yield '🧾 Pedido #208 recibido';
+  yield '🔥 En parrilla (Keperí)';
+  yield '✅ Listo para entregar';
+});
+await pedidosEnVivo.iniciar();
+```
+
+---
+
+### 4. 🙈 `sinRastrear(fn)` (`untrack`) y Consola Silenciosa en Tests / Producción
+
+Evita suscripciones accidentales dentro de `crearEfecto()` y mantiene las salidas de Vitest / CI / Producción 100% limpias sin truncamiento de logs.
+
+#### ❌ Antes (`v2.7.0`)
+```js
+// Riesgo de bucle infinito si un efecto lee y muta el mismo Signal o lee un contador auxiliar
+crearEfecto(() => {
+  const total = filtro.get();
+  const auditoria = contadorAuditoria.get(); // ❌ Suscribe el efecto también a contadorAuditoria
+  contadorAuditoria.set(auditoria + 1);      // 💥 Auto-disparo / ruido en consola
+});
+```
+
+#### ✅ Después (`v2.8.0`)
+```js
+import { crearEstadoLocal, crearEfecto, sinRastrear } from 'mita-dom/signals';
+
+const filtro = crearEstadoLocal('remoto');
+const contadorAuditoria = crearEstadoLocal(0);
+
+// Solo se ejecuta cuando cambia `filtro`; leer/mutar `contadorAuditoria` NO dispara el efecto
+const detener = crearEfecto(() => {
+  const valorFiltro = filtro.get();
+  sinRastrear(() => {
+    contadorAuditoria.set(contadorAuditoria.get() + 1);
+  });
+  console.debug('Filtro aplicado:', valorFiltro);
+});
+
+// Consola silenciosa por defecto en VITEST/CI/production; activa trazas solo cuando las pidas:
+const estadoConTraza = crearEstadoLocal(0, { debug: true });
+```
+
+---
+
+### 5. 🌐 Cambio de Estrategia de Render en 1 Línea (`CSR` / `SSR` / `SSG` / `HYBRID` / `RESUMABLE`)
+
+#### ❌ Antes (`v2.7.0`)
+```js
+// Requería crear e instanciar manualmente un controlador completo por ruta y reconfigurarlo
+```
+
+#### ✅ Después (`v2.8.0`)
+```js
+import { definirEstrategiaRenderRuta, cambiarEstrategiaRender } from 'mita-dom/async';
+
+// Declaración inicial (1 línea)
+definirEstrategiaRenderRuta('/empleos', 'SSR', { cacheSegundos: 60 });
+
+// Cambio en caliente o por entorno (CSR | SSR | SSG | HYBRID | RESUMABLE)
+const resultado = cambiarEstrategiaRender('/empleos', 'RESUMABLE', { cacheSegundos: 120 });
+// resultado.detalles.servidorExpress => instrucciones listas para Express 5
+```
+
+---
+
+### 6. 📦 Subpath Exports Granulares (Mejor Tree-Shaking y Organización)
+
+#### ❌ Antes (`v2.7.0`)
+```js
+// Todo pasaba por el barril raíz:
+import { crearEstadoLocal, crearEfecto } from 'mita-dom';
+```
+
+#### ✅ Después (`v2.8.0` — compatible con ambos estilos)
+```js
+import { crearEstadoLocal, crearEfecto, sinRastrear } from 'mita-dom/signals';
+import { crearMemoAsincrono, crearEstadoVinculado, cambiarEstrategiaRender } from 'mita-dom/async';
+import { MitaElement } from 'mita-dom/element';
+import { crearEstadoReactivoInmutable, crearAmbitoConLimpiezaAutomatica } from 'mita-dom/rust';
+import { renderizarVistaUniversal, MitaMeta } from 'mita-dom/ssr';
+import { pasarPropsAElemento, leerPropsDeElemento } from 'mita-dom/props';
+import { crearControladorPaginacion, crearFormularioReactivoConSignals } from 'mita-dom/ui';
+import { ejecutarConsejeroMitaDoc, calcularRecomendacionSemVer } from 'mita-dom/devtools';
+```
+
+---
+
+### 7. 🤖 Built to Be Written by Agents (`emitirDiagnosticoAgente` + `SKILL.md`)
+
+```js
+import { emitirDiagnosticoAgente } from 'mita-dom/async';
+
+const diag = emitirDiagnosticoAgente('MITA_LECTURA_SIN_RASTREO', {
+  origen: '<mi-tarjeta> -> render()',
+  silencioso: true
+});
+// => { codigo: 'MITA_LECTURA_SIN_RASTREO', solucion: '...', guiaAgente: 'skills/reactivity-diagnostics/SKILL.md' }
+```
+
+---
+
+## 🧪 Verificación QA Real (`2026-11-24`)
+
+- **`mita-dom@2.8.0`**: `69/69` tests en verde (`11` suites), `0` errores ESLint, `0` errores Stylelint, `npm pack --dry-run` limpio (`skills/`, `bin/`, `types/`, `dist/`).
+- **`docs-mita-dom` (`example-mita-spa-01-js@2.8.0`)**: `17` laboratorios interactivos vivos, Vite 8 Oxc build `< 500ms`, Rolldown `codeSplitting` (`index.js` `< 75 kB`), `0` warnings de bundle, `0` warnings de Vitest `vmThreads`, `npm run test:vercel` 100% paridad NPM.
 
 ---
 

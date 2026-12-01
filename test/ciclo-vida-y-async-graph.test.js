@@ -250,11 +250,15 @@ test('Subpath Exports en package.json apuntan a módulos existentes y signals re
   const rootDir = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
   const pkg = JSON.parse(fs.readFileSync(path.join(rootDir, 'package.json'), 'utf8'));
 
-  const subpaths = ['./signals', './async', './rust', './ssr', './props', './element', './ui', './devtools'];
+  const subpaths = ['./signals', './async', './router', './streaming', './ssr-pro', './vue-dx', './rust', './ssr', './props', './element', './ui', './devtools', './devtools-panel'];
   for (const sub of subpaths) {
-    assert.ok(pkg.exports[sub], `Falta subpath export ${sub} en package.json`);
-    const targetPath = path.join(rootDir, pkg.exports[sub]);
-    assert.equal(fs.existsSync(targetPath), true, `No existe archivo destino para ${sub}: ${targetPath}`);
+    const entry = pkg.exports[sub];
+    assert.ok(entry, `Falta subpath export ${sub} en package.json`);
+    const targetRel = typeof entry === 'string' ? entry : entry.default;
+    const typesRel = typeof entry === 'object' ? entry.types : null;
+    assert.ok(typesRel, `Falta campo types en subpath export ${sub}`);
+    assert.equal(fs.existsSync(path.join(rootDir, targetRel)), true, `No existe archivo destino para ${sub}: ${targetRel}`);
+    assert.equal(fs.existsSync(path.join(rootDir, typesRel)), true, `No existe archivo types para ${sub}: ${typesRel}`);
   }
 
   // En entorno de tests, crearEstadoLocal no debe inundar console.info salvo debug: true

@@ -647,3 +647,318 @@ export function cambiarEstrategiaRender(
 ): ReturnType<typeof definirEstrategiaRenderRuta>;
 
 export function obtenerMapaEstrategiasRender(): Array<ReturnType<typeof definirEstrategiaRenderRuta>>;
+
+// --- v2.9.0: Data Router Maduro (mita-dom/router) + Streaming SSR & Suspense (mita-dom/streaming) ---
+export interface RutaParseada {
+  pathname: string;
+  search: string;
+  hash: string;
+}
+
+export interface RutaCoincidente {
+  ruta: Record<string, any>;
+  params: Record<string, string>;
+  pathname: string;
+  pathnameBase: string;
+}
+
+export function parsearRuta(entrada?: string): RutaParseada;
+export function resolverRuta(destino: string, desde?: string): RutaParseada;
+export function crearSearchParams(inicial?: string | Record<string, string> | URLSearchParams): URLSearchParams;
+export function generarRuta(patron: string, params?: Record<string, string | number | undefined | null>): string;
+export function matchRuta(
+  patronOConfig: string | { path: string; end?: boolean },
+  pathname: string
+): { patron: string; pathname: string; pathnameBase: string; params: Record<string, string> } | null;
+export function matchRutas(
+  rutas: Array<Record<string, any>>,
+  ubicacion: string | { pathname: string }
+): RutaCoincidente[] | null;
+
+export function redirigir(url: string, init?: number | ResponseInit): Response;
+export function respuestaDatos<T>(
+  valor: T,
+  init?: number | { status?: number; statusText?: string; headers?: HeadersInit }
+): { datos: T; status: number; statusText: string; headers: Headers };
+export function crearErrorDeRuta(
+  status: number,
+  statusText?: string,
+  datos?: any
+): { status: number; statusText: string; data: any; internal: boolean };
+export function esErrorDeRuta(error: any): boolean;
+
+export function crearContextoRouter(inicial?: Record<string, any>): {
+  get<T = any>(clave: string): T | undefined;
+  set(clave: string, valor: any): any;
+  has(clave: string): boolean;
+  delete(clave: string): boolean;
+  toObject(): Record<string, any>;
+};
+
+export function crearCookie(
+  nombre: string,
+  opciones?: {
+    path?: string;
+    maxAge?: number;
+    httpOnly?: boolean;
+    secure?: boolean;
+    sameSite?: 'Lax' | 'Strict' | 'None';
+    secrets?: string[];
+  }
+): {
+  nombre: string;
+  esFirmada: boolean;
+  serializar(valor: any, overrides?: Record<string, any>): Promise<string>;
+  parsear(headerCookie: string | null | undefined): Promise<any>;
+};
+
+export function crearAlmacenSesionCookie(opciones?: { cookie?: any }): {
+  obtenerSesion(cookieHeader: string | null | undefined): Promise<any>;
+  confirmarSesion(sesion: any, overrides?: Record<string, any>): Promise<string>;
+  destruirSesion(sesion: any): Promise<string>;
+};
+
+export function crearAlmacenSesionMemoria(opciones?: { cookie?: any }): {
+  obtenerSesion(cookieHeader: string | null | undefined): Promise<any>;
+  confirmarSesion(sesion: any, overrides?: Record<string, any>): Promise<string>;
+  destruirSesion(sesion: any): Promise<string>;
+};
+
+export function ejecutarCicloDeRuta(rutas: Array<Record<string, any>>, opciones: Record<string, any>): Promise<any>;
+export function crearRouterDatos(rutas: Array<Record<string, any>>, opciones?: Record<string, any>): any;
+export function crearRouterMemoria(rutas: Array<Record<string, any>>, opciones?: Record<string, any>): any;
+export function crearRouterNavegador(rutas: Array<Record<string, any>>, opciones?: Record<string, any>): any;
+export function crearRouterHash(rutas: Array<Record<string, any>>, opciones?: Record<string, any>): any;
+export function crearManejadorEstatico(rutas: Array<Record<string, any>>): {
+  rutas: Array<Record<string, any>>;
+  consultar(requestOUrl: Request | string, opts?: Record<string, any>): Promise<any>;
+};
+export function montarRouterEnContenedor(router: any, contenedorRaiz: HTMLElement): () => void;
+export function crearStubRutas(rutas: Array<Record<string, any>>, opciones?: { entradasIniciales?: string[] }): {
+  router: any;
+  montarEn(contenedor: HTMLElement): Promise<{ router: any; desmontar(): void }>;
+};
+
+export function escaparJsonParaHtml(valor: any): string;
+export function esperarDatos<T>(config: {
+  promesa: Promise<T> | T;
+  contenedor: HTMLElement | null;
+  fallback?: string | (() => string);
+  mostrar: (valor: T) => string;
+  enError?: (error: Error) => string;
+  umbralMs?: number;
+}): { cancelar: () => void; listo: Promise<void> };
+export function crearLimiteSuspense(opciones: {
+  contenedor: HTMLElement | null;
+  fallback?: string | (() => string);
+  enError?: (error: Error) => string;
+  umbralMs?: number;
+}): {
+  ejecutar(mapaPromesas: Record<string, Promise<any> | any>, renderFinal: (res: Record<string, any>) => string): {
+    cancelar: () => void;
+    listo: Promise<void>;
+  };
+  destruir(): void;
+};
+export function diferirEnStream<T>(
+  promesaOFabrica: Promise<T> | (() => Promise<T>),
+  opciones: {
+    id: string;
+    fallback?: string;
+    renderizar: (valor: T) => string;
+    enError?: (error: Error) => string;
+  }
+): { id: string; placeholderHtml: string; resolver(): Promise<string> };
+export function esFragmentoStream(valor: any): boolean;
+export function renderizarStreamSSR(opciones: {
+  head?: string;
+  shell: string;
+  fragmentosDiferidos?: Array<ReturnType<typeof diferirEnStream>>;
+  datosHidratacion?: Record<string, any> | null;
+  lang?: string;
+  tiempoMaximoMs?: number;
+}): ReadableStream<Uint8Array>;
+export function leerStreamComoTexto(stream: ReadableStream<Uint8Array>): Promise<string>;
+export function crearHeadPorPeticion(tituloInicial?: string): {
+  useHead(cfg?: { title?: string; meta?: Array<Record<string, string>>; links?: Array<Record<string, string>> }): void;
+  renderHtml(): string;
+  obtener(): { title: string; meta: Array<Record<string, string>>; links: Array<Record<string, string>> };
+};
+export function crearManejadorPeticionSSR(config: {
+  rutas: Array<Record<string, any>>;
+  streaming?: boolean;
+  lang?: string;
+  tiempoMaximoMs?: number;
+}): (request: Request) => Promise<Response>;
+export function crearMiddlewareExpressSSR(
+  manejadorSSR: (req: Request) => Promise<Response>
+): (req: any, res: any, next?: any) => Promise<void>;
+
+export function validarSiguienteRutaSegura(valor: unknown, rutaLogin?: string): string | undefined;
+export function crearGuardiaTresCapas(config: {
+  obtenerUsuarioId: (args: { request?: Request; contexto?: any }) => Promise<string | null | undefined> | string | null | undefined;
+  rutaLogin?: string;
+  prefijoProtegido?: string;
+}): {
+  rutaLogin: string;
+  prefijoProtegido: string;
+  construirDestinoLogin(destinoOriginal?: string): string;
+  validarSiguienteRutaSegura(valor: unknown): string | undefined;
+  middlewarePeticion(args: { request?: Request; contexto?: any }): Promise<Response | undefined>;
+  crearRutaProtegidaSinSegmento(rutasHijas: Array<Record<string, any>>, opts?: { id?: string }): Record<string, any>;
+  protegerFuncionServidor<T extends (...args: any[]) => any>(fnServidor: T): (...args: any[]) => Promise<any>;
+};
+
+export function leerDatosHidratacion(): { datosLoaders?: Record<string, any>; datosAccion?: any; status?: number } | null;
+export function hidratarConsultaUnaVez<T>(
+  clave: string,
+  fetcherFn: () => Promise<T> | T,
+  opciones?: { datosHidratacion?: Record<string, any> | null }
+): Promise<{ valor: T; origen: 'cache' | 'hidratacion-ssr' | 'red' }>;
+export function invalidarConsultaHidratada(clave: string): void;
+export function invalidarTodasLasConsultasHidratadas(): void;
+export function hidratarSegunEstrategia(config?: {
+  modo?: 'CSR' | 'SSR' | 'SSG' | 'HYBRID';
+  raiz?: HTMLElement | Document | null;
+  islas?: Record<string, (elemento: HTMLElement, datos: any) => void | (() => void)>;
+  datosHidratacion?: Record<string, any> | null;
+  alHidratar?: (ctx: { modo: string; raiz: any; datos: any }) => void | (() => void);
+}): {
+  modo: string;
+  datosAdoptados: boolean;
+  islasHidratadas: string[];
+  islasDiferidas: string[];
+  destruir(): void;
+};
+
+export function crearSnapshotDevtools(fuentes?: { router?: any; hidratacion?: any }): Record<string, any>;
+export class MitaDevtoolsPanel extends MitaElement {
+  conectar(fuentes?: { router?: any; hidratacion?: any }): void;
+  actualizarVista(): void;
+}
+export function montarDevtoolsMita(opciones?: {
+  contenedor?: HTMLElement;
+  router?: any;
+  hidratacion?: any;
+}): { elemento: HTMLElement; conectar(f?: any): void; actualizarVista(): void; destruir(): void } | null;
+
+// --- v2.9.0: Plataforma SSR 6 Niveles (mita-dom/ssr-pro) ---
+export function renderizarAStringSSR(opciones: {
+  head?: string;
+  shell: string;
+  fragmentosDiferidos?: any[];
+  datosHidratacion?: Record<string, any> | null;
+  lang?: string;
+  tiempoMaximoMs?: number;
+}): Promise<string>;
+export function detectarDesajusteHidratacion(
+  nodoServidor: HTMLElement | null,
+  htmlEsperadoCliente: string
+): { coincide: boolean; diferencias: string[]; firmaServidor: string; firmaCliente: string };
+export function resolverManifiestoVite(
+  manifiesto: Record<string, { file: string; css?: string[]; imports?: string[]; isEntry?: boolean }>,
+  entrada: string,
+  opciones?: { base?: string; entradasPrefetch?: string[] }
+): {
+  scripts: string[];
+  estilos: string[];
+  modulepreloads: string[];
+  prefetches: string[];
+  headHtml: string;
+  scriptsHtml: string;
+};
+export function generarLinksPrefetch(urls?: string[], opciones?: { tipo?: 'prefetch' | 'modulepreload' }): string;
+export function crearRespuestaSSE(
+  alConectar: (canal: {
+    enviar(datos: any, opts?: { evento?: string; id?: string; retryMs?: number }): void;
+    comentario(texto: string): void;
+    cerrar(): void;
+  }) => void | Promise<void>,
+  opciones?: { headers?: HeadersInit; signal?: AbortSignal }
+): Response;
+export function crearClienteSSE(
+  url: string,
+  opciones?: { eventos?: string[]; EventSourceImpl?: any; parseJson?: boolean }
+): { estado: Signal<any>; fuente?: any; cerrar(): void };
+export function crearClienteWebSocket(
+  url: string,
+  opciones?: { autoReconectar?: boolean; maxReintentos?: number; retrasoBaseMs?: number; WebSocketImpl?: any }
+): { estado: Signal<any>; enviar(payload: any): { enviado: boolean; encolado: boolean }; cerrar(): void };
+export function definirComponenteServidor<P = Record<string, any>>(
+  nombre: string,
+  renderAsyncFn: (props: P, contexto?: any) => Promise<string> | string
+): { nombre: string; soloServidor: true; renderizarEnServidor(props: P, contexto?: any): Promise<string> };
+export function serializarEstadoResumible(estadoPorId: Record<string, any>): string;
+export function activarResumabilidadPorDelegacion(config: {
+  raiz?: Document | HTMLElement;
+  cargadoresAccion: Record<string, () => Promise<(ctx: any) => void | Promise<void>>>;
+}): { obtenerEstado(): Record<string, any>; destruir(): void };
+export function crearCacheLRU(capacidadMaxima?: number): {
+  get(clave: string): any;
+  set(clave: string, valor: any): void;
+  delete(clave: string): boolean;
+  clear(): void;
+  size(): number;
+};
+export function crearCacheISR(opciones?: {
+  ttlSegundos?: number;
+  staleWhileRevalidateSegundos?: number;
+  capacidadMaxima?: number;
+  almacen?: { get(k: string): any; set(k: string, v: any): any; delete(k: string): any };
+}): {
+  obtenerORegenerar<T>(
+    clave: string,
+    generadorFn: () => Promise<T> | T
+  ): Promise<{ valor: T; estadoCache: 'HIT' | 'STALE' | 'MISS'; revalidandoEnFondo: boolean }>;
+  invalidar(clave: string): Promise<void>;
+  esperarRevalidacion(clave: string): Promise<void>;
+};
+export function calcularETag(contenido: string | Uint8Array): Promise<string>;
+export function aplicarETagAResponse(request: Request, response: Response): Promise<Response>;
+export function comprimirRespuestaHTTP(
+  request: Request,
+  response: Response,
+  opciones?: { umbralBytes?: number }
+): Promise<Response>;
+export function construirRutasDesdeMapaArchivos(
+  mapaArchivos: Record<string, Record<string, any>>,
+  opciones?: { prefijoBase?: string }
+): Array<Record<string, any>>;
+
+// --- v2.9.0: Vue 3 DX (mita-dom/vue-dx) y Vite Alias / Autocompletado ---
+export function computado<T>(calcularFn: () => T): {
+  get(): T;
+  suscribir(cb: (val: T) => void): () => void;
+  destruir(): void;
+};
+export function observar<T>(
+  fuente: { get(): T } | (() => T),
+  callback: (nuevo: T, anterior: T | undefined) => void,
+  opciones?: { inmediato?: boolean; unaVez?: boolean }
+): () => void;
+export function observarEfecto(fn: () => void): () => void;
+export function definirProps(
+  elemento: HTMLElement | Record<string, any>,
+  esquema: Record<
+    string,
+    { tipo?: Function; requerido?: boolean; defecto?: any; validador?: (v: any) => boolean }
+  >
+): { props: Record<string, any>; advertencias: string[]; valido: boolean };
+export function definirEmits(
+  elemento: EventTarget,
+  eventosPermitidos?: string[]
+): (nombreEvento: string, detalle?: any) => boolean;
+export function proveer<T>(clave: string | symbol, valor: T): () => void;
+export function inyectar<T>(clave: string | symbol, valorPorDefecto?: T): T;
+export function vincularModelo(
+  signal: { get(): any; set(v: any): any; suscribir(cb: (v: any) => void): () => void },
+  campo: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | null,
+  modificadores?: { trim?: boolean; number?: boolean; lazy?: boolean }
+): () => void;
+export function crearAliasViteMita(
+  dirRaiz?: string,
+  aliasExtra?: Record<string, string>
+): Record<string, string>;
+export function generarJsConfigAlias(
+  pathsExtra?: Record<string, string[]>
+): { compilerOptions: Record<string, any>; include: string[] };

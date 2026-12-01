@@ -6,7 +6,9 @@ import { crearEstadoGlobal } from './signals.js';
  * Al ser modular, el cliente decide si importarlo o no.
  */
 
-// Signal global que contiene la ruta actual de la aplicación
+/**
+ * 🧭 Signal global que contiene el `pathname` actual de la aplicación (Modo Declarativo).
+ */
 export const rutaActual = crearEstadoGlobal('/');
 
 // Si estamos en un entorno de navegador (no Node.js durante los tests)

@@ -1,6 +1,6 @@
 {
   "name": "mita-dom",
-  "version": "2.8.0",
+  "version": "2.9.0",
   "homepage": "https://github.com/moonhuntercode/mita-dom#readme",
   "repository": {
     "type": "git",
@@ -34,14 +34,58 @@
       "types": "./types/index.d.ts",
       "default": "./dist/mita-dom.js"
     },
-    "./signals": "./src/core/signals.js",
-    "./async": "./src/core/asyncGraph.js",
-    "./rust": "./src/core/rustGuard.js",
-    "./ssr": "./src/core/ssr.js",
-    "./props": "./src/core/propsYDefer.js",
-    "./element": "./src/core/mitaElement.js",
-    "./ui": "./src/utils/uiModeracionYComunidad.js",
-    "./devtools": "./src/utils/fullstackYDevtools.js",
+    "./signals": {
+      "types": "./types/index.d.ts",
+      "default": "./src/core/signals.js"
+    },
+    "./async": {
+      "types": "./types/index.d.ts",
+      "default": "./src/core/asyncGraph.js"
+    },
+    "./router": {
+      "types": "./types/index.d.ts",
+      "default": "./src/core/dataRouter.js"
+    },
+    "./streaming": {
+      "types": "./types/index.d.ts",
+      "default": "./src/core/streamingSsr.js"
+    },
+    "./ssr-pro": {
+      "types": "./types/index.d.ts",
+      "default": "./src/core/ssrInfraYRealtime.js"
+    },
+    "./vue-dx": {
+      "types": "./types/index.d.ts",
+      "default": "./src/core/vueDx.js"
+    },
+    "./rust": {
+      "types": "./types/index.d.ts",
+      "default": "./src/core/rustGuard.js"
+    },
+    "./ssr": {
+      "types": "./types/index.d.ts",
+      "default": "./src/core/ssr.js"
+    },
+    "./props": {
+      "types": "./types/index.d.ts",
+      "default": "./src/core/propsYDefer.js"
+    },
+    "./element": {
+      "types": "./types/index.d.ts",
+      "default": "./src/core/mitaElement.js"
+    },
+    "./ui": {
+      "types": "./types/index.d.ts",
+      "default": "./src/utils/uiModeracionYComunidad.js"
+    },
+    "./devtools": {
+      "types": "./types/index.d.ts",
+      "default": "./src/utils/fullstackYDevtools.js"
+    },
+    "./devtools-panel": {
+      "types": "./types/index.d.ts",
+      "default": "./src/core/devtoolsPanel.js"
+    },
     "./package.json": "./package.json",
     "./docs/aprende/*.md": "./docs/aprende/*.md",
     "./docs/referencia/*.md": "./docs/referencia/*.md",

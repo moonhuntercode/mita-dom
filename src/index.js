@@ -24,6 +24,82 @@ export { definirComponente } from './core/componentes.js';
 export { MitaTween, Easings } from './core/mitaTween.js';
 export { MitaAnim } from './core/mitaAnim.js';
 export { MitaRouter } from './core/mitaRouter.js';
+export {
+  parsearRuta,
+  resolverRuta,
+  crearSearchParams,
+  generarRuta,
+  matchRuta,
+  matchRutas,
+  redirigir,
+  respuestaDatos,
+  crearErrorDeRuta,
+  esErrorDeRuta,
+  crearContextoRouter,
+  crearCookie,
+  crearAlmacenSesionCookie,
+  crearAlmacenSesionMemoria,
+  ejecutarCicloDeRuta,
+  crearRouterDatos,
+  crearRouterMemoria,
+  crearRouterNavegador,
+  crearRouterHash,
+  crearManejadorEstatico,
+  montarRouterEnContenedor,
+  crearStubRutas,
+  validarSiguienteRutaSegura,
+  crearGuardiaTresCapas
+} from './core/dataRouter.js';
+export {
+  escaparJsonParaHtml,
+  esperarDatos,
+  crearLimiteSuspense,
+  diferirEnStream,
+  esFragmentoStream,
+  renderizarStreamSSR,
+  leerStreamComoTexto,
+  crearHeadPorPeticion,
+  crearManejadorPeticionSSR,
+  crearMiddlewareExpressSSR,
+  leerDatosHidratacion,
+  hidratarConsultaUnaVez,
+  invalidarConsultaHidratada,
+  invalidarTodasLasConsultasHidratadas,
+  hidratarSegunEstrategia
+} from './core/streamingSsr.js';
+export {
+  crearSnapshotDevtools,
+  MitaDevtoolsPanel,
+  montarDevtoolsMita
+} from './core/devtoolsPanel.js';
+export {
+  renderizarAStringSSR,
+  detectarDesajusteHidratacion,
+  resolverManifiestoVite,
+  generarLinksPrefetch,
+  crearRespuestaSSE,
+  crearClienteSSE,
+  crearClienteWebSocket,
+  definirComponenteServidor,
+  serializarEstadoResumible,
+  activarResumabilidadPorDelegacion,
+  crearCacheLRU,
+  crearCacheISR,
+  calcularETag,
+  aplicarETagAResponse,
+  comprimirRespuestaHTTP,
+  construirRutasDesdeMapaArchivos
+} from './core/ssrInfraYRealtime.js';
+export {
+  computado,
+  observar,
+  observarEfecto,
+  definirProps,
+  definirEmits,
+  proveer,
+  inyectar,
+  vincularModelo
+} from './core/vueDx.js';
 export { MitaMeta, renderizarVistaUniversal } from './core/ssr.js';
 export {
   congelarProfundamenteInmutable,
@@ -101,7 +177,7 @@ import { telemetry, enableAIDevMode } from './core/telemetry.js';
 export { telemetry, enableAIDevMode };
 
 // 3. Plugins y DX
-export { mitaHmrPlugin } from './plugins/vite.js';
+export { mitaHmrPlugin, crearAliasViteMita, generarJsConfigAlias } from './plugins/vite.js';
 
 // 4. Utilidades de DX y Telemetría
 import { checkMitaDomVersion } from './core/versionCheck.js';

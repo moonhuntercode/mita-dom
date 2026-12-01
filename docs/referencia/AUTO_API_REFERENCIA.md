@@ -1,11 +1,169 @@
-# 🤖 Referencia de API Auto-Generada — MitaDOM v2.8.0
+# 🤖 Referencia de API Auto-Generada — MitaDOM v2.9.0
 
-- **Versión:** `v2.8.0`
-- **Fecha de Auto-Generación:** `2026-11-24`
+- **Versión:** `v2.9.0`
+- **Fecha de Auto-Generación:** `2026-12-01`
 - **Comando:** `npm run docs:auto` (`scripts/auto-docs.js`)
-- **Guía Profunda + Equivalencias `react.dev/reference/react` + Glosario:** `docs/referencia/REFERENCIA_COMPLETA_REACT_A_MITADOM_GLOSARIO_Y_PROFUNDIZACION_2026-11-23.md`
+- **Referencia Modular Estilo `react.dev/reference`:** `docs/referencia/REF_OVERVIEW_MITADOM.md`
+- **Total de Símbolos Públicos Indexados:** `152`
 
-> Este documento se regenera automáticamente leyendo los `export` y JSDoc reales de `src/` y está agrupado por categorías inspiradas en `react.dev/reference/react`.
+> Este documento se regenera automáticamente leyendo los `export` y JSDoc reales de `src/` y está verificado al 100% por `test/docs-cobertura-api.test.js`.
+
+## 🔤 Índice Alfabético A–Z de Palabras Reservadas y APIs
+
+| Símbolo / API | Tipo | Subpath Export | Resumen |
+| --- | --- | --- | --- |
+| `$` | `class` | `mita-dom` | Símbolo público exportado por el núcleo de MitaDOM. |
+| `activarResumabilidadPorDelegacion` | `function` | `mita-dom/ssr-pro` | Activa **Resumability por Delegación Global** (`0` hidratación al cargar). Escucha eventos delegados en `raiz` y recién  |
+| `actualizar$` | `function` | `mita-dom` | Símbolo público exportado por el núcleo de MitaDOM. |
+| `aplicarETagAResponse` | `function` | `mita-dom/ssr-pro` | Aplica `ETag` a un `Response` y devuelve **`304 Not Modified`** (0 bytes de body) si coincide `If-None-Match`. |
+| `auditarHistorial$` | `function` | `mita-dom` | Símbolo público exportado por el núcleo de MitaDOM. |
+| `calcularETag` | `function` | `mita-dom/ssr-pro` | Calcula un **ETag débil (`W/"..."`)** usando SHA-256 (Web Crypto API, compatible Node 24 y Edge). |
+| `calcularRecomendacionSemVer` | `function` | `mita-dom/devtools` | 📦 `SemVer Release Advisor`: Ayuda al mantenedor a decidir si puede dejar la versión actual o a qué número exacto debe s |
+| `cambiarEstrategiaRender` | `function` | `mita-dom/async` | 🔄 Alias explícito y ultra-legible para cambiar la estrategia de una ruta existente. |
+| `CATALOGO_DIAGNOSTICOS_AGENTE` | `const` | `mita-dom/async` | Catálogo estable de códigos de diagnóstico diseñados para humanos y Agentes IA. |
+| `checkMitaDomVersion` | `function` | `mita-dom` | Comprueba de forma asíncrona si existe una nueva versión de MitaDOM Se recomienda invocar esto solo en entornos de desar |
+| `CIENTIFICOS_DEMO` | `const` | `mita-dom/props` | Catálogo oficial de científicos para demos y tests del tutorial de Props. |
+| `comprimirRespuestaHTTP` | `function` | `mita-dom/ssr-pro` | Comprime un `Response` HTTP con `CompressionStream` (`gzip` / `deflate`) según `Accept-Encoding`. Evita comprimir respue |
+| `computado` | `function` | `mita-dom/vue-dx` | Crea un valor reactivo derivado que auto-rastrea **múltiples** Signals (equivalente a `computed()` de Vue 3). |
+| `congelarProfundamenteInmutable` | `function` | `mita-dom/rust` | Congela recursivamente un objeto o array para simular una referencia inmutable `&T` de Rust. |
+| `construirRutasDesdeMapaArchivos` | `function` | `mita-dom/ssr-pro` | Convierte un mapa de módulos por archivo (compatible con `import.meta.glob('./pages/**\/*.js')` de Vite o escaneo con `f |
+| `crearAccionServidorIsomorfica` | `function` | `mita-dom/devtools` | 🖥️ Crea una Acción de Servidor Isomórfica (Inspirada en Server Actions para Node.js + Express + ORM). Permite ejecutar  |
+| `crearAliasViteMita` | `function` | `mita-dom` | Genera un mapa estándar de alias para `vite.config.js` (`resolve.alias`) evitando rutas relativas `../../../`. Compatibl |
+| `crearAlmacenSesionCookie` | `function` | `mita-dom/router` | Almacén de sesiones en cookie firmada (`createCookieSessionStorage`). |
+| `crearAlmacenSesionMemoria` | `function` | `mita-dom/router` | Almacén de sesiones en memoria del servidor con ID en cookie (`createMemorySessionStorage`). |
+| `crearAmbitoConLimpiezaAutomatica` | `function` | `mita-dom/rust` | 🦀 Ownership & RAII Scope (`Drop` Trait de Rust para Web Components): Agrupa todas las suscripciones a Signals, efectos, |
+| `crearCacheISR` | `function` | `mita-dom/ssr-pro` | Motor **ISR (Incremental Static Regeneration)** por ruta con caché LRU o adaptador externo (**Redis**). - Dentro de `ttl |
+| `crearCacheLRU` | `function` | `mita-dom/ssr-pro` | Caché **LRU (Least Recently Used)** en memoria con complejidad O(1). Compatible con la interfaz `{ get, set, delete, cle |
+| `crearClienteSSE` | `function` | `mita-dom/ssr-pro` | Cliente SSE reactivo conectado a un `Signal` de MitaDOM (ideal para notificaciones, dashboards y logs). |
+| `crearClienteWebSocket` | `function` | `mita-dom/ssr-pro` | Cliente **WebSocket bidireccional** con reconexión automática (backoff exponencial), cola de mensajes offline y estado r |
+| `crearContextoRouter` | `function` | `mita-dom/router` | Crea un contenedor de contexto tipado y aislado por navegación/petición HTTP (`RouterContextProvider`). Evita usar `glob |
+| `crearControladorAuth` | `function` | `mita-dom` | 🔐 Controlador Reactivo de Autenticación con Render Condicional (Login / Registro / Logout). Permite montar en cualquier |
+| `crearControladorCrudCategorias` | `function` | `mita-dom` | 1. 📦 CRUD Completo Multi-Categoría con Filtración, Búsqueda y Auditoría Ideal para administrar Empleos, Productos, Curs |
+| `crearControladorEstrategiaPorVista` | `function` | `mita-dom` | 2. 🌐 Controlador Granular de Estrategia de Render por Vista (`Hybrid`, `SSR`, `SSG`, `CSR`) Permite configurar, cambiar |
+| `crearControladorFetchingPorModo` | `function` | `mita-dom/devtools` | 📡 Controlador Pedagógico de Data Fetching con 2 Modos de Disparo: - `'al-hacer-click'` (Lazy / Bajo Demanda): NO hace n |
+| `crearControladorPaginacion` | `function` | `mita-dom/ui` | 📄 Controlador Reactivo de Paginación UI (Ahorra nodos en el DOM y memoria RAM). |
+| `crearControladorSalaChatYGrupos` | `function` | `mita-dom/ui` | 💬 Controlador de Salas de Chat y Grupos con: - Ventana modal obligatoria de aceptación de reglas antes de dejar entrar  |
+| `crearControlSpam` | `function` | `mita-dom` | Crea un guardián Anti-Spam con control de frecuencia (cooldown), detección de mensajes duplicados, límite de longitud y  |
+| `crearCookie` | `function` | `mita-dom/router` | Crea una cookie isomórfica (Web Standards) con firma opcional HMAC-SHA256 y rotación de secretos (`createCookie`). path? |
+| `crearEfecto` | `function` | `mita-dom/signals` | ⚡ Crea un efecto reactivo con auto-rastreo de dependencias. Cualquier Signal leído con `.get()` dentro de `fn` re-ejecut |
+| `crearErrorDeRuta` | `function` | `mita-dom/router` | Crea una respuesta de error estructurada para Error Boundaries por ruta. |
+| `crearEstadoCompartido` | `function` | `mita-dom/signals` | 🤝 Crea o recupera un Estado Compartido con nombre explícito. Pensado para máxima claridad y legibilidad al compartir da |
+| `crearEstadoGlobal` | `function` | `mita-dom/signals` | Crea un estado global. Ideal para compartir datos entre múltiples componentes (ej. Sesión, Tema, Configuración). Provee  |
+| `crearEstadoLocal` | `function` | `mita-dom/signals` | Crea un estado local. Ideal para uso efímero dentro de un solo componente web (ej. contadores, formularios). Provee feed |
+| `crearEstadoOptimistaConRollback` | `function` | `mita-dom/async` | 🛡️ Solid 2.0 Speculative State + React 19 `useOptimistic`: Aplica un cambio inmediato en la UI y revierte automáticamen |
+| `crearEstadoReactivoInmutable` | `function` | `mita-dom/rust` | 🦀 Crea un estado reactivo protegido con instantáneas inmutables (estilo Rust `&T`) y límite detector de fugas de suscri |
+| `crearEstadoVinculado` | `function` | `mita-dom/async` | 🔗 Angular 20 `linkedSignal` + Solid 2.0 Cascading Signal: Crea un estado escribible cuyo valor se recalcula/resetea aut |
+| `crearFetcherConCacheYEstados` | `function` | `mita-dom/ui` | 📡 Controlador de Data Fetching con Caché TTL y Ahorro de Recursos. Evita golpear la base de datos o red innecesariament |
+| `crearFormularioReactivoConSignals` | `function` | `mita-dom/props` | 📝 Crea un Formulario Reactivo Basado en Signals (Inspirado en `Signal Forms` de `angular.dev/tutorials/signal-forms`).  |
+| `crearFormularioReusable` | `function` | `mita-dom` | Crea un formulario HTML5 semántico, accesible y 100% re-usable para Login, Registro, Contacto, Anuncios o Configuración. |
+| `crearFuncionServidor` | `function` | `mita-dom/async` | 🌐 Solid 2.0 Server Function (RPC Isomórfico Request/Response): Envuelve una función de servidor (Express/Node) con esta |
+| `crearFuncionServidorEnVivo` | `function` | `mita-dom/async` | 📡 Solid 2.0 `live(async function* ...)` — Server Function en Tiempo Real (SSE / Async Iterator): Consume un generador a |
+| `crearGestorBitacoraPorHora` | `function` | `mita-dom/devtools` | 🕒 Gestor de Changelogs Combinados, Versiones y Copias por Hora (Hourly Snapshots & Checklists) para la sección `/blog`  |
+| `crearGestorConsentimiento` | `function` | `mita-dom` | Crea o recupera un controlador compartido y auto-administrable de Consentimiento. |
+| `crearGestorGamificacionLectura` | `function` | `mita-dom` | 3. 🏆 Gestor de Gamificación de Lectura, Resaltado de Texto y Analíticas de Precisión |
+| `crearGestorPerfilesYDispositivo` | `function` | `mita-dom/ui` | 👤 Gestor de Perfiles Rápidos (sin obligar a registrar cuenta), Detección de Dispositivo en DB Local, Regla de 15 Días p |
+| `crearGestorTemaYAnimacionNavegacion` | `function` | `mita-dom/devtools` | 🎨 Gestor Reactivo de Paletas de Colores CSS3 y Manera/Animación de Navegación del Router. |
+| `crearGuardiaTresCapas` | `function` | `mita-dom/router` | Construye una **Defensa en 3 Capas** sincronizada sobre el mismo `userId` de sesión (patrón SolidStart): 1. **Capa 1 (`m |
+| `crearHeadPorPeticion` | `function` | `mita-dom/streaming` | Crea un gestor de `<head>` aislado por petición HTTP (sin singletons globales). Garantiza 0 contaminación entre usuarios |
+| `crearLimiteSuspense` | `function` | `mita-dom/streaming` | Frontera Suspense coordinada para múltiples promesas simultáneas (`crearLimiteSuspense`). Mantiene un único `fallback` c |
+| `crearManejadorEstatico` | `function` | `mita-dom/router` | Crea un manejador estático para SSR/SSG en servidor (`createStaticHandler`). Cada llamada a `consultar(request)` está 10 |
+| `crearManejadorPeticionSSR` | `function` | `mita-dom/streaming` | Crea un manejador HTTP SSR/Streaming estándar (`(Request) => Promise<Response>`). - 100% Request-Scoped: cada petición t |
+| `crearMemoAsincrono` | `function` | `mita-dom/async` | ⚡ Solid 2.0 Async Graph + Angular `resource()`: Crea un cómputo asíncrono reactivo que: - Rastrea automáticamente cualqu |
+| `crearMiddlewareExpressSSR` | `function` | `mita-dom/streaming` | Adaptador ligero para conectar `crearManejadorPeticionSSR` directamente en Express 5 (`app.use(...)`). Soporta tanto res |
+| `crearRecurso` | `function` | `mita-dom` | Crea un recurso reactivo a partir de una promesa o función asíncrona. Ideal para el "Granular Fetching". |
+| `crearRespuestaSSE` | `function` | `mita-dom/ssr-pro` | Crea una respuesta HTTP **Server-Sent Events (SSE)** estándar (`text/event-stream`). Compatible con Node.js 24, Express  |
+| `crearRouterDatos` | `function` | `mita-dom/router` | Crea un Data Router completo de MitaDOM con soporte de los 3 modos, loaders, actions, fetchers, bloqueadores, prefetch,  |
+| `crearRouterHash` | `function` | `mita-dom/router` | Atajo: Router por Hash (`#/ruta` — `createHashRouter`). |
+| `crearRouterMemoria` | `function` | `mita-dom/router` | Atajo: Router en memoria (tests, Electron, widgets embebidos — `createMemoryRouter`). |
+| `crearRouterNavegador` | `function` | `mita-dom/router` | Atajo: Router de navegador (`History API` + `ViewTransitions` — `createBrowserRouter`). |
+| `crearSearchParams` | `function` | `mita-dom/router` | Crea un `URLSearchParams` desde string, objeto o iterable. |
+| `crearSistemaModeracionAnuncios` | `function` | `mita-dom/ui` | 📢 Sistema Integral de Anuncios con: - Descargo de Responsabilidad Legal editable y visible. - Badge `"⚠️ No Verificado" |
+| `crearSnapshotDevtools` | `function` | `mita-dom/devtools-panel` | Crea un snapshot estructurado del estado actual de la aplicación para DevTools o consola (`mita.inspect()`). |
+| `crearStubRutas` | `function` | `mita-dom/router` | Helper de testing (`createRoutesStub`) para montar rutas aisladas con `loader`, `action` y `errorBoundary` en Vitest/Nod |
+| `definirComponente` | `function` | `mita-dom` | Define un nuevo Web Component de forma funcional o basada en opciones (Options API). Provee una excelente Experiencia de |
+| `definirComponenteServidor` | `function` | `mita-dom/ssr-pro` | Define un **Componente Solo-Servidor Asíncrono** (0 KB de JS enviado al cliente). Ejecuta consultas SQL/ORM directamente |
+| `definirEmits` | `function` | `mita-dom/vue-dx` | Crea un emisor de `CustomEvent` validado contra una lista declarada de eventos (equivalente a `defineEmits()` de Vue 3). |
+| `definirEstrategiaRenderRuta` | `function` | `mita-dom/async` | 🧭 Define o cambia en 1 línea la estrategia de renderizado para una ruta específica. |
+| `definirProps` | `function` | `mita-dom/vue-dx` | Lee, convierte y valida props de un Web Component con defaults y avisos claros (equivalente a `defineProps()` de Vue 3). |
+| `detectarDesajusteHidratacion` | `function` | `mita-dom/ssr-pro` | Compara la estructura/firma del HTML entregado por servidor contra lo esperado por el cliente para detectar **Hydration  |
+| `diferirEnStream` | `function` | `mita-dom/streaming` | Declara un fragmento asíncrono diferido para Streaming SSR (`diferirEnStream`). Se pinta primero su `fallback` dentro de |
+| `Easings` | `const` | `mita-dom` | Símbolo público exportado por el núcleo de MitaDOM. |
+| `ejecutarCicloDeRuta` | `function` | `mita-dom/router` | Ejecuta middlewares + action (si aplica) + loaders en paralelo para una URL dada. Reutilizado tanto por el Data Router d |
+| `ejecutarConsejeroMitaDoc` | `function` | `mita-dom/devtools` | 🩺 `Mita Doc Advisor`: Analiza la aplicación en vivo y aconseja al desarrollador qué está usando BIEN y qué debería corr |
+| `ejecutarSuiteVerificacionMita` | `function` | `mita-dom/rust` | 🧪 Suite Automática de Auto-Verificación de Mita-DOM (Ejecutable en Browser y en Node Tests). Verifica las garantías tip |
+| `eliminarEstadoCompartido` | `function` | `mita-dom/signals` | 🧹 Elimina un Estado Compartido del registro y limpia sus suscriptores. Útil en tests o al cerrar sesión administrativa. |
+| `emitirDiagnosticoAgente` | `function` | `mita-dom/async` | 🤖 Emite un diagnóstico estructurado legible tanto por desarrolladores como por Agentes IA. |
+| `enableAIDevMode` | `function` | `mita-dom` | Símbolo público exportado por el núcleo de MitaDOM. |
+| `escaparJsonParaHtml` | `function` | `mita-dom/streaming` | Escapa JSON para incrustarlo en `<script>` sin vulnerabilidad XSS (`</script>`, `<!--`, U+2028/U+2029). |
+| `esErrorDeRuta` | `function` | `mita-dom/router` | Determina si un error atrapado es una respuesta de error HTTP de ruta (`isRouteErrorResponse`). |
+| `esFragmentoStream` | `function` | `mita-dom/streaming` | Determina si un objeto es un fragmento diferido creado con `diferirEnStream()`. |
+| `esperarDatos` | `function` | `mita-dom/streaming` | Primitiva `<Await>` / Suspense individual en Light DOM (`esperarDatos`). - Muestra `fallback` mientras la promesa está p |
+| `estado$` | `const` | `mita-dom` | Símbolo público exportado por el núcleo de MitaDOM. |
+| `ESTRATEGIAS_RENDER_MITA` | `const` | `mita-dom/async` | 🌐 Catálogo claro de las 5 estrategias de renderizado soportadas por MitaDOM (combinando SPA, SSR, SSG, Hybrid Islands y |
+| `filtrarColeccion` | `function` | `mita-dom` | 🔍 Filtra una colección de objetos por término de búsqueda y categoría. Ideal para buscadores de documentación, salas de |
+| `generarJsConfigAlias` | `function` | `mita-dom` | Genera el objeto `compilerOptions.paths` para `jsconfig.json` o `tsconfig.json`, sincronizado con `crearAliasViteMita()` |
+| `generarLinksPrefetch` | `function` | `mita-dom/ssr-pro` | Genera etiquetas `<link rel="prefetch">` y `<link rel="modulepreload">` para rutas futuras. |
+| `generarRuta` | `function` | `mita-dom/router` | Genera una URL concreta rellenando `:param`, `:param?` y `*` splat (`generatePath`). |
+| `hidratarConsultaUnaVez` | `function` | `mita-dom/streaming` | Patrón **"Queries Render Once"** (adoptar datos SSR sin doble `fetch` en hidratación). - Si el servidor ya serializó la  |
+| `hidratarSegunEstrategia` | `function` | `mita-dom/streaming` | Orquestador oficial de **Hidratación por Estrategia** (`CSR` \| `SSR` \| `SSG` \| `HYBRID` Islands). - **`CSR`**: monta la  |
+| `invalidarConsultaHidratada` | `function` | `mita-dom/streaming` | Invalida una consulta cacheada tras una mutación (ej. `signIn`, `signOut`, creación de pedido). |
+| `invalidarTodasLasConsultasHidratadas` | `function` | `mita-dom/streaming` | Invalida TODAS las consultas hidratadas (útil al iniciar o cerrar sesión para refrescar `<Header>` y rutas protegidas). |
+| `inyectar` | `function` | `mita-dom/vue-dx` | Inyecta un valor provisto previamente por un ancestro o módulo raíz (`inject()` de Vue 3). |
+| `leer$` | `function` | `mita-dom` | Símbolo público exportado por el núcleo de MitaDOM. |
+| `leerDatosHidratacion` | `function` | `mita-dom/streaming` | Lee los datos de hidratación serializados por el servidor en `window.__MITA_HYDRATION__`. |
+| `leerEstadoInmutable` | `function` | `mita-dom/rust` | 📖 Préstamo Inmutable (`&T` en Rust): Devuelve el valor actual del Signal profundamente congelado (`Object.freeze`). Cua |
+| `leerPropsDeElemento` | `function` | `mita-dom/props` | 📖 Lee las props de un Web Component combinando: 1) Valores por defecto (`valoresPorDefecto`), 2) Atributos HTML declara |
+| `leerStreamComoTexto` | `function` | `mita-dom/streaming` | Consume un `ReadableStream<Uint8Array>` completo a string UTF-8 (útil en SSG, tests o bots). |
+| `limpiarDiagnosticosAgente` | `function` | `mita-dom/async` | 🧹 Limpia el historial de diagnósticos (útil en tests y DevTools). |
+| `listarEstadosCompartidos` | `function` | `mita-dom/signals` | 📋 Lista todos los estados compartidos activos para inspección en Panel Admin / DevTools. |
+| `matchRuta` | `function` | `mita-dom/router` | Evalúa si un patrón de ruta coincide con un `pathname` concreto (`matchPath`). |
+| `matchRutas` | `function` | `mita-dom/router` | Empareja un árbol de rutas anidadas (`children`, `index`, `:params`, `*`) contra una ubicación (`matchRoutes`). |
+| `medirPresupuestoDeRenderizado` | `function` | `mita-dom/rust` | ⏱️ Guardián de Performance: mide cuánto tarda una función de renderizado o cálculo y alerta si supera el presupuesto de  |
+| `MitaAnim` | `class` | `mita-dom` | MitaAnim - Envoltura pragmática sobre la Web Animations API (WAAPI). Permite ejecutar transiciones sobre el Light/Shadow |
+| `MitaDevtoolsPanel` | `class` | `mita-dom/devtools-panel` | Web Component nativo `<mita-devtools>` en Light DOM semántico. Se conecta opcionalmente a un `router` (`panel.conectar({ |
+| `MitaElement` | `class` | `mita-dom/element` | Clase base MitaElement para crear Web Components Nativos con ciclo de vida completo y legible. Orden garantizado del cic |
+| `mitaHmrPlugin` | `function` | `mita-dom` | Plugin oficial de MitaDOM para Vite que activa HMR granular en plantillas `.html?raw`. |
+| `MitaMeta` | `const` | `mita-dom/ssr` | 🏷️ Gestor Isomórfico de SEO y `<head>` (Funciona en Node SSR/SSG y en Browser SPA). |
+| `mitaResult` | `function` | `mita-dom` | Patrón "Result" (Inspirado en Rust y Go) Evita el uso del destructivo `try/catch` que rompe el flujo léxico y obliga al  |
+| `MitaRouter` | `class` | `mita-dom` | MitaRouter - Paginación Animada NATIVA. Consume `<template data-path="/ruta">` de su Light DOM y los renderiza con anima |
+| `MitaTween` | `class` | `mita-dom` | Símbolo público exportado por el núcleo de MitaDOM. |
+| `montarDevtoolsMita` | `function` | `mita-dom/devtools-panel` | Monta e inicializa rápidamente el panel DevTools Light DOM conectado al router y reporte de hidratación. Funciona de for |
+| `montarRouterEnContenedor` | `function` | `mita-dom/router` | Renderiza una cadena de rutas anidadas en Light DOM resolviendo `<mita-outlet></mita-outlet>` y atrapando errores por ru |
+| `mutarEstadoConHistorial` | `function` | `mita-dom/rust` | ✍️ Préstamo Mutable Controlado (`&mut T` en Rust): Actualiza el estado de forma atómica, congela el nuevo snapshot para  |
+| `navegarA` | `function` | `mita-dom` | Función helper para navegar programáticamente con Graceful Fallback (Navigation API -> History API -> SSR Signal) |
+| `observar` | `function` | `mita-dom/vue-dx` | Observa un Signal o función getter y ejecuta `callback(valorNuevo, valorAnterior)` solo cuando cambia (equivalente a `wa |
+| `observarEfecto` | `function` | `mita-dom/vue-dx` | Alias ergonómico de `crearEfecto(fn)` (equivalente a `watchEffect()` de Vue 3). |
+| `obtenerDiagnosticosAgente` | `function` | `mita-dom/async` | 📋 Devuelve una copia inmutable del historial de diagnósticos emitidos para humanos/Agentes IA. |
+| `obtenerEstadoCompartido` | `function` | `mita-dom/signals` | 🔎 Recupera un Estado Compartido previamente registrado por su nombre. |
+| `obtenerHistorialDeMutaciones` | `function` | `mita-dom/rust` | 📜 Obtiene el historial auditable de mutaciones realizadas con `mutarEstadoConHistorial()`. |
+| `obtenerHuellaDispositivoLocal` | `function` | `mita-dom/ui` | Genera o recupera una huella determinista del dispositivo en la DB Local (`localStorage`) para reconocer si es el mismo  |
+| `obtenerMapaEstrategiasRender` | `function` | `mita-dom/async` | 📋 Lista todas las rutas configuradas con su estrategia de render activa. |
+| `obtenerUrlImagenCientifico` | `function` | `mita-dom/props` | 👩‍🔬 Helper Oficial del Tutorial "Pasando Props a un Componente" (Inspirado en `react.dev/learn/passing-props-to-a-comp |
+| `PALETAS_COLORES_MITA` | `const` | `mita-dom/devtools` | Símbolo público exportado por el núcleo de MitaDOM. |
+| `parsearRuta` | `function` | `mita-dom/router` | Parsea una URL o ruta relativa en `{ pathname, search, hash }`. |
+| `pasarPropsAElemento` | `function` | `mita-dom/props` | 📦 Pasa un objeto de Props rico (objetos anidados, números, booleanos, funciones) a un Web Component en Light DOM y disp |
+| `proveer` | `function` | `mita-dom/vue-dx` | Provee un servicio o configuración por clave para cualquier componente descendiente (`provide()` de Vue 3). |
+| `redirigir` | `function` | `mita-dom/router` | Crea una respuesta de redirección HTTP estándar (`redirect`). |
+| `renderCondicional` | `const` | `mita-dom` | Motor de Renderizado Condicional Granular para MitaDOM. Evalúa un Signal y decide qué template insertar dentro del nodo  |
+| `renderizarAStringSSR` | `function` | `mita-dom/ssr-pro` | Renderiza un documento SSR completo a `string` HTML (`renderToString` equivalente). Útil para SSG, caché HTML, bots o re |
+| `renderizarSiSeCumpleCondicion` | `function` | `mita-dom/rust` | 🔀 Wrapper Verboso y Auto-Explicativo sobre `renderCondicional`. Ideal para desarrolladores que prefieren nombres de pro |
+| `renderizarStreamSSR` | `function` | `mita-dom/streaming` | Renderiza un documento HTML completo en **Streaming SSR real** (`ReadableStream<Uint8Array>`). - Chunk 1 inmediato: `<!d |
+| `renderizarVistaDiferida` | `function` | `mita-dom/props` | ⏳ Renderiza una Vista Diferida (Inspirado en `Deferrable Views / @defer` de `angular.dev/tutorials/deferrable-views`). P |
+| `renderizarVistaUniversal` | `function` | `mita-dom/ssr` | 🚀 Renderizador Universal de Vistas de MitaDOM. Soporta las 4 estrategias: - `'ssr'`: Server-Side Rendering dinámico por |
+| `resolverManifiestoVite` | `function` | `mita-dom/ssr-pro` | Resuelve recursivamente el `manifest.json` generado por Vite (`build.manifest: true`) devolviendo `<link rel="stylesheet |
+| `resolverRuta` | `function` | `mita-dom/router` | Resuelve una ruta destino (absoluta o relativa) respecto a una ruta origen. |
+| `respuestaDatos` | `function` | `mita-dom/router` | Envuelve datos con status y headers HTTP personalizados (`data()`). |
+| `rutaActual` | `const` | `mita-dom` | 🧭 Signal global que contiene el `pathname` actual de la aplicación (Modo Declarativo). |
+| `sanitizarTexto` | `function` | `mita-dom` | 🔒 Sanitiza strings antes de inyectarlos en el DOM Justificación: Previene que un usuario malicioso inyecte un <script>  |
+| `serializarEstadoResumible` | `function` | `mita-dom/ssr-pro` | Serializa el estado resumible (tipo Qwik) en un bloque `<script type="application/json">` para reanudar sin hidratar en  |
+| `Signal` | `class` | `mita-dom/signals` | Motor Reactivo Granular Avanzado (Signals con CRUD, Auth y Telemetría) |
+| `SignalDerivado` | `class` | `mita-dom/signals` | 🧠 SignalDerivado (Estado Derivado o Calculado) Inspirado en Vue.js (computed) y SolidJS (createMemo). Actúa como un cac |
+| `simularComandoCliMita` | `function` | `mita-dom` | Genera en memoria los archivos para un componente, store, página universal o diagnóstico `doctor`. |
+| `sinRastrear` | `function` | `mita-dom/signals` | 🙈 Ejecuta una función leyendo o mutando Signals SIN registrarlos como dependencias del `crearEfecto()` activo (equivale |
+| `telemetry` | `const` | `mita-dom` | Símbolo público exportado por el núcleo de MitaDOM. |
+| `validarSiguienteRutaSegura` | `function` | `mita-dom/router` | Valida un parámetro `next` de redirección post-login para prevenir **Open Redirect** (`safeNext`). Acepta únicamente rut |
+| `vincularModelo` | `function` | `mita-dom/vue-dx` | Enlace bidireccional de formularios (`v-model` de Vue 3 en 1 línea) sobre un Signal nativo. Soporta `<input>`, `<textare |
+| `vincularTexto` | `const` | `mita-dom` | 🎯 Enlaza un Signal directamente al `textContent` de un nodo DOM (Granular Light DOM). Nunca usa `innerHTML`, previniend |
 
 ## 🧭 Mapa Rápido (React → MitaDOM)
 
@@ -24,14 +182,18 @@
 | Grupo | Archivo Fuente | Símbolos Públicos Exportados |
 | --- | --- | --- |
 | 1. | `src/core/signals.js` | `Signal`, `SignalDerivado`, `crearEstadoGlobal`, `crearEstadoLocal`, `crearEfecto`, `sinRastrear`, `crearEstadoCompartido`, `obtenerEstadoCompartido`, `listarEstadosCompartidos`, `eliminarEstadoCompartido` |
+| 1. | `src/core/vueDx.js` | `computado`, `observar`, `observarEfecto`, `definirProps`, `definirEmits`, `proveer`, `inyectar`, `vincularModelo` |
 | 1. | `src/core/render.js` | `renderCondicional`, `vincularTexto` |
 | 1. | `src/core/resource.js` | `crearRecurso` |
 | 2. | `src/core/mitaElement.js` | `MitaElement` |
 | 2. | `src/core/componentes.js` | `definirComponente` |
 | 2. | `src/core/propsYDefer.js` | `obtenerUrlImagenCientifico`, `CIENTIFICOS_DEMO`, `pasarPropsAElemento`, `leerPropsDeElemento`, `renderizarVistaDiferida`, `crearFormularioReactivoConSignals` |
 | 3. | `src/core/asyncGraph.js` | `CATALOGO_DIAGNOSTICOS_AGENTE`, `emitirDiagnosticoAgente`, `obtenerDiagnosticosAgente`, `limpiarDiagnosticosAgente`, `crearMemoAsincrono`, `crearEstadoVinculado`, `crearEstadoOptimistaConRollback`, `crearFuncionServidor`, `crearFuncionServidorEnVivo`, `ESTRATEGIAS_RENDER_MITA`, `definirEstrategiaRenderRuta`, `cambiarEstrategiaRender`, `obtenerMapaEstrategiasRender` |
+| 3. | `src/core/dataRouter.js` | `parsearRuta`, `resolverRuta`, `crearSearchParams`, `generarRuta`, `matchRuta`, `matchRutas`, `redirigir`, `respuestaDatos`, `crearErrorDeRuta`, `esErrorDeRuta`, `crearContextoRouter`, `crearCookie`, `crearAlmacenSesionCookie`, `crearAlmacenSesionMemoria`, `ejecutarCicloDeRuta`, `crearRouterDatos`, `crearRouterMemoria`, `crearRouterNavegador`, `crearRouterHash`, `crearManejadorEstatico`, `montarRouterEnContenedor`, `crearStubRutas`, `validarSiguienteRutaSegura`, `crearGuardiaTresCapas` |
+| 3. | `src/core/streamingSsr.js` | `escaparJsonParaHtml`, `esperarDatos`, `crearLimiteSuspense`, `diferirEnStream`, `esFragmentoStream`, `renderizarStreamSSR`, `leerStreamComoTexto`, `crearHeadPorPeticion`, `crearManejadorPeticionSSR`, `crearMiddlewareExpressSSR`, `leerDatosHidratacion`, `hidratarConsultaUnaVez`, `invalidarConsultaHidratada`, `invalidarTodasLasConsultasHidratadas`, `hidratarSegunEstrategia` |
+| 3. | `src/core/ssrInfraYRealtime.js` | `renderizarAStringSSR`, `detectarDesajusteHidratacion`, `resolverManifiestoVite`, `generarLinksPrefetch`, `crearRespuestaSSE`, `crearClienteSSE`, `crearClienteWebSocket`, `definirComponenteServidor`, `serializarEstadoResumible`, `activarResumabilidadPorDelegacion`, `crearCacheLRU`, `crearCacheISR`, `calcularETag`, `aplicarETagAResponse`, `comprimirRespuestaHTTP`, `construirRutasDesdeMapaArchivos` |
 | 3. | `src/core/ssr.js` | `MitaMeta`, `renderizarVistaUniversal` |
-| 3. | `src/core/router.js` | `navegarA` |
+| 3. | `src/core/router.js` | `rutaActual`, `navegarA` |
 | 3. | `src/core/mitaRouter.js` | `MitaRouter` |
 | 4. | `src/core/rustGuard.js` | `congelarProfundamenteInmutable`, `crearEstadoReactivoInmutable`, `leerEstadoInmutable`, `mutarEstadoConHistorial`, `obtenerHistorialDeMutaciones`, `renderizarSiSeCumpleCondicion`, `medirPresupuestoDeRenderizado`, `crearAmbitoConLimpiezaAutomatica`, `ejecutarSuiteVerificacionMita` |
 | 4. | `src/seguridad.js` | `sanitizarTexto` |
@@ -45,49 +207,30 @@
 | 5. | `src/utils/crudCategorias.js` | `crearControladorCrudCategorias`, `crearControladorEstrategiaPorVista`, `crearGestorGamificacionLectura` |
 | 5. | `src/utils/uiModeracionYComunidad.js` | `obtenerHuellaDispositivoLocal`, `crearControladorPaginacion`, `crearFetcherConCacheYEstados`, `crearGestorPerfilesYDispositivo`, `crearControladorSalaChatYGrupos`, `crearSistemaModeracionAnuncios` |
 | 5. | `src/utils/fullstackYDevtools.js` | `crearControladorFetchingPorModo`, `crearAccionServidorIsomorfica`, `ejecutarConsejeroMitaDoc`, `calcularRecomendacionSemVer`, `PALETAS_COLORES_MITA`, `crearGestorTemaYAnimacionNavegacion`, `crearGestorBitacoraPorHora` |
+| 5. | `src/core/devtoolsPanel.js` | `crearSnapshotDevtools`, `MitaDevtoolsPanel`, `montarDevtoolsMita` |
+| 5. | `src/core/telemetry.js` | `telemetry`, `enableAIDevMode` |
+| 5. | `src/core/versionCheck.js` | `checkMitaDomVersion` |
+| 5. | `src/plugins/vite.js` | `mitaHmrPlugin`, `crearAliasViteMita`, `generarJsConfigAlias` |
 
 ---
 
-## ⚡ 1. Hooks / Signals y Reactividad Granular
+## ⚡ 1. Hooks / Signals, Vue 3 DX y Reactividad Granular
 
-> Equivalente a `useState`, `useMemo`, `useEffect`, `useContext` y `untrack` sin Virtual DOM.
+> Equivalente a `useState`, `useMemo`, `useEffect`, `useContext`, `untrack` y Vue 3 (`computed`, `watch`, `defineProps`, `defineEmits`, `provide`/`inject`, `v-model`) sin Virtual DOM.
 
 ### 📦 Módulo `src/core/signals.js`
 
 #### `class Signal`
 
-📡 Pila interna para auto-rastreo de dependencias en `crearEfecto(fn)`. Permite que cualquier `signal.get()` ejecutado dentro de un efecto se suscriba automáticamente sin necesidad de listar dependencias a mano. / const pilaDeEfectos = []; /** 🗂️ Registro central de Estados Compartidos por nombre. Permite compartir datos entre componentes desacoplados (hermanos, modales, encabezados, paneles de administración) sin imports circulares. / const registroEstadosCompartidos = new Map(); /** 🛠️ Utilidad para congelación profunda (Immutabilidad recursiva) / function deepFreeze(object) { if (object === null || typeof object !== 'object') return object; const propNames = Object.getOwnPropertyNames(object); for (const name of propNames) { const value = object[name]; if (value && typeof value === 'object') { deepFreeze(value); } } return Object.freeze(object); } /** Motor Reactivo Granular Avanzado (Signals con CRUD, Auth y Telemetría)
+Motor Reactivo Granular Avanzado (Signals con CRUD, Auth y Telemetría)
 
 #### `class SignalDerivado`
 
-/ constructor(valorInicial, options = {}) { this.options = { immutable: false, persistKey: null, storageAdapter: null, // Por defecto usará localStorage si hay persistKey guard: null, onMutate: null, ...options }; this.#valorInicialOriginal = valorInicial; this.suscriptores = new Set(); // 1. Persistencia (Usando Adapter) if (this.options.persistKey) { const storage = this.options.storageAdapter || (typeof localStorage !== 'undefined' ? localStorage : null); if (storage) { try { const stored = storage.getItem(this.options.persistKey); if (stored) { // Soporta Promesas para Storage Asíncrono (IndexedDB, Firebase) if (stored instanceof Promise) { stored.then(val => { if (val) this.set(JSON.parse(val)); }); } else { valorInicial = JSON.parse(stored); } } } catch (e) { console.warn(`Error leyendo persistencia [${this.options.persistKey}]:`, e); } } } // 2. Inmutabilidad Inicial this.#valor = this._procesarInmutabilidad(valorInicial); } /** Utilidad privada para garantizar inmutabilidad / _procesarInmutabilidad(val) { if (!this.options.immutable) return val; // Creamos una copia profunda y la congelamos const copy = structuredClone ? structuredClone(val) : JSON.parse(JSON.stringify(val)); return deepFreeze(copy); } /** / get value() { return this.get(); } /** / set value(nuevoValor) { this.set(nuevoValor); } // ========================================== // 🗄️ C.R.U.D. CORE API // ========================================== /** READ: Obtiene el valor actual. Si es inmutable, es seguro de leer. Si se invoca dentro de `crearEfecto(fn)`, registra automáticamente la dependencia. / get() { const efectoActivo = pilaDeEfectos[pilaDeEfectos.length - 1]; if (efectoActivo) { this.suscriptores.add(efectoActivo.ejecutar); efectoActivo.dependencias.add(this); } return this.#valor; } /** UPDATE (Directo): Sobrescribe el estado con un nuevo valor. / set(nuevoValor) { // 1. Autorización y Control de Acceso (Guard) if (this.options.guard && !this.options.guard(nuevoValor, this.#valor)) { console.warn(`[Signal Auth] Mutación rechazada por Guard. Acción no autorizada.`); return false; } if (this.#valor !== nuevoValor) { const oldValue = this.#valor; this.#valor = this._procesarInmutabilidad(nuevoValor); // 2. Persistencia automática vía Adapter if (this.options.persistKey) { const storage = this.options.storageAdapter || (typeof localStorage !== 'undefined' ? localStorage : null); if (storage) { try { storage.setItem(this.options.persistKey, JSON.stringify(this.#valor)); } catch (e) {} } } // 3. Telemetría / Debug if (this.options.onMutate) { this.options.onMutate(this.#valor, oldValue); } // 4. Reactividad this.notificar(); } return true; } /** UPDATE (Funcional): Ideal para contadores o arrays basado en estado anterior. / update(updaterFn) { // Le pasamos un clon si es inmutable, o la ref si es mutable const prev = this.options.immutable ? (structuredClone ? structuredClone(this.#valor) : JSON.parse(JSON.stringify(this.#valor))) : this.#valor; const nextValue = updaterFn(prev); return this.set(nextValue); } /** UPDATE (Parcial): Aplica un parche a un objeto (Merge). Mejora la DX (Developer Experience). / patch(partialValue) { if (this.#valor === null || typeof this.#valor !== 'object' || Array.isArray(this.#valor)) { console.warn('[Signal] .patch() solo puede usarse en estados que sean Objetos Puros.'); return false; } return this.update(estado => ({ ...estado, ...partialValue })); } /** DELETE / RESET: Devuelve el estado a su valor de nacimiento. / reset() { this.set(this.#valorInicialOriginal); } /** DESTROY: Elimina todos los oyentes de memoria para evitar memory leaks graves. / destroy() { this.suscriptores.clear(); if (this.options.persistKey) { const storage = this.options.storageAdapter || (typeof localStorage !== 'undefined' ? localStorage : null); if (storage) storage.removeItem(this.options.persistKey); } } // ========================================== // 🔌 REACTIVIDAD Y EVENTOS // ========================================== /** Suscribe una función para reaccionar a los cambios. Retorna una función de limpieza (`desuscribir`) para liberar memoria fácilmente. / suscribir(callback) { this.suscriptores.add(callback); // Ejecución inmediata inicial para sincronizar el DOM con el estado callback(this.#valor); return () => this.desuscribir(callback); } /** Crea un SignalDerivado (solo lectura) a partir de este Signal. / derivar(computeFn) { return new SignalDerivado(this, computeFn); } /** Elimina una suscripción. / desuscribir(callback) { this.suscriptores.delete(callback); } /** Notifica a todos los suscriptores sobre una copia estática del Set. Evita bucles infinitos cuando un efecto re-suscribe dependencias durante el recorrido. / notificar() { const suscriptoresActivos = Array.from(this.suscriptores); suscriptoresActivos.forEach(callback => { try { callback(this.#valor); } catch (err) { console.error('🔥 [MitaDOM Signal] Error fatal en un suscriptor. Aislamiento activado para proteger el resto de la aplicación.', err); } }); } } // Bloqueamos el prototipo para prevenir Prototype Pollution (Seguridad en Memoria) Object.freeze(Signal.prototype); /** 🧠 SignalDerivado (Estado Derivado o Calculado) Inspirado en Vue.js (computed) y SolidJS (createMemo). Actúa como un caché matemático: solo recalcula su valor cuando el Signal Padre cambia. Ahorra CPU evitando cálculos pesados en cada renderizado.
-- `@param {T} valorInicial`
-- `@param {Object} options Opciones avanzadas de la arquitectura`
-- `@param {boolean} [options.immutable=false] Fuerza inmutabilidad con Object.freeze`
-- `@param {string} [options.persistKey=null] Key para persistir`
-- `@param {{ getItem: (key: string) => any, setItem: (key: string, val: string) => any, removeItem: (key: string) => any }} [options.storageAdapter=localStorage] Adaptador DB`
-- `@param {Function} [options.guard] (newValue: T, oldValue: T) => boolean. Control de Acceso/Autorización`
-- `@param {Function} [options.onMutate] (newValue: T, oldValue: T) => void Hook para Telemetría y Debug`
-- `@returns {T} El valor reactivo actual`
-- `@param {T} nuevoValor El nuevo valor a establecer`
-- `@returns {boolean} true si mutó, false si fue bloqueado por Auth (guard)`
-- `@param {(estadoAnterior: T) => T} updaterFn Función pura para mutar`
-- `@returns {boolean} true si mutó exitosamente`
-- `@param {Partial<any>} partialValue Objeto con propiedades a sobrescribir`
-- `@returns {boolean} true si mutó`
-- `@param {(val: T) => void} callback Función ejecutada en cada cambio`
-- `@returns {() => void} Función para cancelar esta suscripción`
-- `@param {(val: T) => R} computeFn Función pura que transforma el valor`
-- `@returns {SignalDerivado} Nuevo signal derivado`
-- `@param {(val: T) => void} callback Función previamente suscrita`
+🧠 SignalDerivado (Estado Derivado o Calculado) Inspirado en Vue.js (computed) y SolidJS (createMemo). Actúa como un caché matemático: solo recalcula su valor cuando el Signal Padre cambia. Ahorra CPU evitando cálculos pesados en cada renderizado.
 
 #### `function crearEstadoGlobal(valorInicial, options = {})`
 
-/ constructor(parentSignal, computeFn) { if (!(parentSignal instanceof Signal)) { throw new Error('[SignalDerivado] El primer argumento debe ser una instancia de Signal.'); } if (typeof computeFn !== 'function') { throw new Error('[SignalDerivado] El segundo argumento debe ser una función pura.'); } // Inicializamos con el valor calculado actual super(computeFn(parentSignal.get())); this.parentSignal = parentSignal; this.computeFn = computeFn; // Cada vez que el padre cambia, recalculamos y notificamos a nuestros suscriptores this._padreSuscripcion = (nuevoValorPadre) => { const nuevoCalculo = this.computeFn(nuevoValorPadre); // Usamos super.set() para bypassear nuestro propio bloqueo de solo-lectura super.set(nuevoCalculo); }; this.parentSignal.suscribir(this._padreSuscripcion); } /** Bloqueamos la mutación manual. Un Signal Derivado es de "Solo Lectura" (Read-Only). / set() { throw new Error('[SignalDerivado] Es de solo lectura. Su valor se deriva automáticamente del padre.'); } /** / update() { throw new Error('[SignalDerivado] Es de solo lectura. Su valor se deriva automáticamente del padre.'); } /** / patch() { throw new Error('[SignalDerivado] Es de solo lectura. Su valor se deriva automáticamente del padre.'); } destroy() { this.parentSignal.desuscribir(this._padreSuscripcion); super.destroy(); } } // ========================================== // 🚀 DX API (Developer Experience) // ========================================== /** Determina si los logs informativos de mutación deben imprimirse en consola. Silencioso por defecto en entornos de testing (Vitest / node --test), CI y producción para evitar desbordar el buffer de terminal; se puede activar con `{ debug: true }` o `globalThis.__MITA_DEBUG__ = true`. / function debeImprimirLogSignal(options = {}) { if (options.debug === true || /** @type {any} */ (globalThis).__MITA_DEBUG__ === true) { return true; } if (options.debug === false) return false; if (typeof process !== 'undefined' && process.env) { if ( process.env.VITEST || process.env.NODE_TEST_CONTEXT || process.env.CI || process.env.NODE_ENV === 'test' || process.env.NODE_ENV === 'production' ) { return false; } } return true; } /** Crea un estado global. Ideal para compartir datos entre múltiples componentes (ej. Sesión, Tema, Configuración). Provee feedback visual en consola en desarrollo (silencioso en test/producción salvo `{ debug: true }`).
-- `@param {Signal<P>} parentSignal El signal base que se va a escuchar`
-- `@param {(val: P) => R} computeFn Función pura que transforma el valor`
-- `@param {Object} [options]`
-- `@returns {boolean}`
+Crea un estado global. Ideal para compartir datos entre múltiples componentes (ej. Sesión, Tema, Configuración). Provee feedback visual en consola en desarrollo (silencioso en test/producción salvo `{ debug: true }`).
 - `@param {T} valorInicial El valor inicial del estado (puede ser de cualquier tipo)`
 - `@param {Object} [options={}] Opciones de Signal (ej. persistKey, onMutate, debug)`
 - `@returns {Signal<T>} Instancia de Signal estricta`
@@ -107,7 +250,7 @@ Crea un estado local. Ideal para uso efímero dentro de un solo componente web (
 
 #### `function sinRastrear(fn)`
 
-const nodoEfecto = { dependencias: new Set(), ejecutar: () => { if (!activo) return; // Limpiamos dependencias previas para re-calcular en ramas condicionales nodoEfecto.dependencias.forEach(dep => dep.desuscribir(nodoEfecto.ejecutar)); nodoEfecto.dependencias.clear(); pilaDeEfectos.push(nodoEfecto); try { fn(); } catch (err) { console.error('🔥 [MitaDOM Efecto] Error ejecutando efecto reactivo:', err); } finally { pilaDeEfectos.pop(); } } }; nodoEfecto.ejecutar(); return function detenerEfecto() { activo = false; nodoEfecto.dependencias.forEach(dep => dep.desuscribir(nodoEfecto.ejecutar)); nodoEfecto.dependencias.clear(); }; } /** 🙈 Ejecuta una función leyendo o mutando Signals SIN registrarlos como dependencias del `crearEfecto()` activo (equivalente a `untrack()` en SolidJS). Evita bucles infinitos al escribir en un Signal interno dentro de un efecto.
+🙈 Ejecuta una función leyendo o mutando Signals SIN registrarlos como dependencias del `crearEfecto()` activo (equivalente a `untrack()` en SolidJS). Evita bucles infinitos al escribir en un Signal interno dentro de un efecto.
 - `@param {() => T} fn Función a ejecutar fuera del rastreo reactivo`
 - `@returns {T} Resultado de `fn``
 
@@ -143,6 +286,64 @@ const nodoEfecto = { dependencias: new Set(), ejecutar: () => { if (!activo) ret
 🧹 Elimina un Estado Compartido del registro y limpia sus suscriptores. Útil en tests o al cerrar sesión administrativa.
 - `@param {string} nombreUnico Nombre del estado a eliminar`
 
+### 📦 Módulo `src/core/vueDx.js`
+
+#### `function computado(calcularFn)`
+
+Crea un valor reactivo derivado que auto-rastrea **múltiples** Signals (equivalente a `computed()` de Vue 3).
+- `@param {() => T} calcularFn`
+- `@returns {{ get: () => T, suscribir: (cb: (val: T) => void) => () => void, destruir: () => void }}`
+
+#### `function observar(fuente, callback, opciones = {})`
+
+Observa un Signal o función getter y ejecuta `callback(valorNuevo, valorAnterior)` solo cuando cambia (equivalente a `watch()` de Vue 3).
+- `@param {{ get: () => T } | (() => T)} fuente`
+- `@param {(nuevo: T, anterior: T | undefined) => void} callback`
+- `@param {{ inmediato?: boolean, unaVez?: boolean }} [opciones={}]`
+- `@returns {() => void} Función para detener la observación`
+
+#### `function observarEfecto(fn)`
+
+Alias ergonómico de `crearEfecto(fn)` (equivalente a `watchEffect()` de Vue 3).
+- `@param {() => void} fn`
+- `@returns {() => void}`
+
+#### `function definirProps(elemento, esquema)`
+
+Lee, convierte y valida props de un Web Component con defaults y avisos claros (equivalente a `defineProps()` de Vue 3).
+- `@param {HTMLElement | Record<string, any>} elemento`
+- `@param {Record<string, { tipo?: Function, requerido?: boolean, defecto?: any, validador?: (v: any) => boolean }>} esquema`
+- `@returns {{ props: Record<string, any>, advertencias: string[], valido: boolean }}`
+
+#### `function definirEmits(elemento, eventosPermitidos = [])`
+
+Crea un emisor de `CustomEvent` validado contra una lista declarada de eventos (equivalente a `defineEmits()` de Vue 3). Previene errores silenciosos por nombres mal escritos.
+- `@param {EventTarget} elemento`
+- `@param {string[]} eventosPermitidos`
+- `@returns {(nombreEvento: string, detalle?: any) => boolean}`
+
+#### `function proveer(clave, valor)`
+
+Provee un servicio o configuración por clave para cualquier componente descendiente (`provide()` de Vue 3).
+- `@param {string | symbol} clave`
+- `@param {T} valor`
+- `@returns {() => void} Función para retirar el proveedor al desmontar`
+
+#### `function inyectar(clave, valorPorDefecto)`
+
+Inyecta un valor provisto previamente por un ancestro o módulo raíz (`inject()` de Vue 3).
+- `@param {string | symbol} clave`
+- `@param {T} [valorPorDefecto]`
+- `@returns {T}`
+
+#### `function vincularModelo(signal, campo, modificadores = {})`
+
+Enlace bidireccional de formularios (`v-model` de Vue 3 en 1 línea) sobre un Signal nativo. Soporta `<input>`, `<textarea>`, `<select>`, `checkbox` y modificadores `{ trim, number, lazy }`.
+- `@param {{ get: () => any, set: (v: any) => any, suscribir: (cb: (v: any) => void) => () => void }} signal`
+- `@param {HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | null} campo`
+- `@param {{ trim?: boolean, number?: boolean, lazy?: boolean }} [modificadores={}]`
+- `@returns {() => void} Función de limpieza para `this.registrarLimpieza()``
+
 ### 📦 Módulo `src/core/render.js`
 
 #### `const renderCondicional`
@@ -157,7 +358,7 @@ Motor de Renderizado Condicional Granular para MitaDOM. Evalúa un Signal y deci
 
 #### `const vincularTexto`
 
-let currentConditionState = null; const actualizarDominio = (state) => { const nextConditionState = Boolean(conditionFn(state)); // Evitamos tocar el DOM si el estado booleano de la condición no cambió if (!forzarActualizacionEnCambio && currentConditionState === nextConditionState) { return; } currentConditionState = nextConditionState; // Inyectamos de forma granular únicamente dentro del nodo asignado mountNode.innerHTML = nextConditionState ? trueTemplate(state) : falseTemplate(state); }; // Suscribir al signal y retornar función de limpieza return signal.suscribir(actualizarDominio); }; /** 🎯 Enlaza un Signal directamente al `textContent` de un nodo DOM (Granular Light DOM). Nunca usa `innerHTML`, previniendo XSS y preservando 100% la referencia del nodo.
+🎯 Enlaza un Signal directamente al `textContent` de un nodo DOM (Granular Light DOM). Nunca usa `innerHTML`, previniendo XSS y preservando 100% la referencia del nodo.
 - `@param {Signal<T>} signal Signal a observar`
 - `@param {HTMLElement | null} nodo Elemento DOM cuyo texto se actualizará`
 - `@param {(valor: T) => string} [formateador] Función opcional para transformar el valor a texto`
@@ -192,7 +393,7 @@ Define un nuevo Web Component de forma funcional o basada en opciones (Options A
 
 #### `function obtenerUrlImagenCientifico(person, size = 's')`
 
-🧩 Motor Opinionado de Props para Web Components (Estilo React.dev `Passing Props to a Component`) + Vistas Diferidas (`@defer` de Angular.dev) + Formularios Reactivos con Signals (`Signal Forms` de Angular.dev). Prioriza la claridad absoluta, el tipado explícito y la protección de memoria tipo Rust. / import { crearEstadoReactivoInmutable, leerEstadoInmutable, mutarEstadoConHistorial, congelarProfundamenteInmutable } from './rustGuard.js'; /** @type {WeakMap<Element, Record<string, any>>} */ const propsPorElemento = new WeakMap(); /** 👩‍🔬 Helper Oficial del Tutorial "Pasando Props a un Componente" (Inspirado en `react.dev/learn/passing-props-to-a-component`). Construye la URL de imagen del científico a partir de `person.imageId` y `size` (`'s'` o `'b'`).
+👩‍🔬 Helper Oficial del Tutorial "Pasando Props a un Componente" (Inspirado en `react.dev/learn/passing-props-to-a-component`). Construye la URL de imagen del científico a partir de `person.imageId` y `size` (`'s'` o `'b'`).
 - `@param {{ name?: string, nombre?: string, imageId: string }} person`
 - `@param {'s' | 'b' | string} [size='s']`
 - `@returns {string}`
@@ -235,19 +436,19 @@ Catálogo oficial de científicos para demos y tests del tutorial de Props.
 - `@param {Record<string, {`
 - `@param {string} [nombreEstado='form:signal_form_reactivo']`
 
-## 🌐 3. Async Graph (Solid 2.0), Server Functions, Routing y SSR/Islands
+## 🌐 3. Async Graph (Solid 2.0), Data Router Maduro, Streaming SSR, Suspense e Islands
 
-> Promesas en el grafo reactivo, `live()` SSE, Optimistic Rollback, estrategias de render en 1 línea y Router SPA.
+> Promesas en el grafo reactivo, `live()` SSE, Optimistic Rollback, Data Router multi-modo (nested routes, loaders, actions, fetchers, cookies/sesiones HMAC, blocker), Streaming SSR (`ReadableStream`) y Suspense/Await.
 
 ### 📦 Módulo `src/core/asyncGraph.js`
 
 #### `const CATALOGO_DIAGNOSTICOS_AGENTE`
 
-============================================================================ MitaDOM Async Graph + Live Server Functions + Agent Diagnostics (v2.7) Inspirado en lo mejor y más estable de: - SolidJS 2.0 (Async Graph, One Graph Two Machines, live() SSE, Long Hold, Diagnostics para Agentes) - Angular 20 (linkedSignal, resource API y claridad por convención) - React 19 (Server Actions y Optimistic UI con rollback automático) - Vue 3.6 Vapor & Qwik City (Granular DOM sin VDOM + cambio de estrategia de render en 1 línea) ============================================================================ / const RUTA_SKILL_AGENTE = 'node_modules/mita-dom/skills/reactivity-diagnostics/SKILL.md'; /** Catálogo estable de códigos de diagnóstico diseñados para humanos y Agentes IA.
+Catálogo estable de códigos de diagnóstico diseñados para humanos y Agentes IA.
 
 #### `function emitirDiagnosticoAgente(codigo, contexto = {})`
 
-const registroDiagnosticosAgente = []; /** 🤖 Emite un diagnóstico estructurado legible tanto por desarrolladores como por Agentes IA.
+🤖 Emite un diagnóstico estructurado legible tanto por desarrolladores como por Agentes IA.
 - `@param {keyof typeof CATALOGO_DIAGNOSTICOS_AGENTE} codigo`
 - `@param {{ origen?: string, detalle?: string, silencioso?: boolean }} [contexto]`
 
@@ -267,46 +468,42 @@ const registroDiagnosticosAgente = []; /** 🤖 Emite un diagnóstico estructura
 
 #### `function crearEstadoVinculado(leerFuente, calcularValor)`
 
-pendiente: false, error: /** @type {string | null} */ (null), esperaProlongada: false, version: 0, latenciaMs: 0 }); let solicitudActivaId = 0; /** @type {AbortController | null} */ let controladorActivo = null; /** @type {ReturnType<typeof setTimeout> | null} */ let timerLongHold = null; let destruido = false; const limpiarTimer = () => { if (timerLongHold !== null) { clearTimeout(timerLongHold); timerLongHold = null; } }; const ejecutarCalculo = () => { if (destruido) return; if (controladorActivo) { controladorActivo.abort(); } limpiarTimer(); solicitudActivaId += 1; const miSolicitudId = solicitudActivaId; controladorActivo = typeof AbortController !== 'undefined' ? new AbortController() : null; const t0 = performance.now(); let resultado; try { // Ejecutar síncronamente dentro de crearEfecto para que se rastreen los Signals leídos antes del primer await resultado = fnAsincrona({ signal: /** @type {AbortSignal} */ (controladorActivo ? controladorActivo.signal : undefined) }); } catch (errSync) { sinRastrear(() => { estado.patch({ pendiente: false, esperaProlongada: false, error: errSync instanceof Error ? errSync.message : String(errSync) }); }); return; } if (!resultado || typeof /** @type {any} */ (resultado).then !== 'function') { sinRastrear(() => { estado.patch({ valor: /** @type {T} */ (resultado), pendiente: false, esperaProlongada: false, error: null, version: estado.get().version + 1, latenciaMs: Number((performance.now() - t0).toFixed(2)) }); }); return; } sinRastrear(() => { estado.patch({ pendiente: true, esperaProlongada: false, error: null }); }); if (umbralEsperaProlongadaMs > 0) { timerLongHold = setTimeout(() => { if (destruido || miSolicitudId !== solicitudActivaId) return; sinRastrear(() => { estado.patch({ esperaProlongada: true }); }); emitirDiagnosticoAgente('MITA_ESPERA_PROLONGADA', { origen: nombre, detalle: `superó ${umbralEsperaProlongadaMs}ms esperando respuesta`, silencioso: silenciosoDiagnostico }); }, umbralEsperaProlongadaMs); } Promise.resolve(resultado).then( (datos) => { if (destruido || miSolicitudId !== solicitudActivaId) return; // Cancelar race condition obsoleta limpiarTimer(); sinRastrear(() => { estado.patch({ valor: /** @type {T} */ (datos), pendiente: false, esperaProlongada: false, error: null, version: estado.get().version + 1, latenciaMs: Number((performance.now() - t0).toFixed(2)) }); }); }, (err) => { if (destruido || miSolicitudId !== solicitudActivaId) return; limpiarTimer(); sinRastrear(() => { estado.patch({ pendiente: false, esperaProlongada: false, error: err instanceof Error ? err.message : String(err), latenciaMs: Number((performance.now() - t0).toFixed(2)) }); }); } ); }; const detenerEfecto = crearEfecto(() => { ejecutarCalculo(); }); return { estado, valor: () => estado.get().valor, estaPendiente: () => estado.get().pendiente, esperaProlongada: () => estado.get().esperaProlongada, error: () => estado.get().error, reintentar: () => ejecutarCalculo(), destruir: () => { destruido = true; limpiarTimer(); if (controladorActivo) controladorActivo.abort(); detenerEfecto(); estado.destroy(); } }; } /** 🔗 Angular 20 `linkedSignal` + Solid 2.0 Cascading Signal: Crea un estado escribible cuyo valor se recalcula/resetea automáticamente cuando cambia su fuente padre. Ideal para selects en cascada (ej. Departamento -> Ciudad seleccionada por defecto).
+🔗 Angular 20 `linkedSignal` + Solid 2.0 Cascading Signal: Crea un estado escribible cuyo valor se recalcula/resetea automáticamente cuando cambia su fuente padre. Ideal para selects en cascada (ej. Departamento -> Ciudad seleccionada por defecto).
 - `@param {() => TFuente} leerFuente Función que lee uno o más Signals padre`
 - `@param {(valorFuente: TFuente, valorAnterior: TValor | undefined) => TValor} calcularValor`
 
 #### `function crearEstadoOptimistaConRollback(valorInicial)`
 
-let ultimoValor; /** @type {any} */ let estado = null; const detener = crearEfecto(() => { const fuente = leerFuente(); // Leemos `ultimoValor` sin llamar `estado.get()` para evitar auto-rastrear el propio estado vinculado const calculado = calcularValor(fuente, ultimoValor); ultimoValor = calculado; if (!inicializado) { estado = crearEstadoLocal(calculado); inicializado = true; } else if (estado) { estado.set(calculado); } }); return { estado, get: () => /** @type {TValor} */ (estado.get()), set: (nuevoValor) => { ultimoValor = nuevoValor; return estado.set(nuevoValor); }, suscribir: (cb) => estado.suscribir(cb), destruir: () => { detener(); if (estado) estado.destroy(); } }; } /** 🛡️ Solid 2.0 Speculative State + React 19 `useOptimistic`: Aplica un cambio inmediato en la UI y revierte automáticamente al último valor confirmado por el servidor si la operación remota falla.
+🛡️ Solid 2.0 Speculative State + React 19 `useOptimistic`: Aplica un cambio inmediato en la UI y revierte automáticamente al último valor confirmado por el servidor si la operación remota falla.
 - `@param {T} valorInicial`
 
 #### `function crearFuncionServidor(nombre, handlerServidor, opciones = {})`
 
-}); return { estado, valor: () => estado.get().valor, /** / async aplicarConServidor(valorOptimista, mutacionServidor) { estado.patch({ valor: valorOptimista, estaConfirmando: true, seHizoRollback: false, ultimoError: null }); try { const respuestaServidor = await mutacionServidor(); const valorFinal = respuestaServidor !== undefined ? /** @type {T} */ (respuestaServidor) : valorOptimista; ultimoValorConfirmado = valorFinal; estado.patch({ valor: valorFinal, valorConfirmado: valorFinal, estaConfirmando: false, seHizoRollback: false, ultimoError: null }); return { ok: true, valor: valorFinal, rollback: false }; } catch (err) { const mensaje = err instanceof Error ? err.message : String(err); estado.patch({ valor: ultimoValorConfirmado, valorConfirmado: ultimoValorConfirmado, estaConfirmando: false, seHizoRollback: true, ultimoError: mensaje }); return { ok: false, valor: ultimoValorConfirmado, rollback: true, error: mensaje }; } }, destruir: () => estado.destroy() }; } /** 🌐 Solid 2.0 Server Function (RPC Isomórfico Request/Response): Envuelve una función de servidor (Express/Node) con estado reactivo, validación y medición de latencia.
-- `@param {T} valorOptimista Valor a mostrar de inmediato en pantalla`
-- `@param {() => Promise<T | void>} mutacionServidor Llamada al servidor (autoridad de verdad)`
+🌐 Solid 2.0 Server Function (RPC Isomórfico Request/Response): Envuelve una función de servidor (Express/Node) con estado reactivo, validación y medición de latencia.
 - `@param {string} nombre Nombre único (ej. 'menu/crearPlato')`
 - `@param {(payload: TPayload) => Promise<TResultado> | TResultado} handlerServidor`
 - `@param {{ validar?: (payload: TPayload) => string | null, endpoint?: string }} [opciones]`
 
 #### `function crearFuncionServidorEnVivo(nombre, generadorAsync)`
 
-error: /** @type {string | null} */ (null), latenciaMs: 0, invocaciones: 0 }); return { nombre, endpoint, estado, /** / async ejecutar(payload) { if (typeof opciones.validar === 'function') { const errVal = opciones.validar(payload); if (errVal) { estado.patch({ pendiente: false, error: errVal }); return { ok: false, datos: null, error: errVal, latenciaMs: 0 }; } } const t0 = performance.now(); estado.patch({ pendiente: true, error: null }); try { const datos = await handlerServidor(payload); const latenciaMs = Number((performance.now() - t0).toFixed(2)); estado.patch({ pendiente: false, datos, error: null, latenciaMs, invocaciones: estado.get().invocaciones + 1 }); return { ok: true, datos, error: null, latenciaMs }; } catch (err) { const latenciaMs = Number((performance.now() - t0).toFixed(2)); const mensaje = err instanceof Error ? err.message : String(err); estado.patch({ pendiente: false, error: mensaje, latenciaMs }); return { ok: false, datos: null, error: mensaje, latenciaMs }; } }, destruir: () => estado.destroy() }; } /** 📡 Solid 2.0 `live(async function* ...)` — Server Function en Tiempo Real (SSE / Async Iterator): Consume un generador asíncrono (`async function*`) y expone cada `yield` directamente en un Signal.
-- `@param {TPayload} payload`
+📡 Solid 2.0 `live(async function* ...)` — Server Function en Tiempo Real (SSE / Async Iterator): Consume un generador asíncrono (`async function*`) y expone cada `yield` directamente en un Signal.
 - `@param {string} nombre Identificador del stream (ej. 'cocina/pedidosEnVivo')`
 - `@param {(...args: any[]) => AsyncGenerator<T, void, unknown>} generadorAsync`
 
 #### `const ESTRATEGIAS_RENDER_MITA`
 
-ticks: 0, error: /** @type {string | null} */ (null) }); let activo = false; /** @type {AsyncGenerator<T, void, unknown> | null} */ let iteradorActual = null; const detener = async () => { activo = false; estado.patch({ conectado: false }); if (iteradorActual && typeof iteradorActual.return === 'function') { try { await iteradorActual.return(); } catch { // Ignorar cierre limpio del generador } } iteradorActual = null; }; /** / const iniciar = async (...args) => { await detener(); activo = true; estado.patch({ conectado: true, error: null }); try { iteradorActual = generadorAsync(...args); for await (const dato of iteradorActual) { if (!activo) break; estado.patch({ valor: dato, ticks: estado.get().ticks + 1, error: null }); } if (activo) { activo = false; estado.patch({ conectado: false }); } } catch (err) { activo = false; estado.patch({ conectado: false, error: err instanceof Error ? err.message : String(err) }); } }; return { nombre, estado, ultimoValor: () => estado.get().valor, iniciar, detener, destruir: () => { detener(); estado.destroy(); } }; } /** 🌐 Catálogo claro de las 5 estrategias de renderizado soportadas por MitaDOM (combinando SPA, SSR, SSG, Hybrid Islands y Qwik Resumability).
-- `@param {...any} args`
+🌐 Catálogo claro de las 5 estrategias de renderizado soportadas por MitaDOM (combinando SPA, SSR, SSG, Hybrid Islands y Qwik Resumability).
 
 #### `function definirEstrategiaRenderRuta(ruta, estrategia, opciones = {})`
 
-const mapaEstrategiasRutas = new Map(); /** 🧭 Define o cambia en 1 línea la estrategia de renderizado para una ruta específica.
+🧭 Define o cambia en 1 línea la estrategia de renderizado para una ruta específica.
 - `@param {string} ruta Ej. '/empleos', '/docs', '/admin'`
 - `@param {keyof typeof ESTRATEGIAS_RENDER_MITA} estrategia`
 - `@param {{ cacheSegundos?: number }} [opciones]`
 
 #### `function cambiarEstrategiaRender(ruta, nuevaEstrategia, opciones = {})`
 
-const info = ESTRATEGIAS_RENDER_MITA[clave]; if (!info) { throw new Error( `[MitaDOM] Estrategia desconocida "${estrategia}". Usa una de: ${Object.keys(ESTRATEGIAS_RENDER_MITA).join(', ')}` ); } const entrada = { ruta, estrategia: clave, cacheSegundos: opciones.cacheSegundos ?? (clave === 'SSG' ? 86400 : clave === 'SSR' ? 0 : 60), descripcion: info.titulo }; mapaEstrategiasRutas.set(ruta, entrada); return { ...entrada, detalles: info }; } /** 🔄 Alias explícito y ultra-legible para cambiar la estrategia de una ruta existente.
+🔄 Alias explícito y ultra-legible para cambiar la estrategia de una ruta existente.
 - `@param {string} ruta`
 - `@param {keyof typeof ESTRATEGIAS_RENDER_MITA} nuevaEstrategia`
 - `@param {{ cacheSegundos?: number }} [opciones]`
@@ -315,17 +512,344 @@ const info = ESTRATEGIAS_RENDER_MITA[clave]; if (!info) { throw new Error( `[Mit
 
 📋 Lista todas las rutas configuradas con su estrategia de render activa.
 
+### 📦 Módulo `src/core/dataRouter.js`
+
+#### `function parsearRuta(entrada = '/')`
+
+Parsea una URL o ruta relativa en `{ pathname, search, hash }`.
+- `@param {string} entrada`
+- `@returns {{ pathname: string, search: string, hash: string }}`
+
+#### `function resolverRuta(destino, desde = '/')`
+
+Resuelve una ruta destino (absoluta o relativa) respecto a una ruta origen.
+- `@param {string} destino`
+- `@param {string} [desde='/']`
+- `@returns {{ pathname: string, search: string, hash: string }}`
+
+#### `function crearSearchParams(inicial = '')`
+
+Crea un `URLSearchParams` desde string, objeto o iterable.
+- `@param {string | Record<string, string> | URLSearchParams} [inicial='']`
+- `@returns {URLSearchParams}`
+
+#### `function generarRuta(patron, params = {})`
+
+Genera una URL concreta rellenando `:param`, `:param?` y `*` splat (`generatePath`).
+- `@param {string} patron`
+- `@param {Record<string, string | number | undefined | null>} [params={}]`
+- `@returns {string}`
+
+#### `function matchRuta(patronOConfig, pathname)`
+
+Evalúa si un patrón de ruta coincide con un `pathname` concreto (`matchPath`).
+- `@param {string | { path: string, end?: boolean }} patronOConfig`
+- `@param {string} pathname`
+- `@returns {{ patron: string, pathname: string, pathnameBase: string, params: Record<string, string> } | null}`
+
+#### `function matchRutas(rutas, ubicacion)`
+
+Empareja un árbol de rutas anidadas (`children`, `index`, `:params`, `*`) contra una ubicación (`matchRoutes`).
+- `@param {Array<Record<string, any>>} rutas`
+- `@param {string | { pathname: string }} ubicacion`
+- `@returns {Array<{ ruta: Record<string, any>, params: Record<string, string>, pathname: string, pathnameBase: string }> | null}`
+
+#### `function redirigir(url, init = 302)`
+
+Crea una respuesta de redirección HTTP estándar (`redirect`).
+- `@param {string} url`
+- `@param {number | ResponseInit} [init=302]`
+- `@returns {Response}`
+
+#### `function respuestaDatos(valor, init = 200)`
+
+Envuelve datos con status y headers HTTP personalizados (`data()`).
+- `@param {T} valor`
+- `@param {number | { status?: number, statusText?: string, headers?: HeadersInit }} [init=200]`
+
+#### `function crearErrorDeRuta(status, statusText = 'Error de Ruta', datos = null)`
+
+Crea una respuesta de error estructurada para Error Boundaries por ruta.
+- `@param {number} status`
+- `@param {string} [statusText='Error de Ruta']`
+- `@param {any} [datos=null]`
+
+#### `function esErrorDeRuta(error)`
+
+Determina si un error atrapado es una respuesta de error HTTP de ruta (`isRouteErrorResponse`).
+- `@param {any} error`
+- `@returns {boolean}`
+
+#### `function crearContextoRouter(inicial = {})`
+
+Crea un contenedor de contexto tipado y aislado por navegación/petición HTTP (`RouterContextProvider`). Evita usar `globalThis` compartido entre usuarios concurrentes en SSR.
+
+#### `function crearCookie(nombre, opciones = {})`
+
+Crea una cookie isomórfica (Web Standards) con firma opcional HMAC-SHA256 y rotación de secretos (`createCookie`). path?: string, maxAge?: number, httpOnly?: boolean, secure?: boolean, sameSite?: 'Lax' | 'Strict' | 'None', secrets?: string[] }} [opciones={}]
+- `@param {string} nombre`
+- `@param {{`
+
+#### `function crearAlmacenSesionCookie(opciones = {})`
+
+Almacén de sesiones en cookie firmada (`createCookieSessionStorage`).
+- `@param {{ cookie?: ReturnType<typeof crearCookie> | Record<string, any> }} [opciones={}]`
+
+#### `function crearAlmacenSesionMemoria(opciones = {})`
+
+Almacén de sesiones en memoria del servidor con ID en cookie (`createMemorySessionStorage`).
+- `@param {{ cookie?: ReturnType<typeof crearCookie> | Record<string, any> }} [opciones={}]`
+
+#### `function ejecutarCicloDeRuta(rutas, opciones)`
+
+Ejecuta middlewares + action (si aplica) + loaders en paralelo para una URL dada. Reutilizado tanto por el Data Router del cliente como por el Manejador SSR del servidor. url: string, metodo?: string, formData?: FormData | Record<string, any> | null, request?: Request, signal?: AbortSignal, contexto?: ReturnType<typeof crearContextoRouter>, datosPrevios?: Record<string, any>, ubicacionPrevia?: string | null }} opciones
+- `@param {Array<Record<string, any>>} rutas`
+- `@param {{`
+
+#### `function crearRouterDatos(rutas, opciones = {})`
+
+Crea un Data Router completo de MitaDOM con soporte de los 3 modos, loaders, actions, fetchers, bloqueadores, prefetch, scroll restoration y view transitions. modo?: 'memoria' | 'navegador' | 'hash' | 'estatico', entradasIniciales?: string[], indiceInicial?: number, datosHidratacion?: { datosLoaders?: Record<string, any>, datosAccion?: any, errores?: Record<string, any> } | null, viewTransition?: boolean, restaurarScrollAuto?: boolean }} [opciones={}]
+- `@param {Array<Record<string, any>>} rutas`
+- `@param {{`
+
+#### `function crearRouterMemoria(rutas, opciones = {})`
+
+Atajo: Router en memoria (tests, Electron, widgets embebidos — `createMemoryRouter`).
+
+#### `function crearRouterNavegador(rutas, opciones = {})`
+
+Atajo: Router de navegador (`History API` + `ViewTransitions` — `createBrowserRouter`).
+
+#### `function crearRouterHash(rutas, opciones = {})`
+
+Atajo: Router por Hash (`#/ruta` — `createHashRouter`).
+
+#### `function crearManejadorEstatico(rutas)`
+
+Crea un manejador estático para SSR/SSG en servidor (`createStaticHandler`). Cada llamada a `consultar(request)` está 100% aislada (Request-Scoped).
+- `@param {Array<Record<string, any>>} rutas`
+
+#### `function montarRouterEnContenedor(router, contenedorRaiz)`
+
+Renderiza una cadena de rutas anidadas en Light DOM resolviendo `<mita-outlet></mita-outlet>` y atrapando errores por ruta con `errorBoundary` (sin envolver con `<div>` innecesarios).
+- `@param {ReturnType<typeof crearRouterDatos>} router`
+- `@param {HTMLElement} contenedorRaiz`
+- `@returns {() => void} Función de limpieza para desmontar la suscripción`
+
+#### `function crearStubRutas(rutas, opciones = {})`
+
+Helper de testing (`createRoutesStub`) para montar rutas aisladas con `loader`, `action` y `errorBoundary` en Vitest/Node.
+- `@param {Array<Record<string, any>>} rutas`
+- `@param {{ entradasIniciales?: string[] }} [opciones={}]`
+
+#### `function validarSiguienteRutaSegura(valor, rutaLogin = '/sign-in')`
+
+Valida un parámetro `next` de redirección post-login para prevenir **Open Redirect** (`safeNext`). Acepta únicamente rutas relativas al mismo origen que inicien con un único `/`. Rechaza `//attacker.example`, `/\attacker.example`, esquemas (`https:`, `javascript:`) y bucles a `rutaLogin`. IMPORTANTE: Debe ejecutarse SIEMPRE en el servidor (action/endpoint), no solo en el formulario cliente.
+- `@param {unknown} valor`
+- `@param {string} [rutaLogin='/sign-in']`
+- `@returns {string | undefined}`
+
+#### `function crearGuardiaTresCapas(config)`
+
+Construye una **Defensa en 3 Capas** sincronizada sobre el mismo `userId` de sesión (patrón SolidStart): 1. **Capa 1 (`middlewarePeticion`)**: protege peticiones HTTP completas (`/account/*`) respondiendo `302` antes de pintar HTML. 2. **Capa 2 (`crearRutaProtegidaSinSegmento`)**: Pathless Route Guard que protege navegaciones cliente/SSR sin añadir segmento a la URL (`/sign-in` debe ir como hermana). 3. **Capa 3 (`protegerFuncionServidor`)**: protege llamadas directas a funciones de servidor (`curl`, `/_server/*`) leyendo identidad únicamente del `contexto` de servidor. obtenerUsuarioId: (args: { request?: Request, contexto?: any }) => Promise<string | null | undefined> | string | null | undefined, rutaLogin?: string, prefijoProtegido?: string }} config
+- `@param {{`
+
+### 📦 Módulo `src/core/streamingSsr.js`
+
+#### `function escaparJsonParaHtml(valor)`
+
+Escapa JSON para incrustarlo en `<script>` sin vulnerabilidad XSS (`</script>`, `<!--`, U+2028/U+2029).
+- `@param {any} valor`
+- `@returns {string}`
+
+#### `function esperarDatos(config)`
+
+Primitiva `<Await>` / Suspense individual en Light DOM (`esperarDatos`). - Muestra `fallback` mientras la promesa está pendiente (con `umbralMs` anti-parpadeo opcional). - Al resolver, reemplaza con `mostrar(valor)`. - Si falla, activa el Error Boundary local `enError(error)`. - Devuelve `cancelar()` para evitar mutaciones si el componente se desmonta antes de terminar. promesa: Promise<T> | T, contenedor: HTMLElement | null, fallback?: string | (() => string), mostrar: (valor: T) => string, enError?: (error: Error) => string, umbralMs?: number }} config
+- `@param {{`
+- `@returns {{ cancelar: () => void, listo: Promise<void> }}`
+
+#### `function crearLimiteSuspense(opciones)`
+
+Frontera Suspense coordinada para múltiples promesas simultáneas (`crearLimiteSuspense`). Mantiene un único `fallback` coherente hasta que todas las fuentes resuelven, evitando cascadas de spinners. contenedor: HTMLElement | null, fallback?: string | (() => string), enError?: (error: Error) => string, umbralMs?: number }} opciones
+- `@param {{`
+
+#### `function diferirEnStream(promesaOFabrica, opciones)`
+
+Declara un fragmento asíncrono diferido para Streaming SSR (`diferirEnStream`). Se pinta primero su `fallback` dentro del shell y cuando `promesa` resuelve se transmite el HTML real en un chunk posterior del `ReadableStream`. id: string, fallback?: string, renderizar: (valor: T) => string, enError?: (error: Error) => string }} opciones
+- `@param {Promise<T> | (() => Promise<T>)} promesaOFabrica`
+- `@param {{`
+
+#### `function esFragmentoStream(valor)`
+
+Determina si un objeto es un fragmento diferido creado con `diferirEnStream()`.
+- `@param {any} valor`
+- `@returns {boolean}`
+
+#### `function renderizarStreamSSR(opciones)`
+
+Renderiza un documento HTML completo en **Streaming SSR real** (`ReadableStream<Uint8Array>`). - Chunk 1 inmediato: `<!doctype html>...<head>...</head><body>...shell con placeholders...` - Chunks 2..N (out-of-order): `<template id="mita-tpl-ID">HTML</template><script>window.__mitaSwap("ID")</script>` - Chunk final: `window.__MITA_HYDRATION__` escapado contra XSS + `</body></html>`. head?: string, shell: string, fragmentosDiferidos?: Array<ReturnType<typeof diferirEnStream>>, datosHidratacion?: Record<string, any> | null, lang?: string, tiempoMaximoMs?: number }} opciones
+- `@param {{`
+- `@returns {ReadableStream<Uint8Array>}`
+
+#### `function leerStreamComoTexto(stream)`
+
+Consume un `ReadableStream<Uint8Array>` completo a string UTF-8 (útil en SSG, tests o bots).
+- `@param {ReadableStream<Uint8Array>} stream`
+- `@returns {Promise<string>}`
+
+#### `function crearHeadPorPeticion(tituloInicial = 'MitaDOM App')`
+
+Crea un gestor de `<head>` aislado por petición HTTP (sin singletons globales). Garantiza 0 contaminación entre usuarios concurrentes en Node/Express/Edge.
+
+#### `function crearManejadorPeticionSSR(config)`
+
+Crea un manejador HTTP SSR/Streaming estándar (`(Request) => Promise<Response>`). - 100% Request-Scoped: cada petición tiene su propio `contexto` y `head` aislados. - Soporta Resource Routes (si la ruta no tiene `render` y su `loader`/`action` devuelve datos/Response). - Soporta redirecciones (`302`), códigos `404`/`500`, headers personalizados y Streaming SSR con `diferirEnStream`. rutas: Array<Record<string, any>>, streaming?: boolean, lang?: string, tiempoMaximoMs?: number }} config
+- `@param {{`
+
+#### `function crearMiddlewareExpressSSR(manejadorSSR)`
+
+Adaptador ligero para conectar `crearManejadorPeticionSSR` directamente en Express 5 (`app.use(...)`). Soporta tanto respuestas completas como Streaming SSR chunk-by-chunk vía `res.write()`.
+- `@param {(req: Request) => Promise<Response>} manejadorSSR`
+
+#### `function leerDatosHidratacion()`
+
+Lee los datos de hidratación serializados por el servidor en `window.__MITA_HYDRATION__`.
+- `@returns {{ datosLoaders?: Record<string, any>, datosAccion?: any, status?: number } | null}`
+
+#### `function hidratarConsultaUnaVez(clave, fetcherFn, opciones = {})`
+
+Patrón **"Queries Render Once"** (adoptar datos SSR sin doble `fetch` en hidratación). - Si el servidor ya serializó la clave en `window.__MITA_HYDRATION__.datosLoaders[clave]`, el cliente adopta ese valor instantáneamente (`0` peticiones HTTP redundantes). - Tras mutaciones de sesión (`signIn` / `signOut`), llama a `invalidarConsultaHidratada(clave)` o `invalidarTodasLasConsultasHidratadas()` para volver a pedir datos frescos.
+- `@param {string} clave`
+- `@param {() => Promise<T> | T} fetcherFn`
+- `@param {{ datosHidratacion?: Record<string, any> | null }} [opciones={}]`
+- `@returns {Promise<{ valor: T, origen: 'cache' | 'hidratacion-ssr' | 'red' }>}`
+
+#### `function invalidarConsultaHidratada(clave)`
+
+Invalida una consulta cacheada tras una mutación (ej. `signIn`, `signOut`, creación de pedido).
+- `@param {string} clave`
+
+#### `function invalidarTodasLasConsultasHidratadas()`
+
+Invalida TODAS las consultas hidratadas (útil al iniciar o cerrar sesión para refrescar `<Header>` y rutas protegidas).
+
+#### `function hidratarSegunEstrategia(config = {})`
+
+Orquestador oficial de **Hidratación por Estrategia** (`CSR` | `SSR` | `SSG` | `HYBRID` Islands). - **`CSR`**: monta la app completa en cliente desde cero. - **`SSR`**: adopta `window.__MITA_HYDRATION__` sin re-fetch inicial y enlaza interactividad sobre el DOM del servidor. - **`SSG`**: detecta HTML precompilado estático (`window.__MITA_SSG__`) y activa listeners sin reemplazar contenido SEO. - **`HYBRID` (Islands)**: escanea nodos `[mita-client]` (`only`, `interaction`, `idle`, `visible`) e hidrata **solo las islas** registradas en `islas`, manteniendo `0` costo JS sobre el HTML estático circundante. modo?: 'CSR' | 'SSR' | 'SSG' | 'HYBRID', raiz?: HTMLElement | Document | null, islas?: Record<string, (elemento: HTMLElement, datos: any) => void | (() => void)>, datosHidratacion?: Record<string, any> | null, alHidratar?: (ctx: { modo: string, raiz: any, datos: any }) => void | (() => void) }} [config={}]
+- `@param {{`
+
+### 📦 Módulo `src/core/ssrInfraYRealtime.js`
+
+#### `function renderizarAStringSSR(opciones)`
+
+Renderiza un documento SSR completo a `string` HTML (`renderToString` equivalente). Útil para SSG, caché HTML, bots o respuestas no-streaming. head?: string, shell: string, fragmentosDiferidos?: any[], datosHidratacion?: Record<string, any> | null, lang?: string, tiempoMaximoMs?: number }} opciones
+- `@param {{`
+- `@returns {Promise<string>}`
+
+#### `function detectarDesajusteHidratacion(nodoServidor, htmlEsperadoCliente)`
+
+Compara la estructura/firma del HTML entregado por servidor contra lo esperado por el cliente para detectar **Hydration Mismatches** sin romper la aplicación.
+- `@param {HTMLElement | null} nodoServidor`
+- `@param {string} htmlEsperadoCliente`
+- `@returns {{ coincide: boolean, diferencias: string[], firmaServidor: string, firmaCliente: string }}`
+
+#### `function resolverManifiestoVite(manifiesto, entrada, opciones = {})`
+
+Resuelve recursivamente el `manifest.json` generado por Vite (`build.manifest: true`) devolviendo `<link rel="stylesheet">`, `<link rel="modulepreload">`, `<link rel="prefetch">` y `<script type="module">`.
+- `@param {Record<string, { file: string, css?: string[], imports?: string[], isEntry?: boolean }>} manifiesto`
+- `@param {string} entrada Ej: `'src/entry-client.js'``
+- `@param {{ base?: string, entradasPrefetch?: string[] }} [opciones={}]`
+
+#### `function generarLinksPrefetch(urls = [], opciones = {})`
+
+Genera etiquetas `<link rel="prefetch">` y `<link rel="modulepreload">` para rutas futuras.
+- `@param {string[]} urls`
+- `@param {{ tipo?: 'prefetch' | 'modulepreload' }} [opciones={}]`
+- `@returns {string}`
+
+#### `function crearRespuestaSSE(alConectar, opciones = {})`
+
+Crea una respuesta HTTP **Server-Sent Events (SSE)** estándar (`text/event-stream`). Compatible con Node.js 24, Express 5 (`crearMiddlewareExpressSSR`), Cloudflare Workers, Deno y Bun. enviar: (datos: any, opts?: { evento?: string, id?: string, retryMs?: number }) => void, comentario: (texto: string) => void, cerrar: () => void }) => void | Promise<void>} alConectar
+- `@param {(canal: {`
+- `@param {{ headers?: HeadersInit, signal?: AbortSignal }} [opciones={}]`
+- `@returns {Response}`
+
+#### `function crearClienteSSE(url, opciones = {})`
+
+Cliente SSE reactivo conectado a un `Signal` de MitaDOM (ideal para notificaciones, dashboards y logs).
+- `@param {string} url`
+- `@param {{ eventos?: string[], EventSourceImpl?: any, parseJson?: boolean }} [opciones={}]`
+
+#### `function crearClienteWebSocket(url, opciones = {})`
+
+Cliente **WebSocket bidireccional** con reconexión automática (backoff exponencial), cola de mensajes offline y estado reactivo en `Signal` (chats, colaboración, cursores). autoReconectar?: boolean, maxReintentos?: number, retrasoBaseMs?: number, WebSocketImpl?: any }} [opciones={}]
+- `@param {string} url`
+- `@param {{`
+
+#### `function definirComponenteServidor(nombre, renderAsyncFn)`
+
+Define un **Componente Solo-Servidor Asíncrono** (0 KB de JS enviado al cliente). Ejecuta consultas SQL/ORM directamente en servidor y retorna HTML5 semántico puro.
+- `@param {string} nombre`
+- `@param {(props: P, contexto?: any) => Promise<string> | string} renderAsyncFn`
+
+#### `function serializarEstadoResumible(estadoPorId)`
+
+Serializa el estado resumible (tipo Qwik) en un bloque `<script type="application/json">` para reanudar sin hidratar en el arranque (`0` ejecución JS inicial).
+- `@param {Record<string, any>} estadoPorId`
+- `@returns {string}`
+
+#### `function activarResumabilidadPorDelegacion(config)`
+
+Activa **Resumability por Delegación Global** (`0` hidratación al cargar). Escucha eventos delegados en `raiz` y recién cuando el usuario interactúa con un nodo `data-mita-on-click="accionClave"` reanuda el estado serializado y ejecuta el cargador perezoso. raiz?: Document | HTMLElement, cargadoresAccion: Record<string, () => Promise<(ctx: { elemento: HTMLElement, estado: any, guardarEstado: (nuevo: any) => void, evento: Event }) => void | Promise<void>>> }} config
+- `@param {{`
+
+#### `function crearCacheLRU(capacidadMaxima = 100)`
+
+Caché **LRU (Least Recently Used)** en memoria con complejidad O(1). Compatible con la interfaz `{ get, set, delete, clear }` para alternar con Redis.
+- `@param {number} [capacidadMaxima=100]`
+
+#### `function crearCacheISR(opciones = {})`
+
+Motor **ISR (Incremental Static Regeneration)** por ruta con caché LRU o adaptador externo (**Redis**). - Dentro de `ttlSegundos`: responde instantáneo (`HIT`). - Dentro de `staleWhileRevalidateSegundos`: responde versión previa al instante (`STALE`) y regenera en background. - Expirado o inexistente: regenera y almacena (`MISS`). ttlSegundos?: number, staleWhileRevalidateSegundos?: number, capacidadMaxima?: number, almacen?: { get: (k: string) => any, set: (k: string, v: any) => any, delete: (k: string) => any } }} [opciones={}]
+- `@param {{`
+
+#### `function calcularETag(contenido)`
+
+Calcula un **ETag débil (`W/"..."`)** usando SHA-256 (Web Crypto API, compatible Node 24 y Edge).
+- `@param {string | Uint8Array} contenido`
+- `@returns {Promise<string>}`
+
+#### `function aplicarETagAResponse(request, response)`
+
+Aplica `ETag` a un `Response` y devuelve **`304 Not Modified`** (0 bytes de body) si coincide `If-None-Match`.
+- `@param {Request} request`
+- `@param {Response} response`
+- `@returns {Promise<Response>}`
+
+#### `function comprimirRespuestaHTTP(request, response, opciones = {})`
+
+Comprime un `Response` HTTP con `CompressionStream` (`gzip` / `deflate`) según `Accept-Encoding`. Evita comprimir respuestas vacías, `304`, ya comprimidas o menores a `umbralBytes`.
+- `@param {Request} request`
+- `@param {Response} response`
+- `@param {{ umbralBytes?: number }} [opciones={}]`
+- `@returns {Promise<Response>}`
+
+#### `function construirRutasDesdeMapaArchivos(mapaArchivos, opciones = {})`
+
+Convierte un mapa de módulos por archivo (compatible con `import.meta.glob('./pages/**\/*.js')` de Vite o escaneo con `fs` en Node) en un árbol de rutas listo para `crearRouterDatos` y `crearManejadorPeticionSSR`. Convenciones soportadas: - `pages/index.js` -> `{ index: true }` (`/`) - `pages/about.js` -> `{ path: '/about' }` - `pages/products/[id].js` -> `{ path: '/products/:id' }` - `pages/blog/[...slug].js` -> `{ path: '/blog/*' }` - `pages/api/users.js` -> `{ path: '/api/users', loader, action }` (Resource Route) - `pages/_layout.js` -> envuelve todas las rutas hijas con `<mita-outlet></mita-outlet>`
+- `@param {Record<string, Record<string, any>>} mapaArchivos`
+- `@param {{ prefijoBase?: string }} [opciones={}]`
+- `@returns {Array<Record<string, any>>}`
+
 ### 📦 Módulo `src/core/ssr.js`
 
 #### `const MitaMeta`
 
-🌍 Motor Isomórfico de Estrategias de Render (SSR, SSG, Hybrid, Islands y CSR/SPA) + MitaMeta Portado y evolucionado desde `food-show-1` al núcleo de `mita-dom`. / import { crearEstadoCompartido } from './signals.js'; function escaparAtributo(valor) { return String(valor ?? '') .replace(/&/g, '&amp;') .replace(/</g, '&lt;') .replace(/>/g, '&gt;') .replace(/"/g, '&quot;'); } const estadoHeadGlobal = crearEstadoCompartido( 'sistema:head_seo', { title: 'MitaDOM App', meta: [] }, { persistirLocal: false, descripcion: 'Estado isomórfico de etiquetas <title> y <meta> para SEO en SSR, SSG y SPA.', reglas: 'Actualizable desde cualquier vista con MitaMeta.useHead().' } ); /** 🏷️ Gestor Isomórfico de SEO y `<head>` (Funciona en Node SSR/SSG y en Browser SPA).
+🏷️ Gestor Isomórfico de SEO y `<head>` (Funciona en Node SSR/SSG y en Browser SPA).
 
 #### `function renderizarVistaUniversal(VistaOClase, opciones = {})`
 
-Define título y meta-tags de la vista actual. / useHead(config = {}) { estadoHeadGlobal.patch({ title: config.title ?? estadoHeadGlobal.get().title, meta: Array.isArray(config.meta) ? config.meta : estadoHeadGlobal.get().meta }); if (typeof window !== 'undefined' && typeof document !== 'undefined') { this.applyToDOM(); } }, /** Aplica los cambios directamente al `document.head` en el navegador (SPA / Hydration). / applyToDOM() { if (typeof document === 'undefined') return; const { title, meta } = estadoHeadGlobal.get(); if (title && document.title !== title) { document.title = title; } document.querySelectorAll('meta[data-mita-meta]').forEach((el) => el.remove()); if (Array.isArray(meta)) { meta.forEach((tag) => { const el = document.createElement('meta'); el.setAttribute('data-mita-meta', 'true'); for (const [key, value] of Object.entries(tag)) { el.setAttribute(key, String(value)); } document.head.appendChild(el); }); } }, /** Genera el string HTML de `<title>` y `<meta>` para inyectar en `<!--ssr-head-->` durante SSR o SSG. / renderSSRHead() { const { title, meta } = estadoHeadGlobal.get(); let html = `<title>${escaparAtributo(title)}</title>`; if (Array.isArray(meta)) { meta.forEach((tag) => { const attrs = Object.entries(tag) .map(([k, v]) => `${escaparAtributo(k)}="${escaparAtributo(v)}"`) .join(' '); html += `<meta data-mita-meta="true" ${attrs}>`; }); } return html; }, obtenerEstado() { return estadoHeadGlobal.get(); } }; /** 🚀 Renderizador Universal de Vistas de MitaDOM. Soporta las 4 estrategias: - `'ssr'`: Server-Side Rendering dinámico por petición. - `'ssg'`: Static Site Generation en tiempo de compilación (inyecta `window.__MITA_SSG__ = true`). - `'hybrid'`: SSR/SSG con hidratación selectiva e Islands Architecture (`mita-client="only"`, `mita-server="only"`). - `'csr'` (o `'spa'`): Client-Side Rendering puro (entrega esqueleto ligero en servidor).
-- `@param {{ title?: string, meta?: Array<Record<string, string>> }} config`
-- `@returns {string}`
+🚀 Renderizador Universal de Vistas de MitaDOM. Soporta las 4 estrategias: - `'ssr'`: Server-Side Rendering dinámico por petición. - `'ssg'`: Static Site Generation en tiempo de compilación (inyecta `window.__MITA_SSG__ = true`). - `'hybrid'`: SSR/SSG con hidratación selectiva e Islands Architecture (`mita-client="only"`, `mita-server="only"`). - `'csr'` (o `'spa'`): Client-Side Rendering puro (entrega esqueleto ligero en servidor).
 - `@param {any} VistaOClase Clase de página o instancia con métodos `onInit?()`, `render()`, `hydrate?()``
 - `@param {Object} [opciones={}]`
 - `@param {string} [opciones.url='/'] URL solicitada (soporta `?mita_mode=csr` o `?mita_mode=ssr`)`
@@ -335,9 +859,13 @@ Define título y meta-tags de la vista actual. / useHead(config = {}) { estadoHe
 
 ### 📦 Módulo `src/core/router.js`
 
+#### `const rutaActual`
+
+🧭 Signal global que contiene el `pathname` actual de la aplicación (Modo Declarativo).
+
 #### `function navegarA(ruta)`
 
-Motor de Enrutamiento moderno basado en `window.navigation` Al ser modular, el cliente decide si importarlo o no. / // Signal global que contiene la ruta actual de la aplicación export const rutaActual = crearEstadoGlobal('/'); // Si estamos en un entorno de navegador (no Node.js durante los tests) if (typeof window !== 'undefined' && window.navigation) { // Inicializamos el Signal con la ruta actual al cargar la página rutaActual.set(new URL(window.navigation.currentEntry?.url || window.location.href).pathname); // Escuchamos el evento nativo 'navigate' de la Navigation API window.navigation.addEventListener('navigate', (event) => { // Obtenemos la ruta destino const urlDestino = new URL(event.destination.url); // Si es una navegación hacia el mismo dominio (SPA) if (urlDestino.origin === window.location.origin) { // Prevenimos la recarga completa del navegador event.intercept({ handler() { // Actualizamos el Signal. Todos los componentes suscritos reaccionarán. rutaActual.set(urlDestino.pathname); } }); } }); } else if (typeof window !== 'undefined') { // Si estamos en un entorno de test (JSDOM), no mostramos el warning para no ensuciar la consola const isTestEnv = window.navigator && window.navigator.userAgent && window.navigator.userAgent.includes('jsdom'); if (!isTestEnv) { console.warn('mita-dom: Tu navegador no soporta la Navigation API. El enrutamiento SPA no está disponible.'); } } /** Función helper para navegar programáticamente con Graceful Fallback (Navigation API -> History API -> SSR Signal)
+Función helper para navegar programáticamente con Graceful Fallback (Navigation API -> History API -> SSR Signal)
 - `@param {string} ruta`
 
 ### 📦 Módulo `src/core/mitaRouter.js`
@@ -354,7 +882,7 @@ MitaRouter - Paginación Animada NATIVA. Consume `<template data-path="/ruta">` 
 
 #### `function congelarProfundamenteInmutable(valor)`
 
-🦀 Protección de Memoria, Fugas y Performance inspirada en Rust + Sintaxis Verbosa Ultra-Clara Conceptos de Rust adaptados a JavaScript y Web Components: 1. Borrow Checker Inmutable (`&T` vs `&mut T`): - `leerEstadoInmutable(signal)` devuelve una referencia congelada (`Object.freeze` recursivo). - Si alguien intenta mutar `estado.get().propiedad = 123` directamente sin pasar por el canal autorizado (`mutarEstadoConHistorial` / `.patch()`), JavaScript lanza un `TypeError` inmediato. 2. Ownership & RAII (`Drop` Trait): - `crearAmbitoConLimpiezaAutomatica(nombrePropietario)` registra cada suscripción, efecto, listener del DOM y temporizador bajo un único propietario. - Al desmontar el componente, `.liberarMemoriaCompleta()` ejecuta `drop()` sobre todos los recursos garantizando 0 fugas de memoria (Memory Leaks). 3. Sintaxis Verbosa Auto-Explicativa: - Prioriza la claridad pedagógica sobre la brevedad críptica. / import { crearEstadoLocal, crearEstadoCompartido, crearEfecto } from './signals.js'; /** @typedef {import('./signals.js').Signal} Signal */ import { renderCondicional } from './render.js'; /** @type {WeakMap<object, Array<{ fecha: string, motivo: string, valorAnterior: any, valorNuevo: any }>>} */ const historialPorSignal = new WeakMap(); /** Congela recursivamente un objeto o array para simular una referencia inmutable `&T` de Rust.
+Congela recursivamente un objeto o array para simular una referencia inmutable `&T` de Rust.
 - `@param {T} valor`
 - `@returns {T}`
 
@@ -419,17 +947,7 @@ MitaRouter - Paginación Animada NATIVA. Consume `<template data-path="/ruta">` 
 
 #### `function ejecutarSuiteVerificacionMita()`
 
-let recursosActivos = []; let liberado = false; let totalLiberadosHistorico = 0; function verificarActivo() { if (liberado) { throw new Error( `[RustGuard Ownership] No puedes registrar recursos en "${nombrePropietario}" porque su ámbito ya ejecutó liberarMemoriaCompleta() (Use-After-Free prevenido).` ); } } return { nombrePropietario, /** Suscribe un callback a un Signal y lo vincula al ciclo de vida del ámbito. / vincularSignalConLimpieza(signal, callback, etiqueta = 'suscripcion-signal') { verificarActivo(); const desuscribir = signal.suscribir((valor) => { callback(congelarProfundamenteInmutable(valor)); }); recursosActivos.push({ tipo: 'signal', etiqueta, limpiar: desuscribir }); return desuscribir; }, /** Crea un efecto auto-rastreable vinculado al ámbito RAII. / ejecutarEfectoConLimpieza(efectoFn, etiqueta = 'efecto-reactivo') { verificarActivo(); const detener = crearEfecto(efectoFn); recursosActivos.push({ tipo: 'efecto', etiqueta, limpiar: detener }); return detener; }, /** Registra un `addEventListener` que se removerá automáticamente al hacer `drop`. / escucharEventoDomConLimpieza(elemento, nombreEvento, manejador) { verificarActivo(); if (!elemento || typeof elemento.addEventListener !== 'function') return () => {}; elemento.addEventListener(nombreEvento, manejador); const remover = () => elemento.removeEventListener(nombreEvento, manejador); recursosActivos.push({ tipo: 'dom-event', etiqueta: `on:${nombreEvento}`, limpiar: remover }); return remover; }, /** Registra un `setInterval` seguro que nunca quedará huérfano en memoria. / programarIntervaloConLimpieza(fn, milisegundos) { verificarActivo(); const id = setInterval(fn, milisegundos); const cancelar = () => clearInterval(id); recursosActivos.push({ tipo: 'timer', etiqueta: `interval:${milisegundos}ms`, limpiar: cancelar }); return cancelar; }, /** Ejecuta el equivalente al trait `Drop` de Rust: libera cada suscripción, efecto, listener y timer registrado, e impide usos posteriores (Use-After-Free). / liberarMemoriaCompleta() { if (liberado) return 0; const cantidad = recursosActivos.length; while (recursosActivos.length > 0) { const recurso = recursosActivos.pop(); try { recurso?.limpiar(); } catch (err) { console.error(`[RustGuard] Error liberando recurso ${recurso?.etiqueta}:`, err); } } totalLiberadosHistorico += cantidad; liberado = true; return cantidad; }, /** Permite reutilizar el ámbito tras un re-render explícito limpiando primero lo anterior. / reiniciarAmbitoParaNuevoRender() { this.liberarMemoriaCompleta(); liberado = false; }, /** Devuelve un diagnóstico completo de memoria y posibles fugas del componente. / auditarSaludDeMemoria() { const posibleFuga = recursosActivos.length > maxRecursos; return { propietario: nombrePropietario, ambitoLiberado: liberado, recursosActivosCount: recursosActivos.length, totalLiberadosHistorico, detalleRecursos: recursosActivos.map((r) => `${r.tipo}:${r.etiqueta}`), posibleFugaDetectada: posibleFuga, mensajeDiagnostico: posibleFuga ? `⚠️ Posible fuga: ${recursosActivos.length} recursos activos superan el límite (${maxRecursos}).` : `✅ Memoria saludable en "${nombrePropietario}" (${recursosActivos.length} activos, ${totalLiberadosHistorico} liberados).` }; } }; } /** 🧪 Suite Automática de Auto-Verificación de Mita-DOM (Ejecutable en Browser y en Node Tests). Verifica las garantías tipo Rust (Borrow Checker, RAII Drop, Use-After-Free, Performance e Historial).
-- `@param {Signal} signal`
-- `@param {(valorInmutable: any) => void} callback`
-- `@param {string} [etiqueta='suscripcion-signal']`
-- `@param {() => void} efectoFn`
-- `@param {string} [etiqueta='efecto-reactivo']`
-- `@param {EventTarget | null} elemento`
-- `@param {string} nombreEvento`
-- `@param {EventListenerOrEventListenerObject} manejador`
-- `@param {() => void} fn`
-- `@param {number} milisegundos`
+🧪 Suite Automática de Auto-Verificación de Mita-DOM (Ejecutable en Browser y en Node Tests). Verifica las garantías tipo Rust (Borrow Checker, RAII Drop, Use-After-Free, Performance e Historial).
 
 ### 📦 Módulo `src/seguridad.js`
 
@@ -471,7 +989,7 @@ Símbolo público exportado por el núcleo de MitaDOM.
 
 #### `function crearControlSpam(opciones = {})`
 
-🛡️ Utilidades para Chats Reactivos, Control Anti-Spam y Filtración de Colecciones en MitaDOM. Diseñadas para ayudar a crear chats, sistemas de comentarios, tablones de anuncios y buscadores de documentación sin dependencias externas. / /** Crea un guardián Anti-Spam con control de frecuencia (cooldown), detección de mensajes duplicados, límite de longitud y filtrado de palabras o enlaces no permitidos. evaluarMensaje: (texto: string, usuario?: string) => { permitido: boolean, motivo: string | null, textoLimpio: string, esperaMs: number }, reiniciar: () => void }}
+Crea un guardián Anti-Spam con control de frecuencia (cooldown), detección de mensajes duplicados, límite de longitud y filtrado de palabras o enlaces no permitidos. evaluarMensaje: (texto: string, usuario?: string) => { permitido: boolean, motivo: string | null, textoLimpio: string, esperaMs: number }, reiniciar: () => void }}
 - `@param {Object} [opciones={}] Configuración del guardián`
 - `@param {number} [opciones.cooldownMs=1200] Tiempo mínimo entre mensajes del mismo usuario (ms)`
 - `@param {number} [opciones.maxLongitud=280] Cantidad máxima de caracteres permitidos`
@@ -482,7 +1000,7 @@ Símbolo público exportado por el núcleo de MitaDOM.
 
 #### `function filtrarColeccion(coleccion, filtros = {})`
 
-const historialPorUsuario = new Map(); return { evaluarMensaje(textoRaw, usuario = 'anonimo') { const textoLimpio = String(textoRaw ?? '').trim(); const ahora = Date.now(); if (!textoLimpio) { return { permitido: false, motivo: 'El mensaje no puede estar vacío.', textoLimpio: '', esperaMs: 0 }; } if (textoLimpio.length > config.maxLongitud) { return { permitido: false, motivo: `El mensaje supera el límite de ${config.maxLongitud} caracteres.`, textoLimpio, esperaMs: 0 }; } const registro = historialPorUsuario.get(usuario); if (registro) { const transcurrido = ahora - registro.ultimoEnvioMs; if (transcurrido < config.cooldownMs) { const esperaMs = config.cooldownMs - transcurrido; return { permitido: false, motivo: `Control Anti-Spam: espera ${(esperaMs / 1000).toFixed(1)}s antes de enviar otro mensaje.`, textoLimpio, esperaMs }; } if (config.bloquearDuplicados && registro.ultimoTexto.toLowerCase() === textoLimpio.toLowerCase()) { return { permitido: false, motivo: 'Control Anti-Spam: mensaje duplicado consecutivo bloqueado.', textoLimpio, esperaMs: 0 }; } } if (config.bloquearLinks && /(https?:\/\/|www\.)/i.test(textoLimpio)) { return { permitido: false, motivo: 'Control Anti-Spam: no se permiten enlaces externos en este canal.', textoLimpio, esperaMs: 0 }; } const palabraDetectada = config.palabrasProhibidas.find((palabra) => textoLimpio.toLowerCase().includes(String(palabra).toLowerCase()) ); if (palabraDetectada) { return { permitido: false, motivo: `Control Anti-Spam: el término "${palabraDetectada}" está restringido por moderación.`, textoLimpio, esperaMs: 0 }; } historialPorUsuario.set(usuario, { ultimoEnvioMs: ahora, ultimoTexto: textoLimpio }); return { permitido: true, motivo: null, textoLimpio, esperaMs: 0 }; }, reiniciar() { historialPorUsuario.clear(); } }; } /** 🔍 Filtra una colección de objetos por término de búsqueda y categoría. Ideal para buscadores de documentación, salas de chat, listas de novedades o anuncios.
+🔍 Filtra una colección de objetos por término de búsqueda y categoría. Ideal para buscadores de documentación, salas de chat, listas de novedades o anuncios.
 - `@param {T[]} coleccion Lista original de elementos`
 - `@param {Object} [filtros={}] Opciones de filtrado`
 - `@param {string} [filtros.busqueda=''] Texto a buscar`
@@ -495,7 +1013,7 @@ const historialPorUsuario = new Map(); return { evaluarMensaje(textoRaw, usuario
 
 #### `function crearFormularioReusable(opciones)`
 
-🧱 Constructor Re-usable de Formularios + Controlador Reactivo de Autenticación Portado y evolucionado desde `food-show-1/src/components/FormBuilder.js` a HTML5 semántico puro. / import { crearEstadoCompartido } from '../core/signals.js'; import { renderCondicional } from '../core/render.js'; function escaparHtml(texto) { return String(texto ?? '') .replace(/&/g, '&amp;') .replace(/</g, '&lt;') .replace(/>/g, '&gt;') .replace(/"/g, '&quot;') .replace(/'/g, '&#39;'); } /** Crea un formulario HTML5 semántico, accesible y 100% re-usable para Login, Registro, Contacto, Anuncios o Configuración. Incluye: - Campos `text`, `email`, `password` (con botón `👁️` para mostrar/ocultar), `select`, `textarea` y `checkbox` (ej. Términos y Condiciones). - Validación declarativa por `pattern` (RegExp), `minLength` y `required`. - Mensajes de error granulares en `<output>` por cada campo sin re-renderizar el formulario. name: string, label: string, type?: 'text' | 'email' | 'password' | 'number' | 'textarea' | 'select' | 'checkbox', placeholder?: string, required?: boolean, pattern?: string, minLength?: number, errorMsg?: string, options?: Array<{ value: string, label: string }>, hidden?: boolean }>} opciones.fields Lista declarativa de campos
+Crea un formulario HTML5 semántico, accesible y 100% re-usable para Login, Registro, Contacto, Anuncios o Configuración. Incluye: - Campos `text`, `email`, `password` (con botón `👁️` para mostrar/ocultar), `select`, `textarea` y `checkbox` (ej. Términos y Condiciones). - Validación declarativa por `pattern` (RegExp), `minLength` y `required`. - Mensajes de error granulares en `<output>` por cada campo sin re-renderizar el formulario. name: string, label: string, type?: 'text' | 'email' | 'password' | 'number' | 'textarea' | 'select' | 'checkbox', placeholder?: string, required?: boolean, pattern?: string, minLength?: number, errorMsg?: string, options?: Array<{ value: string, label: string }>, hidden?: boolean }>} opciones.fields Lista declarativa de campos
 - `@param {Object} opciones`
 - `@param {string} [opciones.id] ID único del formulario`
 - `@param {string} [opciones.titulo] Título opcional dentro de `<legend>``
@@ -505,7 +1023,7 @@ const historialPorUsuario = new Map(); return { evaluarMensaje(textoRaw, usuario
 
 #### `function crearControladorAuth(opciones = {})`
 
-const datos = {}; campos.forEach((field) => { const input = formEl.querySelector(`#${formId}-${field.name}`); if (!validarCampo(field, formEl)) { todoValido = false; } if (input) { datos[field.name] = field.type === 'checkbox' ? Boolean(input.checked) : String(input.value ?? '').trim(); } }); if (todoValido) { await onSubmit(datos); } }; formEl.addEventListener('click', onClick); formEl.addEventListener('submit', onSubmitForm); return () => { formEl.removeEventListener('click', onClick); formEl.removeEventListener('submit', onSubmitForm); }; } function montarEn(contenedor) { if (!contenedor) return () => {}; contenedor.innerHTML = render(); return hydrate(contenedor); } return { id: formId, render, hydrate, montarEn, validarCampo }; } /** 🔐 Controlador Reactivo de Autenticación con Render Condicional (Login / Registro / Logout). Permite montar en cualquier contenedor un flujo completo que cambia dinámicamente entre: 1) Vista de Sesión Iniciada (Perfil + Botón Cerrar Sesión) 2) Formulario Re-usable de Login o Registro (con aceptación obligatoria de Términos)
+🔐 Controlador Reactivo de Autenticación con Render Condicional (Login / Registro / Logout). Permite montar en cualquier contenedor un flujo completo que cambia dinámicamente entre: 1) Vista de Sesión Iniciada (Perfil + Botón Cerrar Sesión) 2) Formulario Re-usable de Login o Registro (con aceptación obligatoria de Términos)
 - `@param {Object} [opciones={}]`
 - `@param {string} [opciones.nombreEstado='auth:flujo_global'] Nombre del Signal compartido`
 - `@param {boolean} [opciones.persistirLocal=true] Guardar sesión en localStorage`
@@ -514,7 +1032,7 @@ const datos = {}; campos.forEach((field) => { const input = formEl.querySelector
 
 #### `function crearGestorConsentimiento(opciones = {})`
 
-🍪 Gestor Reactivo y Auto-Administrable de Términos y Condiciones, Cookies, Analíticas y Guía en la Nube - Garantiza privacidad por diseño: bloquea cualquier evento de analítica mientras el usuario no haya aceptado explícitamente Términos y Cookies de Analítica. - Es 100% Auto-Administrable: el administrador (o usuario con control granular) puede editar en caliente el texto de Términos y Condiciones, las reglas de cada categoría, la URL de la Guía en la Nube y exportar/importar el snapshot JSON para sincronizarlo con el File System o repositorio Git. / import { crearEstadoCompartido } from '../core/signals.js'; /** Crea o recupera un controlador compartido y auto-administrable de Consentimiento.
+Crea o recupera un controlador compartido y auto-administrable de Consentimiento.
 - `@param {Object} [opciones={}]`
 - `@param {string} [opciones.nombreEstado='sistema:consentimiento_cookies']`
 - `@param {boolean} [opciones.persistirLocal=true]`
@@ -526,7 +1044,7 @@ const datos = {}; campos.forEach((field) => { const input = formEl.querySelector
 
 #### `function simularComandoCliMita(comandoRaw)`
 
-🛠️ Generador y Doctor CLI de Mita-DOM (Isomórfico: funciona en Node CLI `bin/mita.js` y en el Browser Sandbox) Inspirado en lo mejor de: - Angular CLI (`ng g c`, `ng g s` con generación automática de `.test.js` y estructura limpia) - Vue / Vite CLI (separación `.html`, `.css` con `@scope` y `.js`) - SolidJS / React (signals granulares, stores desacoplados y páginas SSR/SSG/Hybrid) - Rust Cargo (`mita doctor` / `cargo check` contra fugas de memoria y anti-patrones) / function aKebabCase(texto) { return String(texto || 'mi-elemento') .trim() .replace(/([a-z0-9])([A-Z])/g, '$1-$2') .replace(/[^a-zA-Z0-9-]+/g, '-') .replace(/^-+|-+$/g, '') .toLowerCase(); } function aPascalCase(texto) { return aKebabCase(texto) .split('-') .filter(Boolean) .map((p) => p.charAt(0).toUpperCase() + p.slice(1)) .join(''); } /** Genera en memoria los archivos para un componente, store, página universal o diagnóstico `doctor`.
+Genera en memoria los archivos para un componente, store, página universal o diagnóstico `doctor`.
 - `@param {string} comandoRaw Ejemplo: `'mita g c TarjetaOferta'`, `'mita g s empleos'`, `'mita g p Menu --hybrid'`, `'mita doctor'``
 
 #### `class $`
@@ -553,7 +1071,7 @@ Símbolo público exportado por el núcleo de MitaDOM.
 
 #### `function crearControladorCrudCategorias(opciones = {})`
 
-🗂️ Controlador CRUD Multi-Categoría + Control Granular de Estrategias de Render por Vista + Gamificación de Lectura, Resaltado de Texto y Analíticas de Precisión. Diseñado con sintaxis verbosa y auto-explicativa en español y protección de memoria tipo Rust. / import { crearEstadoReactivoInmutable, leerEstadoInmutable, mutarEstadoConHistorial, obtenerHistorialDeMutaciones } from '../core/rustGuard.js'; import { filtrarColeccion } from './chatGuard.js'; import { renderizarVistaUniversal } from '../core/ssr.js'; /** 1. 📦 CRUD Completo Multi-Categoría con Filtración, Búsqueda y Auditoría Ideal para administrar Empleos, Productos, Cursos, Documentos o Servicios con un solo motor.
+1. 📦 CRUD Completo Multi-Categoría con Filtración, Búsqueda y Auditoría Ideal para administrar Empleos, Productos, Cursos, Documentos o Servicios con un solo motor.
 - `@param {Object} [opciones={}]`
 - `@param {string} [opciones.nombreEstado='crud:catalogo_multicategoria']`
 - `@param {boolean} [opciones.persistirEnLocalStorage=true]`
@@ -562,28 +1080,13 @@ Símbolo público exportado por el núcleo de MitaDOM.
 
 #### `function crearControladorEstrategiaPorVista(opciones = {})`
 
-Actualiza los criterios de búsqueda y filtrado en vivo. / aplicarFiltrosDeBusqueda(nuevosFiltros = {}) { return mutarEstadoConHistorial( estado, (actual) => ({ ...actual, filtrosActivos: { ...actual.filtrosActivos, ...nuevosFiltros } }), `Filtro actualizado: busqueda="${nuevosFiltros.textoBusqueda ?? ''}", categoria="${nuevosFiltros.categoriaActiva ?? ''}"` ); }, /** Devuelve la lista de registros filtrada según los filtros activos o los pasados por argumento. / listarRegistrosFiltrados(filtrosOverride) { const actual = leerEstadoInmutable(estado); const f = { ...actual.filtrosActivos, ...(filtrosOverride || {}) }; let lista = filtrarColeccion(actual.registros || [], { busqueda: f.textoBusqueda || '', categoria: f.categoriaActiva || 'todos', campoCategoria: 'categoria', camposTexto: ['titulo', 'descripcion', 'categoria'] }); if (f.soloDestacados) { lista = lista.filter((item) => Boolean(item.destacado)); } return lista; }, /** ➕ CREATE: Crea un nuevo registro validando título y categoría. / crearNuevoRegistro(datos) { const titulo = String(datos?.titulo || '').trim(); const categoria = String(datos?.categoria || 'empleos').trim().toLowerCase(); if (!titulo) { throw new Error('[CRUD] El título del registro es obligatorio.'); } const nuevo = { id: `item-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, titulo, categoria, descripcion: String(datos?.descripcion || 'Sin descripción adicional.').trim(), valorNumerico: Number(datos?.valorNumerico) || 0, destacado: Boolean(datos?.destacado), creadoEn: new Date().toISOString().split('T')[0] }; mutarEstadoConHistorial( estado, (actual) => ({ ...actual, registros: [nuevo, ...(actual.registros || [])] }), `Creado registro "${nuevo.titulo}" en categoría "${nuevo.categoria}"` ); return nuevo; }, /** ✏️ UPDATE: Actualiza un registro existente por su ID. / actualizarRegistroExistente(idRegistro, cambiosParciales, motivo = 'Actualización de registro CRUD') { let actualizado = null; mutarEstadoConHistorial( estado, (actual) => ({ ...actual, registros: (actual.registros || []).map((item) => { if (item.id !== idRegistro) return item; actualizado = { ...item, ...cambiosParciales, id: item.id }; return actualizado; }) }), motivo ); return actualizado; }, /** ⭐ Alterna la marca `destacado` de un registro. / alternarDestacadoPorId(idRegistro) { const actual = leerEstadoInmutable(estado); const encontrado = (actual.registros || []).find((r) => r.id === idRegistro); if (!encontrado) return null; return this.actualizarRegistroExistente( idRegistro, { destacado: !encontrado.destacado }, `Alternado destacado en "${encontrado.titulo}"` ); }, /** 🗑️ DELETE: Elimina un registro por ID. / eliminarRegistroPorId(idRegistro, motivo = 'Eliminación de registro CRUD') { const antes = (leerEstadoInmutable(estado).registros || []).length; mutarEstadoConHistorial( estado, (actual) => ({ ...actual, registros: (actual.registros || []).filter((item) => item.id !== idRegistro) }), motivo ); const despues = (leerEstadoInmutable(estado).registros || []).length; return despues < antes; }, /** 📊 Devuelve métricas agrupadas por categoría e historial de mutaciones. / obtenerEstadisticasPorCategoria() { const actual = leerEstadoInmutable(estado); const registros = actual.registros || []; /** @type {Record<string, number>} */ const conteoPorCategoria = {}; (actual.categorias || []).forEach((cat) => { conteoPorCategoria[cat] = 0; }); registros.forEach((r) => { conteoPorCategoria[r.categoria] = (conteoPorCategoria[r.categoria] || 0) + 1; }); return { totalRegistros: registros.length, totalDestacados: registros.filter((r) => r.destacado).length, conteoPorCategoria, historialCambios: obtenerHistorialDeMutaciones(estado) }; }, reiniciarDatosDeFabrica() { return mutarEstadoConHistorial( estado, (actual) => ({ ...actual, registros: registrosPorDefecto, filtrosActivos: { textoBusqueda: '', categoriaActiva: 'todos', soloDestacados: false } }), 'Reinicio a datos de fábrica del catálogo CRUD' ); } }; } /** 2. 🌐 Controlador Granular de Estrategia de Render por Vista (`Hybrid`, `SSR`, `SSG`, `CSR`) Permite configurar, cambiar en caliente o activar/desactivar el modo de renderizado de cada ruta específica sin tocar el resto de la aplicación.
-- `@param {{ textoBusqueda?: string, categoriaActiva?: string, soloDestacados?: boolean }} nuevosFiltros`
-- `@param {{ textoBusqueda?: string, categoriaActiva?: string, soloDestacados?: boolean }} [filtrosOverride]`
-- `@param {{ titulo: string, categoria: string, descripcion?: string, valorNumerico?: number, destacado?: boolean }} datos`
-- `@param {string} idRegistro`
-- `@param {Record<string, any>} cambiosParciales`
-- `@param {string} [motivo='Actualización de registro CRUD']`
-- `@param {string} idRegistro`
-- `@param {string} idRegistro`
-- `@param {string} [motivo='Eliminación de registro CRUD']`
+2. 🌐 Controlador Granular de Estrategia de Render por Vista (`Hybrid`, `SSR`, `SSG`, `CSR`) Permite configurar, cambiar en caliente o activar/desactivar el modo de renderizado de cada ruta específica sin tocar el resto de la aplicación.
 - `@param {Object} [opciones={}]`
 - `@param {string} [opciones.nombreEstado='router:estrategias_por_vista']`
 
 #### `function crearGestorGamificacionLectura(opciones = {})`
 
-Cambia en caliente la estrategia (`'hybrid' | 'ssr' | 'ssg' | 'csr'`) de una vista específica. / cambiarModoDeVistaEnCaliente(ruta, nuevoModo) { const actual = this.obtenerConfiguracionDeVista(ruta); return mutarEstadoConHistorial( estado, (mapa) => ({ ...mapa, [ruta]: { ...actual, modo: nuevoModo } }), `Vista "${ruta}" cambiada a estrategia ${String(nuevoModo).toUpperCase()}` ); }, /** Activa o desactiva una vista específica de forma granular. / activarODesactivarVista(ruta, habilitada) { const actual = this.obtenerConfiguracionDeVista(ruta); return mutarEstadoConHistorial( estado, (mapa) => ({ ...mapa, [ruta]: { ...actual, habilitada: Boolean(habilitada) } }), `Vista "${ruta}" ${habilitada ? 'ACTIVADA' : 'DESACTIVADA'} por control granular` ); }, listarMapaDeVistas() { return Object.values(leerEstadoInmutable(estado)); }, /** Renderiza una clase de vista aplicando automáticamente la estrategia y el estado ON/OFF configurados para su ruta. / async renderizarVistaConConfiguracion(ruta, VistaOClase) { const cfg = this.obtenerConfiguracionDeVista(ruta); if (!cfg.habilitada) { return { ruta, habilitada: false, modoAplicado: 'disabled', head: `<title>Vista ${ruta} Desactivada</title>`, body: `<section data-vista-estado="desactivada">🔴 La vista <strong>${ruta}</strong> (${cfg.titulo}) está desactivada temporalmente por control granular.</section>` }; } const resultado = await renderizarVistaUniversal(VistaOClase, { url: ruta, modo: cfg.modo, contexto: { modo: cfg.modo, ruta } }); return { ruta, habilitada: true, ...resultado }; } }; } /** 3. 🏆 Gestor de Gamificación de Lectura, Resaltado de Texto y Analíticas de Precisión
-- `@param {string} ruta`
-- `@param {'hybrid' | 'ssr' | 'ssg' | 'csr'} nuevoModo`
-- `@param {string} ruta`
-- `@param {boolean} habilitada`
-- `@param {string} ruta`
-- `@param {any} VistaOClase`
+3. 🏆 Gestor de Gamificación de Lectura, Resaltado de Texto y Analíticas de Precisión
 - `@param {Object} [opciones={}]`
 - `@param {string} [opciones.nombreEstado='docs:gamificacion_y_resaltados']`
 
@@ -591,7 +1094,7 @@ Cambia en caliente la estrategia (`'hybrid' | 'ssr' | 'ssg' | 'csr'`) de una vis
 
 #### `function obtenerHuellaDispositivoLocal()`
 
-🛡️ Librería UI (Paginación + Data Fetching con Caché), Perfiles sin Cuenta con Huella Local de Dispositivo (Cooldown de 15 días), Chat/Grupos con Ventana Obligatoria de Aceptación (Cooldown 3s) y Moderación Integral de Anuncios (Filtro "DC" mayúsculas/minúsculas/ambos, CRUD obligatorio de Categorías, Badge "No Verificado", Descargo Legal, Reportes con Pruebas y Borrado por Usuario/Empresa). / import { crearEstadoReactivoInmutable, leerEstadoInmutable, mutarEstadoConHistorial } from '../core/rustGuard.js'; /** Genera o recupera una huella determinista del dispositivo en la DB Local (`localStorage`) para reconocer si es el mismo cliente aunque intente cambiar su nombre público.
+Genera o recupera una huella determinista del dispositivo en la DB Local (`localStorage`) para reconocer si es el mismo cliente aunque intente cambiar su nombre público.
 
 #### `function crearControladorPaginacion(opciones = {})`
 
@@ -609,32 +1112,20 @@ Cambia en caliente la estrategia (`'hybrid' | 'ssr' | 'ssg' | 'csr'`) de una vis
 
 #### `function crearGestorPerfilesYDispositivo(opciones = {})`
 
-const cacheMemoria = new Map(); const estado = crearEstadoReactivoInmutable( opciones.nombreEstado || 'ui:data_fetcher', { cargando: false, datos: null, error: null, desdeCache: false, claveActual: '', ahorroRequestsCount: 0 }, { compartidoEntreComponentes: false, descripcionDelEstado: 'Estado reactivo de carga asíncrona con caché en memoria para ahorrar red y BD.' } ); return { estado, /** Ejecuta el cargador asíncrono o devuelve instantáneamente desde la caché si no expiró el TTL. / async cargarRecurso(claveRecurso, cargadorAsyncFn, cfg = {}) { const ahora = Date.now(); const enCache = cacheMemoria.get(claveRecurso); if (!cfg.forzarRecarga && enCache && ahora - enCache.timestamp < tiempoCacheMs) { const ahorro = (leerEstadoInmutable(estado).ahorroRequestsCount || 0) + 1; mutarEstadoConHistorial( estado, { cargando: false, datos: enCache.datos, error: null, desdeCache: true, claveActual: claveRecurso, ahorroRequestsCount: ahorro }, `Respuesta instantánea desde caché para "${claveRecurso}" (Ahorro #${ahorro})` ); return { ok: true, datos: enCache.datos, desdeCache: true }; } mutarEstadoConHistorial( estado, { cargando: true, error: null, desdeCache: false, claveActual: claveRecurso }, `Iniciando petición para "${claveRecurso}"` ); try { const datos = await cargadorAsyncFn(); cacheMemoria.set(claveRecurso, { datos, timestamp: Date.now() }); mutarEstadoConHistorial( estado, { cargando: false, datos, error: null, desdeCache: false, claveActual: claveRecurso }, `Datos recibidos y cacheados para "${claveRecurso}"` ); return { ok: true, datos, desdeCache: false }; } catch (err) { const msg = err instanceof Error ? err.message : String(err); mutarEstadoConHistorial( estado, { cargando: false, error: msg, desdeCache: false, claveActual: claveRecurso }, `Error cargando "${claveRecurso}": ${msg}` ); return { ok: false, error: msg, desdeCache: false }; } }, invalidarCache(claveEspecifica) { if (claveEspecifica) { cacheMemoria.delete(claveEspecifica); } else { cacheMemoria.clear(); } } }; } // ============================================================================ // 2. PERFILES SIN CUENTA (GUEST), HUELLA DE DISPOSITIVO LOCAL Y COOLDOWN 15 DÍAS // ============================================================================ /** 👤 Gestor de Perfiles Rápidos (sin obligar a registrar cuenta), Detección de Dispositivo en DB Local, Regla de 15 Días para cambio de nombre, Bloqueo por Dispositivo/Usuario y Exportación JSON.
-- `@param {string} claveRecurso`
-- `@param {() => Promise<any>} cargadorAsyncFn`
-- `@param {{ forzarRecarga?: boolean }} [cfg={}]`
+👤 Gestor de Perfiles Rápidos (sin obligar a registrar cuenta), Detección de Dispositivo en DB Local, Regla de 15 Días para cambio de nombre, Bloqueo por Dispositivo/Usuario y Exportación JSON.
 - `@param {Object} [opciones={}]`
 - `@param {string} [opciones.nombreEstado='comunidad:perfiles_y_dispositivos']`
 
 #### `function crearControladorSalaChatYGrupos(opciones = {})`
 
-Configura opciones de Admin: activar/desactivar la regla de no cambiar nombre en 15 días o activar/desactivar registros de cuenta. / configurarReglasAdminPerfiles(nuevaCfg = {}) { return mutarEstadoConHistorial( estado, (actual) => ({ ...actual, configAdmin: { ...actual.configAdmin, ...nuevaCfg } }), 'Reglas de perfiles actualizadas por Administración' ); }, /** Crea o actualiza el perfil rápido del usuario (sin registrar cuenta) validando: 1) Si su huella de dispositivo está bloqueada. 2) Si intenta cambiar el nombre antes de que pasen los 15 días configurados por Admin. / crearOActualizarPerfilSinCuenta(datosPerfil) { const actual = leerEstadoInmutable(estado); const nuevoNombre = String(datosPerfil?.nombre || '').trim(); if (!nuevoNombre || nuevoNombre.length < 2) { return { ok: false, motivo: 'El nombre debe tener al menos 2 caracteres.' }; } const ahora = datosPerfil?.ahoraTs ?? Date.now(); const perfilPrevio = actual.perfilActivo; const cambiaNombre = perfilPrevio.ultimoCambioNombreTs > 0 && perfilPrevio.nombre.toLowerCase() !== nuevoNombre.toLowerCase(); if (cambiaNombre && actual.configAdmin.restringirCambioNombreQuinceDias) { const diasCfg = actual.configAdmin.diasBloqueoCambioNombre || 15; const msRequeridos = diasCfg * 24 * 60 * 60 * 1000 || QUINCE_DIAS_MS; const transcurrido = ahora - perfilPrevio.ultimoCambioNombreTs; if (transcurrido < msRequeridos) { const diasRestantes = Math.ceil((msRequeridos - transcurrido) / (24 * 60 * 60 * 1000)); return { ok: false, motivo: `⏳ Restricción activa: no puedes cambiar tu nombre durante ${diasCfg} días (faltan ${diasRestantes} días). Mismo dispositivo detectado (${huellaActual}).` }; } } const actualizado = { ...perfilPrevio, huellaDispositivoId: huellaActual, nombre: nuevoNombre, empresa: String(datosPerfil?.empresa ?? perfilPrevio.empresa).trim(), bio: String(datosPerfil?.bio ?? perfilPrevio.bio).trim(), colorTema: String(datosPerfil?.colorTema ?? perfilPrevio.colorTema), verificado: false, badge: '⚠️ No Verificado', ultimoCambioNombreTs: perfilPrevio.ultimoCambioNombreTs === 0 || cambiaNombre ? ahora : perfilPrevio.ultimoCambioNombreTs }; mutarEstadoConHistorial( estado, (st) => { const otros = (st.perfilesRegistrados || []).filter( (p) => p.huellaDispositivoId !== huellaActual ); return { ...st, perfilActivo: actualizado, perfilesRegistrados: [actualizado, ...otros] }; }, `Perfil sin cuenta actualizado para "${actualizado.nombre}" (Dispositivo: ${huellaActual})` ); return { ok: true, perfil: actualizado }; }, /** 🚫 Permite al Admin prohibir que un usuario, nombre o dispositivo específico publique anuncios o use el chat. / prohibirUsuarioODispositivo(criterioIdNombreOHuella, motivo = 'Incumplimiento de normas') { const limpio = String(criterioIdNombreOHuella || '').trim(); if (!limpio) return false; mutarEstadoConHistorial( estado, (st) => ({ ...st, listaNegraDispositivosYUsuarios: [ { criterio: limpio, motivo, fecha: new Date().toISOString().split('T')[0] }, ...(st.listaNegraDispositivosYUsuarios || []).filter( (item) => item.criterio.toLowerCase() !== limpio.toLowerCase() ) ] }), `Bloqueado usuario/dispositivo "${limpio}": ${motivo}` ); return true; }, desbloquearUsuarioODispositivo(criterioIdNombreOHuella) { const limpio = String(criterioIdNombreOHuella || '').trim().toLowerCase(); mutarEstadoConHistorial( estado, (st) => ({ ...st, listaNegraDispositivosYUsuarios: (st.listaNegraDispositivosYUsuarios || []).filter( (item) => item.criterio.toLowerCase() !== limpio ) }), `Desbloqueado usuario/dispositivo "${criterioIdNombreOHuella}"` ); }, /** Verifica si el perfil actual o un nombre/huella específico está bloqueado en la DB Local. / estaBloqueadoParaPublicar(sujeto) { const st = leerEstadoInmutable(estado); const target = sujeto || st.perfilActivo; const listaNegra = st.listaNegraDispositivosYUsuarios || []; const coincidencia = listaNegra.find((b) => { const c = b.criterio.toLowerCase(); return ( c === String(target.huellaDispositivoId || '').toLowerCase() || c === String(target.nombre || '').toLowerCase() || c === String(target.idUsuario || '').toLowerCase() ); }); return { bloqueado: Boolean(coincidencia), motivo: coincidencia ? coincidencia.motivo : null }; }, /** 📤 Exporta todos los datos del perfil y huella del dispositivo para backup o sincronización. / exportarDatosUsuarioJson() { const st = leerEstadoInmutable(estado); return { exportadoEn: new Date().toISOString(), huellaDispositivoId: huellaActual, perfilActivo: st.perfilActivo, configAdmin: st.configAdmin }; }, importarDatosUsuarioJson(payload) { if (!payload || !payload.perfilActivo) return false; mutarEstadoConHistorial( estado, (st) => ({ ...st, perfilActivo: { ...st.perfilActivo, ...payload.perfilActivo, huellaDispositivoId: huellaActual } }), 'Datos de perfil sincronizados desde JSON externo' ); return true; } }; } // ============================================================================ // 3. CHAT Y GRUPOS CON VENTANA OBLIGATORIA DE ACEPTACIÓN Y COOLDOWN CONFIGURABLE (3s) // ============================================================================ /** 💬 Controlador de Salas de Chat y Grupos con: - Ventana modal obligatoria de aceptación de reglas antes de dejar entrar al chat o grupo. - Cooldown configurable entre mensajes (por defecto `3 segundos` = `3000ms`). - Permisos granulares por grupo y usuario.
-- `@param {{ aceptarRegistrosDeCuenta?: boolean, restringirCambioNombreQuinceDias?: boolean, diasBloqueoCambioNombre?: number }} nuevaCfg`
-- `@param {{ nombre: string, empresa?: string, bio?: string, colorTema?: string, ahoraTs?: number }} datosPerfil`
-- `@param {string} criterioIdNombreOHuella`
-- `@param {string} [motivo='Incumplimiento de normas']`
-- `@param {{ nombre?: string, huellaDispositivoId?: string, idUsuario?: string }} [sujeto]`
+💬 Controlador de Salas de Chat y Grupos con: - Ventana modal obligatoria de aceptación de reglas antes de dejar entrar al chat o grupo. - Cooldown configurable entre mensajes (por defecto `3 segundos` = `3000ms`). - Permisos granulares por grupo y usuario.
 - `@param {Object} [opciones={}]`
 - `@param {string} [opciones.nombreEstado='comunidad:chat_grupos_gatekeeper']`
 - `@param {number} [opciones.intervaloSegundosInicial=3]`
 
 #### `function crearSistemaModeracionAnuncios(opciones = {})`
 
-🪟 Intenta entrar a una sala de chat o grupo. Si el usuario aún no aceptó las condiciones de esa sala, NO lo deja entrar y abre la ventana de aceptación. / intentarEntrarASalaOChat(salaId) { const st = leerEstadoInmutable(estado); if (!st.chatGlobalHabilitado) { return { accesoPermitido: false, requiereAceptarVentana: false, motivo: '🔴 El chat está desactivado globalmente por Administración.' }; } const yaAcepto = Boolean(st.salasAceptadasPorUsuario?.[salaId]); if (!yaAcepto) { mutarEstadoConHistorial( estado, { mostrarVentanaAceptacionParaSala: salaId, salaActivaId: null }, `Ventana de aceptación requerida antes de entrar a "${salaId}"` ); return { accesoPermitido: false, requiereAceptarVentana: true, salaPendiente: salaId, textoReglas: st.textoReglasEntradaChat, motivo: '🪟 Debes aceptar las reglas en la ventana emergente para entrar a este chat o grupo.' }; } mutarEstadoConHistorial( estado, { salaActivaId: salaId, mostrarVentanaAceptacionParaSala: null }, `Acceso concedido a sala "${salaId}"` ); return { accesoPermitido: true, requiereAceptarVentana: false, salaActivaId: salaId }; }, /** ✅ Cuando el usuario pulsa "Aceptar y Entrar" en la ventana emergente del chat/grupo. / aceptarReglasYEntrarASala(salaId) { const clave = String(salaId || 'sala-general'); mutarEstadoConHistorial( estado, (st) => ({ ...st, salasAceptadasPorUsuario: { ...(st.salasAceptadasPorUsuario || {}), [clave]: true }, salaActivaId: clave, mostrarVentanaAceptacionParaSala: null }), `Usuario aceptó reglas y entró al grupo "${clave}"` ); return { accesoPermitido: true, salaActivaId: clave }; }, /** ❌ Cuando el usuario rechaza la ventana de condiciones: se cierra la ventana y NO entra al chat. / rechazarReglasDeEntrada() { mutarEstadoConHistorial( estado, { mostrarVentanaAceptacionParaSala: null, salaActivaId: null }, 'Usuario rechazó las reglas: entrada al chat/grupo bloqueada' ); return { accesoPermitido: false, motivo: 'No aceptaste las condiciones del grupo.' }; }, /** ⏱️ Configura cada cuántos segundos se permite enviar un mensaje (por defecto 3 segundos). / configurarIntervaloMensajesSegundos(segundos) { const seg = Math.max(0.5, Number(segundos) || 3); return mutarEstadoConHistorial( estado, { intervaloEnvioSegundos: seg }, `Cooldown de chat configurado a ${seg} segundos` ); }, activarODesactivarChatGlobal(habilitado) { return mutarEstadoConHistorial( estado, { chatGlobalHabilitado: Boolean(habilitado) }, `Chat global ${habilitado ? 'ACTIVADO' : 'DESACTIVADO'} por Admin` ); }, /** Envía un mensaje a la sala activa verificando: 1) Que haya aceptado la ventana de reglas de esa sala. 2) Que se cumpla el tiempo configurado (por defecto 3 segundos) desde su último mensaje. / enviarMensajeConCooldown(payload) { const st = leerEstadoInmutable(estado); const salaId = payload.salaId || st.salaActivaId; if (!st.chatGlobalHabilitado) { return { ok: false, motivo: 'El chat está desactivado por Administración.' }; } if (!salaId || !st.salasAceptadasPorUsuario?.[salaId]) { return { ok: false, motivo: '🚫 Acceso denegado: primero debes aceptar la ventana de reglas para entrar al chat.' }; } const texto = String(payload.texto || '').trim(); if (!texto) { return { ok: false, motivo: 'El mensaje no puede estar vacío.' }; } const autor = String(payload.autor || 'Invitado').trim(); const ahora = payload.ahoraTs ?? Date.now(); const ultimoTs = st.ultimoMensajePorUsuarioTs?.[autor] || 0; const cooldownMs = (st.intervaloEnvioSegundos || 3) * 1000; if (ultimoTs > 0 && ahora - ultimoTs < cooldownMs) { const restanteSeg = ((cooldownMs - (ahora - ultimoTs)) / 1000).toFixed(1); return { ok: false, esperaSegundos: Number(restanteSeg), motivo: `⏱️ Espera ${restanteSeg}s antes de enviar otro mensaje (intervalo configurado: ${st.intervaloEnvioSegundos}s).` }; } const nuevoMsg = { id: `msg-${ahora}-${Math.random().toString(36).slice(2, 5)}`, salaId, autor, badge: payload.badge || '⚠️ No Verificado', texto, hora: new Date(ahora).toTimeString().slice(0, 5) }; mutarEstadoConHistorial( estado, (actual) => ({ ...actual, ultimoMensajePorUsuarioTs: { ...(actual.ultimoMensajePorUsuarioTs || {}), [autor]: ahora }, mensajes: [nuevoMsg, ...(actual.mensajes || [])] }), `Mensaje enviado por "${autor}" en "${salaId}"` ); return { ok: true, mensaje: nuevoMsg }; } }; } // ============================================================================ // 4. MODERACIÓN INTEGRAL DE ANUNCIOS ("DC", CRUD CATEGORÍAS, DESCARGO LEGAL, REPORTES, PURGA ADMIN) // ============================================================================ /** 📢 Sistema Integral de Anuncios con: - Descargo de Responsabilidad Legal editable y visible. - Badge `"⚠️ No Verificado"` por defecto en cada autor. - CRUD obligatorio de Categorías (ningún anuncio se publica sin categoría válida). - Bloqueo de palabras prohibidas como `"DC"` configurable en `'minusculas'`, `'mayusculas'` o `'ambos'`. - Fecha, hora y duración predeterminada configurable. - Cola de revisión previa activable/desactivable (`requiereRevisionPrevia`) con botones `Permitir`, `Permitir Todos`, `Eliminar`. - Reportes de anuncios con justificación + pruebas/evidencia y notificación inmediata al Admin. - Botones exclusivos para Admin: borrar todo o borrar todas las publicaciones de un usuario o empresa específica.
-- `@param {string} salaId`
-- `@param {string} salaId`
-- `@param {number} segundos`
-- `@param {{ salaId: string, autor: string, texto: string, badge?: string, ahoraTs?: number }} payload`
+📢 Sistema Integral de Anuncios con: - Descargo de Responsabilidad Legal editable y visible. - Badge `"⚠️ No Verificado"` por defecto en cada autor. - CRUD obligatorio de Categorías (ningún anuncio se publica sin categoría válida). - Bloqueo de palabras prohibidas como `"DC"` configurable en `'minusculas'`, `'mayusculas'` o `'ambos'`. - Fecha, hora y duración predeterminada configurable. - Cola de revisión previa activable/desactivable (`requiereRevisionPrevia`) con botones `Permitir`, `Permitir Todos`, `Eliminar`. - Reportes de anuncios con justificación + pruebas/evidencia y notificación inmediata al Admin. - Botones exclusivos para Admin: borrar todo o borrar todas las publicaciones de un usuario o empresa específica.
 - `@param {Object} [opciones={}]`
 - `@param {string} [opciones.nombreEstado='comunidad:moderacion_anuncios']`
 - `@param {any} [opciones.gestorPerfiles]`
@@ -643,7 +1134,7 @@ Configura opciones de Admin: activar/desactivar la regla de no cambiar nombre en
 
 #### `function crearControladorFetchingPorModo(opciones)`
 
-🚀 Mita-DOM Full-Stack, UI Grid Kit, DevTools Advisor (`Mita Doc`), SemVer Advisor, Data Fetching por Modo (`al-hacer-click` vs `automatico-al-entrar`), Server Actions (Express + ORM), Paletas de Colores + Animaciones de Navegación y Bitácora Combinada por Hora. / import { crearEstadoReactivoInmutable, leerEstadoInmutable, mutarEstadoConHistorial } from '../core/rustGuard.js'; import { listarEstadosCompartidos } from '../core/signals.js'; // ============================================================================ // 1. DATA FETCHING GRANULAR: AL HACER CLIC VS AUTOMÁTICO AL ENTRAR A LA VISTA // ============================================================================ /** 📡 Controlador Pedagógico de Data Fetching con 2 Modos de Disparo: - `'al-hacer-click'` (Lazy / Bajo Demanda): NO hace ninguna petición al montar la vista; solo descarga los datos cuando el usuario pulsa explícitamente un botón. - `'automatico-al-entrar'` (Eager / Al Montar Vista): inicia la carga automáticamente al entrar a la vista y reutiliza la caché TTL en visitas posteriores.
+📡 Controlador Pedagógico de Data Fetching con 2 Modos de Disparo: - `'al-hacer-click'` (Lazy / Bajo Demanda): NO hace ninguna petición al montar la vista; solo descarga los datos cuando el usuario pulsa explícitamente un botón. - `'automatico-al-entrar'` (Eager / Al Montar Vista): inicia la carga automáticamente al entrar a la vista y reutiliza la caché TTL en visitas posteriores.
 - `@param {Object} opciones`
 - `@param {string} [opciones.nombreEstado='fetch:controlador_modo']`
 - `@param {'al-hacer-click' | 'automatico-al-entrar'} [opciones.modoDisparo='al-hacer-click']`
@@ -656,22 +1147,19 @@ Configura opciones de Admin: activar/desactivar la regla de no cambiar nombre en
   opciones = {}
 )`
 
-Se llama en `onInit()` o `render()` al entrar a la vista. Solo dispara la petición si el modo es `'automatico-al-entrar'`. / async alEntrarALaVista() { const st = leerEstadoInmutable(estado); if (st.modoDisparo === 'automatico-al-entrar') { return ejecutarPeticion(false); } return { ok: true, omitidoPorModoClick: true, mensaje: 'Petición pospuesta hasta que el usuario haga clic en el botón.' }; }, /** Se llama cuando el usuario hace clic explícitamente en el botón de carga/recarga. / async alHacerClickEnBoton(forzarRed = false) { return ejecutarPeticion(forzarRed); }, /** Cambia entre `'al-hacer-click'` y `'automatico-al-entrar'` en tiempo real. / cambiarModoDisparo(nuevoModo) { const esAuto = nuevoModo === 'automatico-al-entrar'; return mutarEstadoConHistorial( estado, { modoDisparo: esAuto ? 'automatico-al-entrar' : 'al-hacer-click', explicacionModo: esAuto ? '⚡ Automático al entrar: descarga los datos apenas se monta la vista y los guarda en caché.' : '👆 Bajo demanda (Al hacer clic): 0 peticiones al entrar; solo consulta al servidor cuando el usuario hace clic.' }, `Modo de Data Fetching cambiado a "${nuevoModo}"` ); } }; } // ============================================================================ // 2. MITA SERVER ACTIONS (NODE.JS + EXPRESS + ORM SEQUELIZE/PRISMA) // ============================================================================ /** 🖥️ Crea una Acción de Servidor Isomórfica (Inspirada en Server Actions para Node.js + Express + ORM). Permite ejecutar validaciones y mutaciones de base de datos (ORM) con estado reactivo de envío, medición de latencia y sincronización automática de Signals en el cliente.
-- `@param {boolean} [forzarRed=false]`
-- `@param {'al-hacer-click' | 'automatico-al-entrar'} nuevoModo`
+🖥️ Crea una Acción de Servidor Isomórfica (Inspirada en Server Actions para Node.js + Express + ORM). Permite ejecutar validaciones y mutaciones de base de datos (ORM) con estado reactivo de envío, medición de latencia y sincronización automática de Signals en el cliente.
 - `@param {string} nombreAccion Ejemplo: `'empleos/crearAnuncioORM'``
 - `@param {(payload: Record<string, any>) => Promise<any> | any} controladorServidorORMFn`
 - `@param {{ validarPayload?: (payload: Record<string, any>) => string | null, signalsAInvalidar?: Array<any> }} [opciones={}]`
 
 #### `function ejecutarConsejeroMitaDoc(contexto = {})`
 
-Ejecuta la Server Action validando primero el payload y sincronizando los Signals dependientes. / async ejecutar(payload = {}) { const inicio = typeof performance !== 'undefined' ? performance.now() : Date.now(); if (typeof opciones.validarPayload === 'function') { const errorValidacion = opciones.validarPayload(payload); if (errorValidacion) { mutarEstadoConHistorial( estado, { ejecutando: false, ultimoError: errorValidacion }, `Server Action "${nombreAccion}" rechazada en validación previa: ${errorValidacion}` ); return { ok: false, error: errorValidacion }; } } mutarEstadoConHistorial( estado, { ejecutando: true, ultimoError: null }, `Ejecutando Server Action "${nombreAccion}" hacia Express + ORM` ); try { const respuesta = await controladorServidorORMFn(payload); const fin = typeof performance !== 'undefined' ? performance.now() : Date.now(); const latenciaMs = Number((fin - inicio).toFixed(2)); const actual = leerEstadoInmutable(estado); mutarEstadoConHistorial( estado, { ejecutando: false, ultimaRespuesta: respuesta, ultimoError: null, latenciaMs, ejecucionesExitosas: actual.ejecucionesExitosas + 1 }, `Server Action "${nombreAccion}" completada en ${latenciaMs}ms` ); return { ok: true, datos: respuesta, latenciaMs }; } catch (err) { const msg = err instanceof Error ? err.message : String(err); mutarEstadoConHistorial( estado, { ejecutando: false, ultimoError: msg }, `Error en Server Action "${nombreAccion}": ${msg}` ); return { ok: false, error: msg }; } } }; } // ============================================================================ // 3. CONSEJERO INTELIGENTE `MITA DOC ADVISOR` Y CALCULADOR `SEMVER ADVISOR` // ============================================================================ /** 🩺 `Mita Doc Advisor`: Analiza la aplicación en vivo y aconseja al desarrollador qué está usando BIEN y qué debería corregir para mantener 60FPS, cero fugas y HTML5 semántico.
-- `@param {Record<string, any>} payload`
+🩺 `Mita Doc Advisor`: Analiza la aplicación en vivo y aconseja al desarrollador qué está usando BIEN y qué debería corregir para mantener 60FPS, cero fugas y HTML5 semántico.
 - `@param {{ raizDom?: ParentNode | null, latenciaUltimoRenderMs?: number }} [contexto={}]`
 
 #### `function calcularRecomendacionSemVer(criterios = {})`
 
-const aciertos = []; /** @type {string[]} */ const consejosMejora = []; // 1. Verificar Light DOM vs Shadow DOM y Semántica HTML5 if (raiz && typeof raiz.querySelectorAll === 'function') { const semanticos = raiz.querySelectorAll('section, article, header, nav, aside, figure, dialog, output').length; const divs = raiz.querySelectorAll('div').length; if (semanticos >= divs) { aciertos.push( `✅ Excelente HTML5 Semántico: ${semanticos} etiquetas semánticas frente a ${divs} <div>.` ); } else { consejosMejora.push( `⚠️ Se detectaron ${divs} etiquetas <div> frente a ${semanticos} semánticas. Reemplaza <div> contenedores por <section>, <article>, <figure> o <header>.` ); } } else { aciertos.push('✅ Entorno isomórfico Node.js / SSR libre de dependencias de DOM global.'); } // 2. Verificar Presupuesto de 60FPS (16.6ms) if (latencia <= 16.6) { aciertos.push( `✅ Rendimiento 60FPS saludable: último render registrado en ${latencia}ms (límite: 16.6ms).` ); } else { consejosMejora.push( `⚠️ Cuello de botella detectado (${latencia}ms > 16.6ms). Usa crearControladorPaginacion() o renderizarVistaDiferida() (@defer).` ); } // 3. Auditar Estados Compartidos y Suscriptores (Prevención de Memory Leaks) const estadosCompartidos = listarEstadosCompartidos(); const conPosibleFuga = estadosCompartidos.filter((s) => s.suscriptores > 20); if (conPosibleFuga.length === 0) { aciertos.push( `✅ Salud de Signals impecable: ${estadosCompartidos.length} estados compartidos activos con 0 fugas de suscriptores.` ); } else { consejosMejora.push( `⚠️ El estado "${conPosibleFuga[0].nombre}" tiene ${conPosibleFuga[0].suscriptores} suscriptores. Asegúrate de usar crearAmbitoConLimpiezaAutomatica().` ); } const puntajeSalud = Math.max(40, 100 - consejosMejora.length * 15); return { puntajeSalud, estadoGeneral: consejosMejora.length === 0 ? '🟢 Arquitectura Óptima (100% Mita-DOM Best Practices)' : '🟡 Arquitectura Funcional con Oportunidades de Mejora', aciertos, consejosMejora }; } /** 📦 `SemVer Release Advisor`: Ayuda al mantenedor a decidir si puede dejar la versión actual o a qué número exacto debe subir `"version"` en `package.json` según `CONTRIBUTING.md`. versionActual?: string, hayCambiosEnCodigo?: boolean, rompeCompatibilidadAnterior?: boolean, agregaNuevaFuncionalidadOExport?: boolean, corrigeBugODocumentacion?: boolean }} criterios
+📦 `SemVer Release Advisor`: Ayuda al mantenedor a decidir si puede dejar la versión actual o a qué número exacto debe subir `"version"` en `package.json` según `CONTRIBUTING.md`. versionActual?: string, hayCambiosEnCodigo?: boolean, rompeCompatibilidadAnterior?: boolean, agregaNuevaFuncionalidadOExport?: boolean, corrigeBugODocumentacion?: boolean }} criterios
 - `@param {{`
 
 #### `const PALETAS_COLORES_MITA`
@@ -686,6 +1174,56 @@ Símbolo público exportado por el núcleo de MitaDOM.
 #### `function crearGestorBitacoraPorHora(opciones = {})`
 
 🕒 Gestor de Changelogs Combinados, Versiones y Copias por Hora (Hourly Snapshots & Checklists) para la sección `/blog` y auditoría de entregas.
+
+### 📦 Módulo `src/core/devtoolsPanel.js`
+
+#### `function crearSnapshotDevtools(fuentes = {})`
+
+Crea un snapshot estructurado del estado actual de la aplicación para DevTools o consola (`mita.inspect()`).
+- `@param {{ router?: any, hidratacion?: any }} [fuentes={}]`
+
+#### `class MitaDevtoolsPanel`
+
+Web Component nativo `<mita-devtools>` en Light DOM semántico. Se conecta opcionalmente a un `router` (`panel.conectar({ router, hidratacion })`).
+
+#### `function montarDevtoolsMita(opciones = {})`
+
+Monta e inicializa rápidamente el panel DevTools Light DOM conectado al router y reporte de hidratación. Funciona de forma idéntica en navegadores reales (`<mita-devtools>`) y en entornos multi-realm / JSDOM.
+- `@param {{ contenedor?: HTMLElement, router?: any, hidratacion?: any }} [opciones={}]`
+
+### 📦 Módulo `src/core/telemetry.js`
+
+#### `const telemetry`
+
+Símbolo público exportado por el núcleo de MitaDOM.
+
+#### `function enableAIDevMode()`
+
+Símbolo público exportado por el núcleo de MitaDOM.
+
+### 📦 Módulo `src/core/versionCheck.js`
+
+#### `function checkMitaDomVersion()`
+
+Comprueba de forma asíncrona si existe una nueva versión de MitaDOM Se recomienda invocar esto solo en entornos de desarrollo local.
+
+### 📦 Módulo `src/plugins/vite.js`
+
+#### `function mitaHmrPlugin()`
+
+Plugin oficial de MitaDOM para Vite que activa HMR granular en plantillas `.html?raw`.
+
+#### `function crearAliasViteMita(dirRaiz = '.', aliasExtra = {})`
+
+Genera un mapa estándar de alias para `vite.config.js` (`resolve.alias`) evitando rutas relativas `../../../`. Compatible con Windows 11, Docker y Debian 13.
+- `@param {string} [dirRaiz=process.cwd()]`
+- `@param {Record<string, string>} [aliasExtra={}]`
+- `@returns {Record<string, string>}`
+
+#### `function generarJsConfigAlias(pathsExtra = {})`
+
+Genera el objeto `compilerOptions.paths` para `jsconfig.json` o `tsconfig.json`, sincronizado con `crearAliasViteMita()` para autocompletado real en VS Code (JS y TS).
+- `@param {Record<string, string[]>} [pathsExtra={}]`
 
 
 ---

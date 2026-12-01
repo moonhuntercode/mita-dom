@@ -22,7 +22,7 @@ const FECHA_HOY = new Date().toISOString().split('T')[0];
  * @param {string} contenido
  */
 function extraerExportsConDoc(contenido) {
-  const regex = /(?:\/\*\*([\s\S]*?)\*\/\s*)?export\s+(?:async\s+)?(class|function|const)\s+([A-Za-z0-9_$]+)(\([^)]*\))?/g;
+  const regex = /(?:\/\*\*((?:(?!\*\/)[\s\S])*?)\*\/\s*)?export\s+(?:async\s+)?(class|function|const)\s+([A-Za-z0-9_$]+)(\([^)]*\))?/g;
   const items = [];
   let match;
 
@@ -55,9 +55,9 @@ function extraerExportsConDoc(contenido) {
 function generarReferenciaAPI() {
   const categorias = [
     {
-      titulo: '⚡ 1. Hooks / Signals y Reactividad Granular',
-      resumen: 'Equivalente a `useState`, `useMemo`, `useEffect`, `useContext` y `untrack` sin Virtual DOM.',
-      archivos: ['src/core/signals.js', 'src/core/render.js', 'src/core/resource.js']
+      titulo: '⚡ 1. Hooks / Signals, Vue 3 DX y Reactividad Granular',
+      resumen: 'Equivalente a `useState`, `useMemo`, `useEffect`, `useContext`, `untrack` y Vue 3 (`computed`, `watch`, `defineProps`, `defineEmits`, `provide`/`inject`, `v-model`) sin Virtual DOM.',
+      archivos: ['src/core/signals.js', 'src/core/vueDx.js', 'src/core/render.js', 'src/core/resource.js']
     },
     {
       titulo: '🧬 2. Componentes Nativos, Ciclo de Vida y Props/@defer',
@@ -65,9 +65,9 @@ function generarReferenciaAPI() {
       archivos: ['src/core/mitaElement.js', 'src/core/componentes.js', 'src/core/propsYDefer.js']
     },
     {
-      titulo: '🌐 3. Async Graph (Solid 2.0), Server Functions, Routing y SSR/Islands',
-      resumen: 'Promesas en el grafo reactivo, `live()` SSE, Optimistic Rollback, estrategias de render en 1 línea y Router SPA.',
-      archivos: ['src/core/asyncGraph.js', 'src/core/ssr.js', 'src/core/router.js', 'src/core/mitaRouter.js']
+      titulo: '🌐 3. Async Graph (Solid 2.0), Data Router Maduro, Streaming SSR, Suspense e Islands',
+      resumen: 'Promesas en el grafo reactivo, `live()` SSE, Optimistic Rollback, Data Router multi-modo (nested routes, loaders, actions, fetchers, cookies/sesiones HMAC, blocker), Streaming SSR (`ReadableStream`) y Suspense/Await.',
+      archivos: ['src/core/asyncGraph.js', 'src/core/dataRouter.js', 'src/core/streamingSsr.js', 'src/core/ssrInfraYRealtime.js', 'src/core/ssr.js', 'src/core/router.js', 'src/core/mitaRouter.js']
     },
     {
       titulo: '🦀 4. Seguridad, Protección de Memoria (RustGuard) y Animaciones',
@@ -84,13 +84,26 @@ function generarReferenciaAPI() {
         'src/utils/cliSimulator.js',
         'src/utils/crudCategorias.js',
         'src/utils/uiModeracionYComunidad.js',
-        'src/utils/fullstackYDevtools.js'
+        'src/utils/fullstackYDevtools.js',
+        'src/core/devtoolsPanel.js',
+        'src/core/telemetry.js',
+        'src/core/versionCheck.js',
+        'src/plugins/vite.js'
       ]
     }
   ];
 
+  const subpathPorArchivo = {};
+  for (const [subpath, destino] of Object.entries(pkg.exports || {})) {
+    const destinoRel = typeof destino === 'string' ? destino : destino?.default;
+    if (typeof destinoRel === 'string' && subpath.startsWith('./') && !subpath.includes('*')) {
+      subpathPorArchivo[destinoRel.replace(/^\.\//, '')] = `mita-dom/${subpath.slice(2)}`;
+    }
+  }
+
   const secciones = [];
   const filasResumen = [];
+  const diccionarioAZ = [];
 
   for (const cat of categorias) {
     const subSecciones = [];
@@ -101,6 +114,16 @@ function generarReferenciaAPI() {
       const contenido = fs.readFileSync(absPath, 'utf8');
       const exportsEncontrados = extraerExportsConDoc(contenido);
       if (exportsEncontrados.length === 0) continue;
+
+      const subpathOficial = subpathPorArchivo[relPath] || 'mita-dom';
+      exportsEncontrados.forEach((e) => {
+        diccionarioAZ.push({
+          nombre: e.nombre,
+          tipo: e.tipo,
+          subpath: subpathOficial,
+          resumen: e.descripcion.slice(0, 120)
+        });
+      });
 
       filasResumen.push(
         `| ${cat.titulo.split(' ')[1]} | \`${relPath}\` | ${exportsEncontrados.map((e) => `\`${e.nombre}\``).join(', ')} |`
@@ -124,15 +147,27 @@ function generarReferenciaAPI() {
     }
   }
 
+  diccionarioAZ.sort((a, b) => a.nombre.localeCompare(b.nombre));
+  const filasAZ = diccionarioAZ.map(
+    (d) => `| \`${d.nombre}\` | \`${d.tipo}\` | \`${d.subpath}\` | ${d.resumen.replace(/\|/g, '\\|')} |`
+  );
+
   const markdown = [
     `# 🤖 Referencia de API Auto-Generada — MitaDOM v${pkg.version}`,
     '',
     `- **Versión:** \`v${pkg.version}\``,
     `- **Fecha de Auto-Generación:** \`${FECHA_HOY}\``,
     `- **Comando:** \`npm run docs:auto\` (\`scripts/auto-docs.js\`)`,
-    `- **Guía Profunda + Equivalencias \`react.dev/reference/react\` + Glosario:** \`docs/referencia/REFERENCIA_COMPLETA_REACT_A_MITADOM_GLOSARIO_Y_PROFUNDIZACION_2026-11-23.md\``,
+    `- **Referencia Modular Estilo \`react.dev/reference\`:** \`docs/referencia/REF_OVERVIEW_MITADOM.md\``,
+    `- **Total de Símbolos Públicos Indexados:** \`${diccionarioAZ.length}\``,
     '',
-    '> Este documento se regenera automáticamente leyendo los `export` y JSDoc reales de `src/` y está agrupado por categorías inspiradas en `react.dev/reference/react`.',
+    '> Este documento se regenera automáticamente leyendo los `export` y JSDoc reales de `src/` y está verificado al 100% por `test/docs-cobertura-api.test.js`.',
+    '',
+    '## 🔤 Índice Alfabético A–Z de Palabras Reservadas y APIs',
+    '',
+    '| Símbolo / API | Tipo | Subpath Export | Resumen |',
+    '| --- | --- | --- | --- |',
+    ...filasAZ,
     '',
     '## 🧭 Mapa Rápido (React → MitaDOM)',
     '',
@@ -169,7 +204,25 @@ function generarReferenciaAPI() {
   const destino = path.join(ROOT, 'docs', 'referencia', 'AUTO_API_REFERENCIA.md');
   fs.mkdirSync(path.dirname(destino), { recursive: true });
   fs.writeFileSync(destino, markdown, 'utf8');
-  console.log(`✅ [auto-docs] Generado: docs/referencia/AUTO_API_REFERENCIA.md (${filasResumen.length} módulos)`);
+
+  // Auto-documentación inteligente: exportar también índice estructurado JSON para buscadores y agentes IA
+  const indiceJsonPath = path.join(ROOT, 'docs', 'referencia', 'AUTO_INDICE_KEYWORDS.json');
+  fs.writeFileSync(
+    indiceJsonPath,
+    JSON.stringify(
+      {
+        version: pkg.version,
+        fecha: FECHA_HOY,
+        totalSimbolos: diccionarioAZ.length,
+        simbolos: diccionarioAZ
+      },
+      null,
+      2
+    ),
+    'utf8'
+  );
+
+  console.log(`✅ [auto-docs] Generado: docs/referencia/AUTO_API_REFERENCIA.md (${filasResumen.length} módulos, ${diccionarioAZ.length} símbolos + AUTO_INDICE_KEYWORDS.json)`);
 }
 
 function consolidarChangelogs() {
