@@ -4,7 +4,7 @@
 - **Fecha de Auto-Generación:** `2026-12-07`
 - **Comando:** `npm run docs:auto` (`scripts/auto-docs.js`)
 - **Referencia Modular Estilo `react.dev/reference`:** `docs/referencia/REF_OVERVIEW_MITADOM.md`
-- **Total de Símbolos Públicos Indexados:** `183`
+- **Total de Símbolos Públicos Indexados:** `184`
 
 > Este documento se regenera automáticamente leyendo los `export` y JSDoc reales de `src/` y está verificado al 100% por `test/docs-cobertura-api.test.js`.
 
@@ -157,6 +157,7 @@
 | `navegarA` | `function` | `mita-dom` | Función helper para navegar programáticamente con Graceful Fallback (Navigation API -> History API -> SSR Signal) |
 | `observar` | `function` | `mita-dom/vue-dx` | Observa un Signal o función getter y ejecuta `callback(valorNuevo, valorAnterior)` solo cuando cambia (equivalente a `wa |
 | `observarEfecto` | `function` | `mita-dom/vue-dx` | Alias ergonómico de `crearEfecto(fn)` (equivalente a `watchEffect()` de Vue 3). |
+| `obtenerAnaliticaMejoraMita` | `function` | `mita-dom/errors` | 📊 Genera analítica agregada de errores, ruido filtrado y recomendaciones para mejorar `mita-dom`. |
 | `obtenerDiagnosticosAgente` | `function` | `mita-dom/async` | 📋 Devuelve una copia inmutable del historial de diagnósticos emitidos para humanos/Agentes IA. |
 | `obtenerEstadoCompartido` | `function` | `mita-dom/signals` | 🔎 Recupera un Estado Compartido previamente registrado por su nombre. |
 | `obtenerHistorialDeMutaciones` | `function` | `mita-dom/rust` | 📜 Obtiene el historial auditable de mutaciones realizadas con `mutarEstadoConHistorial()`. |
@@ -220,7 +221,7 @@
 | 1. | `src/core/httpClient.js` | `crearClienteHttpMita`, `crearConsultaReactiva` |
 | 2. | `src/core/mitaElement.js` | `MitaElement` |
 | 2. | `src/core/elementHelpers.js` | `extraerDatosFormulario`, `conectarEventoDOM`, `conectarClicDelegado`, `conectarEnvioFormulario`, `conectarTareaPeriodica` |
-| 2. | `src/core/errorHub.js` | `MITA_ERROR_EVENT`, `clasificarOrigenError`, `suscribirErroresMita`, `configurarControlDeErroresMita`, `reportarErrorMita`, `obtenerHistorialErroresMita`, `limpiarHistorialErroresMita`, `reiniciarControlDeErroresMita` |
+| 2. | `src/core/errorHub.js` | `MITA_ERROR_EVENT`, `clasificarOrigenError`, `suscribirErroresMita`, `configurarControlDeErroresMita`, `reportarErrorMita`, `obtenerHistorialErroresMita`, `limpiarHistorialErroresMita`, `reiniciarControlDeErroresMita`, `obtenerAnaliticaMejoraMita` |
 | 2. | `src/core/guiaErrorElement.js` | `MitaGuiaErrorElement`, `registrarGuiaErrorMita` |
 | 2. | `src/core/componentes.js` | `definirComponente` |
 | 2. | `src/core/propsYDefer.js` | `obtenerUrlImagenCientifico`, `CIENTIFICOS_DEMO`, `pasarPropsAElemento`, `leerPropsDeElemento`, `renderizarVistaDiferida`, `crearFormularioReactivoConSignals` |
@@ -580,6 +581,10 @@ Limpia el historial de errores registrados (mantiene configuración y suscriptor
 #### `function reiniciarControlDeErroresMita()`
 
 Reinicia configuración, historial y suscriptores del hub (útil en suites de pruebas).
+
+#### `function obtenerAnaliticaMejoraMita()`
+
+📊 Genera analítica agregada de errores, ruido filtrado y recomendaciones para mejorar `mita-dom`.
 
 ### 📦 Módulo `src/core/guiaErrorElement.js`
 

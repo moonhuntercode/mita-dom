@@ -32,3 +32,13 @@
 - **Cobertura de pruebas:** `test/orm-express-vite.test.js` + las 6 suites P0–P3 + suites base (`node --test` + `vitest`).
 - **Auto-documentación:** `npm run docs:auto` verifica `100%` de paridad entre `src/index.js` y `AUTO_API_REFERENCIA.md`.
 - **Empaquetado limpio:** `npm pack --dry-run` valida todos los subpaths (`./errors`, `./http`, `./audit`, `./guia-error`, `./orm`, `./express`, `./vite`).
+
+
+---
+
+## 4. Analítica Integrada para Mejorar la Propia Librería (`obtenerAnaliticaMejoraMita()`)
+
+Para que `mita-dom` aprenda de los fallos reales de tus aplicaciones sin depender de servicios externos, `mita-dom/errors` expone `obtenerAnaliticaMejoraMita()`:
+- **`totalEventosProcesados`**, **`erroresPropiosCapturados`** y **`ruidoExtensionesFiltrado`** (`tasaRuidoFiltradoPct`).
+- **Agrupación real** `porCodigo`, `porComponente`, `porFase` y `topErrores`.
+- **`recomendacionesParaMitaDom`**: pistas automáticas según los códigos detectados (`MITA_SIGNAL_ERROR`, `MITA_HTTP_HTML_INESPERADO`, `MITA_HTTP_NETWORK_ERROR`).

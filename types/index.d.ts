@@ -105,6 +105,18 @@ export function reportarErrorMita(entrada?: {
   stack?: string;
 }): DiagnosticoErrorMita;
 export function obtenerHistorialErroresMita(): Array<DiagnosticoErrorMita>;
+export function obtenerAnaliticaMejoraMita(): {
+  generadoEn: string;
+  totalEventosProcesados: number;
+  erroresPropiosCapturados: number;
+  ruidoExtensionesFiltrado: number;
+  tasaRuidoFiltradoPct: number;
+  porCodigo: Record<string, number>;
+  porComponente: Record<string, number>;
+  porFase: Record<string, number>;
+  topErrores: Array<{ codigo: string; total: number }>;
+  recomendacionesParaMitaDom: Array<string>;
+};
 export function limpiarHistorialErroresMita(): void;
 export function reiniciarControlDeErroresMita(): void;
 

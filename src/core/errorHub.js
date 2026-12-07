@@ -1,4 +1,5 @@
 // @ts-check
+import { construirAnaliticaMejoraMita } from './errorAnalytics.js';
 
 /**
  * 🩺 Centro Único de Errores y Diagnóstico de MitaDOM (`v2.10.0` — Prioridad P0).
@@ -66,6 +67,8 @@ const estadoHub = {
   ignorarRuidoDeExtensiones: true,
   limiteHistorial: 50,
   mostrarEnConsola: true,
+  totalReportados: 0,
+  totalRuidoExtensionesIgnorado: 0,
   /** @type {Array<DiagnosticoErrorMita>} */
   historial: [],
   /** @type {Set<(diagnostico: DiagnosticoErrorMita) => void>} */
@@ -212,7 +215,10 @@ export function reportarErrorMita(entrada = {}) {
     url: typeof window !== 'undefined' && window.location ? window.location.href : 'node'
   };
 
+  estadoHub.totalReportados += 1;
+
   if (ignorado) {
+    estadoHub.totalRuidoExtensionesIgnorado += 1;
     return diagnostico;
   }
 
@@ -270,6 +276,15 @@ export function reiniciarControlDeErroresMita() {
   estadoHub.ignorarRuidoDeExtensiones = true;
   estadoHub.limiteHistorial = 50;
   estadoHub.mostrarEnConsola = true;
+  estadoHub.totalReportados = 0;
+  estadoHub.totalRuidoExtensionesIgnorado = 0;
   estadoHub.historial.length = 0;
   estadoHub.suscriptores.clear();
+}
+
+/**
+ * 📊 Genera analítica agregada de errores, ruido filtrado y recomendaciones para mejorar `mita-dom`.
+ */
+export function obtenerAnaliticaMejoraMita() {
+  return construirAnaliticaMejoraMita(estadoHub);
 }

@@ -25,6 +25,7 @@ export {
   suscribirErroresMita,
   reportarErrorMita,
   obtenerHistorialErroresMita,
+  obtenerAnaliticaMejoraMita,
   limpiarHistorialErroresMita,
   reiniciarControlDeErroresMita
 } from './core/errorHub.js';
