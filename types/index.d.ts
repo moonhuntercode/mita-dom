@@ -1,5 +1,7 @@
 // MitaDOM Type Definitions para Autocompletado (DX)
 export interface SignalOptions<T> {
+  nombre?: string | null;
+  validar?: (newValue: T, oldValue: T) => boolean | string;
   immutable?: boolean;
   persistKey?: string | null;
   storageAdapter?: {
@@ -36,6 +38,11 @@ export class SignalDerivado<T> extends Signal<T> {
 
 export function crearEstadoLocal<T>(valorInicial: T, options?: SignalOptions<T>): Signal<T>;
 export function crearEstadoGlobal<T>(valorInicial: T, options?: SignalOptions<T>): Signal<T>;
+export function crearEstadoCalculado<R>(configuracion: {
+  nombre?: string;
+  dependeDe: Signal<any> | Array<Signal<any>>;
+  calcular: (...valores: any[]) => R;
+}): Signal<R>;
 export function crearEfecto(fn: () => void): () => void;
 export function sinRastrear<T>(fn: () => T): T;
 export function crearEstadoCompartido<T>(
@@ -53,6 +60,122 @@ export function listarEstadosCompartidos(): Array<{
   suscriptores: number;
 }>;
 export function eliminarEstadoCompartido(nombreUnico: string): void;
+
+export type OrigenErrorMita = 'aplicacion' | 'extension_navegador' | 'red_externa';
+
+export interface DiagnosticoErrorMita {
+  codigo: string;
+  tipo: string;
+  origen: OrigenErrorMita;
+  ignorado: boolean;
+  componente: string;
+  nombreEstado: string | null;
+  fase: string;
+  mensaje: string;
+  sugerencia: string;
+  archivo: string | null;
+  linea: number | null;
+  stack?: string;
+  timestamp: string;
+  url: string;
+}
+
+export const MITA_ERROR_EVENT: 'mita:error';
+export function clasificarOrigenError(
+  entrada: Error | string | { mensaje?: string; message?: string; archivo?: string; source?: string; stack?: string } | null | undefined
+): { origen: OrigenErrorMita; esRuidoExterno: boolean; razon: string };
+export function configurarControlDeErroresMita(opciones?: {
+  ignorarRuidoDeExtensiones?: boolean;
+  limiteHistorial?: number;
+  mostrarEnConsola?: boolean;
+  alDetectarError?: (diagnostico: DiagnosticoErrorMita) => void;
+}): () => void;
+export function suscribirErroresMita(callback: (diagnostico: DiagnosticoErrorMita) => void): () => void;
+export function reportarErrorMita(entrada?: {
+  codigo?: string;
+  tipo?: string;
+  componente?: string;
+  nombreEstado?: string | null;
+  fase?: string;
+  error?: unknown;
+  mensaje?: string;
+  sugerencia?: string;
+  archivo?: string | null;
+  linea?: number | null;
+  stack?: string;
+}): DiagnosticoErrorMita;
+export function obtenerHistorialErroresMita(): Array<DiagnosticoErrorMita>;
+export function limpiarHistorialErroresMita(): void;
+export function reiniciarControlDeErroresMita(): void;
+
+export function extraerDatosFormulario(formulario: HTMLFormElement): Record<string, any>;
+
+export function crearClienteHttpMita(config?: {
+  origenBase?: string;
+  resolverOrigenBase?: () => string;
+  obtenerHeaders?: () => Record<string, string>;
+  esperaSinConexionMs?: number;
+  fetchImpl?: typeof fetch;
+}): {
+  solicitar: (ruta: string, opciones?: Record<string, any>) => Promise<any>;
+  get: (ruta: string, opciones?: Record<string, any>) => Promise<any>;
+  post: (ruta: string, cuerpo?: any, opciones?: Record<string, any>) => Promise<any>;
+  patch: (ruta: string, cuerpo?: any, opciones?: Record<string, any>) => Promise<any>;
+  put: (ruta: string, cuerpo?: any, opciones?: Record<string, any>) => Promise<any>;
+  delete: (ruta: string, opciones?: Record<string, any>) => Promise<any>;
+  limpiarCache: () => void;
+  estaCircuitoAbierto: () => boolean;
+};
+
+export function crearConsultaReactiva<T = any>(opciones: {
+  cliente: ReturnType<typeof crearClienteHttpMita>;
+  nombre?: string;
+  ruta: string | (() => string);
+  valorInicial?: T | null;
+  cargarAlInicio?: boolean;
+  transformar?: (raw: any) => T;
+}): {
+  estado: Signal<{ cargando: boolean; datos: T | null; error: string | null; actualizadoEn: string | null }>;
+  recargar: (opcionesExtra?: Record<string, any>) => Promise<T | null>;
+  cancelar: () => void;
+  limpiar: () => void;
+};
+
+export function crearNavegadorMita(opciones?: {
+  endpointPagina?: string;
+  selectorMain?: string;
+  resolverUrlEndpoint?: (destino: string) => string;
+  guardiaAntesDeNavegar?: (destino: string) => boolean | { permitir?: boolean; redirigirA?: string } | Promise<boolean | { permitir?: boolean; redirigirA?: string }>;
+  alNavegar?: (pagina: { url: string; title?: string; mainHtml?: string; initialState?: any }) => void;
+  alFallarNavegacion?: (destino: string, error: Error) => void;
+  fetchImpl?: typeof fetch;
+}): {
+  navegarA: (destinoRaw: string, opts?: { reemplazarHistorial?: boolean }) => Promise<{ ok: boolean; url: string; bloqueado?: boolean; redirigidoA?: string; status?: number }>;
+};
+
+export const ALTERNATIVAS_ANTI_ADBLOCK: Record<string, string>;
+export const REGEX_CLASES_BLOQUEABLES_ADBLOCK: RegExp;
+export function auditarCodigoAntiAdBlocker(codigo: string, archivo?: string): Array<{ archivo: string; linea: number; clase: string; alternativa: string; mensaje: string }>;
+export function auditarAntiAdBlocker(raiz?: ParentNode | null): {
+  limpio: boolean;
+  totalHallazgos: number;
+  clasesBloqueables: Array<{ tag: string; clase: string; alternativa: string }>;
+  elementosColapsados: Array<{ tag: string; id: string; clases: string; razon: string }>;
+};
+
+export function renderizarLista<T, I>(configuracion: {
+  estado: Signal<T>;
+  contenedor: HTMLElement | string | null;
+  raiz?: ParentNode | null;
+  obtenerItems?: (estado: T) => Array<I>;
+  claveUnica: (item: I, indice: number) => string | number;
+  crearNodo: (item: I, indice: number) => Element;
+  actualizarNodo?: (nodo: Element, item: I, indice: number) => void;
+  cuandoEstaVacia?: () => string | Element;
+}): () => void;
+
+export class MitaGuiaErrorElement extends HTMLElement {}
+export function registrarGuiaErrorMita(): void;
 
 export interface RenderCondicionalConfig<T> {
   estado: Signal<T>;

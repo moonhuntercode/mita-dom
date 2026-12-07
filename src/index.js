@@ -10,6 +10,7 @@ export {
   SignalDerivado,
   crearEstadoGlobal,
   crearEstadoLocal,
+  crearEstadoCalculado,
   crearEfecto,
   sinRastrear,
   crearEstadoCompartido,
@@ -17,7 +18,27 @@ export {
   listarEstadosCompartidos,
   eliminarEstadoCompartido
 } from './core/signals.js';
+export {
+  MITA_ERROR_EVENT,
+  clasificarOrigenError,
+  configurarControlDeErroresMita,
+  suscribirErroresMita,
+  reportarErrorMita,
+  obtenerHistorialErroresMita,
+  limpiarHistorialErroresMita,
+  reiniciarControlDeErroresMita
+} from './core/errorHub.js';
 export { renderCondicional, vincularTexto } from './core/render.js';
+export { renderizarLista } from './core/renderLista.js';
+export { extraerDatosFormulario } from './core/elementHelpers.js';
+export { crearClienteHttpMita, crearConsultaReactiva } from './core/httpClient.js';
+export { crearNavegadorMita } from './core/router/ssrBridge.js';
+export {
+  ALTERNATIVAS_ANTI_ADBLOCK,
+  REGEX_CLASES_BLOQUEABLES_ADBLOCK,
+  auditarCodigoAntiAdBlocker,
+  auditarAntiAdBlocker
+} from './core/adBlockGuard.js';
 export { rutaActual, navegarA } from './core/router.js';
 export { crearRecurso } from './core/resource.js';
 export { definirComponente } from './core/componentes.js';

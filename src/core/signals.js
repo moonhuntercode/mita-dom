@@ -1,4 +1,5 @@
 // @ts-check
+import { reportarErrorMita } from './errorHub.js';
 
 /**
  * 📡 Pila interna para auto-rastreo de dependencias en `crearEfecto(fn)`.
@@ -42,6 +43,7 @@ export class Signal {
     /**
      * @param {T} valorInicial 
      * @param {Object} options Opciones avanzadas de la arquitectura
+     * @param {string | null} [options.nombre=null] Nombre legible del estado para trazabilidad y diagnóstico de errores
      * @param {boolean} [options.immutable=false] Fuerza inmutabilidad con Object.freeze
      * @param {string} [options.persistKey=null] Key para persistir
      * @param {{ getItem: (key: string) => any, setItem: (key: string, val: string) => any, removeItem: (key: string) => any }} [options.storageAdapter=localStorage] Adaptador DB
@@ -50,6 +52,8 @@ export class Signal {
      */
     constructor(valorInicial, options = {}) {
         this.options = {
+            nombre: null,
+            validar: null,
             immutable: false,
             persistKey: null,
             storageAdapter: null, // Por defecto usará localStorage si hay persistKey
@@ -139,6 +143,23 @@ export class Signal {
         if (this.options.guard && !this.options.guard(nuevoValor, this.#valor)) {
             console.warn(`[Signal Auth] Mutación rechazada por Guard. Acción no autorizada.`);
             return false;
+        }
+
+        // 1b. Validación opcional declarativa (P1.3)
+        if (typeof this.options.validar === 'function') {
+            const resValidacion = this.options.validar(nuevoValor, this.#valor);
+            if (resValidacion === false || typeof resValidacion === 'string') {
+                const msg = typeof resValidacion === 'string' ? resValidacion : 'Valor inválido rechazado por validar().';
+                reportarErrorMita({
+                    codigo: 'MITA_SIGNAL_VALIDATION_ERROR',
+                    tipo: 'SIGNAL_VALIDATION_ERROR',
+                    componente: 'signal',
+                    nombreEstado: this.options.nombre || this.options.persistKey || null,
+                    fase: 'validar',
+                    mensaje: msg
+                });
+                return false;
+            }
         }
 
         if (this.#valor !== nuevoValor) {
@@ -253,11 +274,26 @@ export class Signal {
      */
     notificar() {
         const suscriptoresActivos = Array.from(this.suscriptores);
+        const nombreEstado = this.options.nombre || this.options.persistKey || null;
         suscriptoresActivos.forEach(callback => {
             try {
                 callback(this.#valor);
             } catch (err) {
-                console.error('🔥 [MitaDOM Signal] Error fatal en un suscriptor. Aislamiento activado para proteger el resto de la aplicación.', err);
+                const diagnostico = reportarErrorMita({
+                    codigo: 'MITA_SIGNAL_ERROR',
+                    tipo: 'SIGNAL_SUBSCRIBER_ERROR',
+                    componente: /** @type {any} */ (callback).__mitaComponente || 'signal',
+                    nombreEstado,
+                    fase: /** @type {any} */ (callback).__mitaFase || 'notificar',
+                    error: err
+                });
+                if (typeof (/** @type {any} */ (callback).__mitaOnError) === 'function') {
+                    try {
+                        /** @type {any} */ (callback).__mitaOnError(err, diagnostico);
+                    } catch {
+                        // Aislamiento del manejador de error del componente
+                    }
+                }
             }
         });
     }
@@ -503,6 +539,7 @@ export function crearEstadoCompartido(nombreUnico, valorInicial, opciones = {}) 
 
     const persistKey = opciones.persistKey || (opciones.persistirLocal ? `mita_estado_${nombreUnico}` : null);
     const signal = crearEstadoGlobal(valorInicial, {
+        nombre: nombreUnico,
         immutable: opciones.immutable || false,
         persistKey,
         storageAdapter: opciones.storageAdapter || null,
@@ -564,4 +601,47 @@ export function eliminarEstadoCompartido(nombreUnico) {
         entrada.signal.destroy();
         registroEstadosCompartidos.delete(nombreUnico);
     }
+}
+
+/**
+ * 🧮 Crea un estado calculado (solo lectura) explícito a partir de uno o varios Signals (P1.3).
+ *
+ * @template R
+ * @param {{ nombre?: string, dependeDe: Signal<any> | Array<Signal<any>>, calcular: (...valores: any[]) => R }} configuracion
+ * @returns {Signal<R>}
+ */
+export function crearEstadoCalculado({ nombre = 'estado-calculado', dependeDe, calcular }) {
+    if (typeof calcular !== 'function') {
+        throw new Error('[MitaDOM] crearEstadoCalculado requiere una función calcular().');
+    }
+    const lista = Array.isArray(dependeDe) ? dependeDe : [dependeDe];
+    if (lista.length === 0 || lista.some((s) => !(s instanceof Signal))) {
+        throw new Error('[MitaDOM] crearEstadoCalculado requiere uno o más Signals válidos en dependeDe.');
+    }
+
+    const evaluar = () => calcular(...lista.map((s) => s.get()));
+    const derivado = new Signal(evaluar(), { nombre });
+    const mutarInterno = Signal.prototype.set.bind(derivado);
+
+    Object.defineProperty(derivado, 'set', {
+        value: () => {
+            throw new Error(`🚫 [MitaDOM] El estado calculado "${nombre}" es de solo lectura. Modifica sus Signals fuente.`);
+        }
+    });
+
+    const limpiezas = lista.map((fuente) =>
+        fuente.suscribir(() => {
+            mutarInterno(evaluar());
+        })
+    );
+
+    const destruirBase = Signal.prototype.destroy.bind(derivado);
+    Object.defineProperty(derivado, 'destroy', {
+        value: () => {
+            limpiezas.forEach((off) => off());
+            destruirBase();
+        }
+    });
+
+    return derivado;
 }

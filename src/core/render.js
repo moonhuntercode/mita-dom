@@ -1,5 +1,6 @@
 // @ts-check
 import { Signal } from './signals.js';
+import { reportarErrorMita } from './errorHub.js';
 
 /**
  * Motor de Renderizado Condicional Granular para MitaDOM.
@@ -41,12 +42,19 @@ export const renderCondicional = (
         'estado' in signalOConfig;
 
     const signal = esObjetoConfig ? signalOConfig.estado : signalOConfig;
-    const mountNode = esObjetoConfig ? signalOConfig.contenedor : mountNodeArg;
+    const rawContenedor = esObjetoConfig ? signalOConfig.contenedor : mountNodeArg;
+    const raiz = esObjetoConfig && signalOConfig.raiz ? signalOConfig.raiz : (typeof document !== 'undefined' ? document : null);
+    const mountNode =
+        typeof rawContenedor === 'string' && raiz && typeof raiz.querySelector === 'function'
+            ? raiz.querySelector(rawContenedor)
+            : rawContenedor;
     const conditionFn = esObjetoConfig ? signalOConfig.cuando : conditionFnArg;
+    const claveDeRenderFn = esObjetoConfig && typeof signalOConfig.claveDeRender === 'function' ? signalOConfig.claveDeRender : null;
     const trueTemplate = esObjetoConfig ? signalOConfig.mostrar : trueTemplateArg;
     const falseTemplate = esObjetoConfig
         ? (signalOConfig.sino || (() => ''))
         : (falseTemplateArg || (() => ''));
+    const siFallaFn = esObjetoConfig && typeof signalOConfig.siFalla === 'function' ? signalOConfig.siFalla : null;
     const forzarActualizacionEnCambio = esObjetoConfig ? Boolean(signalOConfig.siempreActualizar) : false;
 
     if (!(signal instanceof Signal)) {
@@ -64,20 +72,41 @@ export const renderCondicional = (
 
     /** @type {boolean | null} */
     let currentConditionState = null;
+    /** @type {any} */
+    let currentRenderKey = Symbol('init');
 
     const actualizarDominio = (state) => {
-        const nextConditionState = Boolean(conditionFn(state));
+        try {
+            const nextConditionState = Boolean(conditionFn(state));
+            const nextRenderKey = claveDeRenderFn ? claveDeRenderFn(state) : null;
 
-        // Evitamos tocar el DOM si el estado booleano de la condición no cambió
-        if (!forzarActualizacionEnCambio && currentConditionState === nextConditionState) {
-            return;
+            const cambioCondicion = currentConditionState !== nextConditionState;
+            const cambioClave = Boolean(claveDeRenderFn) && currentRenderKey !== nextRenderKey;
+
+            // Evitamos tocar el DOM si no cambió la condición ni la clave de render
+            if (!forzarActualizacionEnCambio && !cambioCondicion && !cambioClave) {
+                return;
+            }
+            currentConditionState = nextConditionState;
+            currentRenderKey = nextRenderKey;
+
+            // Inyectamos de forma granular únicamente dentro del nodo asignado
+            mountNode.innerHTML = nextConditionState
+                ? trueTemplate(state)
+                : falseTemplate(state);
+        } catch (err) {
+            const diagnostico = reportarErrorMita({
+                codigo: 'MITA_RENDER_CONDICIONAL_ERROR',
+                tipo: 'CONDITIONAL_RENDER_ERROR',
+                componente: mountNode.id || mountNode.tagName?.toLowerCase?.() || 'renderCondicional',
+                nombreEstado: signal.options?.nombre || signal.options?.persistKey || null,
+                fase: 'renderCondicional',
+                error: err
+            });
+            if (siFallaFn) {
+                mountNode.innerHTML = siFallaFn(diagnostico, err);
+            }
         }
-        currentConditionState = nextConditionState;
-
-        // Inyectamos de forma granular únicamente dentro del nodo asignado
-        mountNode.innerHTML = nextConditionState
-            ? trueTemplate(state)
-            : falseTemplate(state);
     };
 
     // Suscribir al signal y retornar función de limpieza

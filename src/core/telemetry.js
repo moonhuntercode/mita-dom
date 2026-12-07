@@ -5,6 +5,8 @@
  * Enfocado en Resiliencia, Batching Local y 0% impacto FPS.
  */
 
+import { clasificarOrigenError, reportarErrorMita } from './errorHub.js';
+
 const MITA_TELEMETRY_KEY = 'mitadom_telemetry';
 const MAX_QUEUE = 20;
 
@@ -39,8 +41,10 @@ class MitaTelemetry {
     if (this.isTracking || typeof window === 'undefined') return;
     this.isTracking = true;
 
-    // 1. Errores No Capturados (Catastróficos)
+    // 1. Errores No Capturados (Catastróficos) — filtrando ruido de extensiones
     window.onerror = (message, source, lineno, colno, error) => {
+      const clasif = clasificarOrigenError({ message: String(message), source: String(source || ''), stack: error?.stack });
+      if (clasif.origen === 'extension_navegador') return false;
       this.capture({
         type: 'CRITICAL_ERROR',
         message: String(message),
@@ -48,15 +52,40 @@ class MitaTelemetry {
         lineno,
         stack: error ? error.stack : undefined
       });
+      reportarErrorMita({
+        codigo: 'MITA_WINDOW_ERROR',
+        tipo: 'CRITICAL_ERROR',
+        componente: 'window',
+        fase: 'window.onerror',
+        error: error || undefined,
+        mensaje: String(message),
+        archivo: source ? String(source) : null,
+        linea: typeof lineno === 'number' ? lineno : null,
+        stack: error?.stack
+      });
       return false; // Permitir que el navegador lo muestre de todas formas (fiel a JS)
     };
 
-    // 2. Promesas Huérfanas
+    // 2. Promesas Huérfanas — filtrando ruido de extensiones (ej. content-script-start.js)
     window.addEventListener('unhandledrejection', (event) => {
+      const reason = event.reason;
+      const msg = reason instanceof Error ? reason.message : (reason ? String(reason) : 'Unknown Promise Rejection');
+      const stack = reason?.stack;
+      const clasif = clasificarOrigenError({ message: msg, stack });
+      if (clasif.origen === 'extension_navegador') return;
       this.capture({
         type: 'PROMISE_REJECTION',
-        message: event.reason ? String(event.reason) : 'Unknown Promise Rejection',
-        stack: event.reason?.stack
+        message: msg,
+        stack
+      });
+      reportarErrorMita({
+        codigo: 'MITA_PROMISE_ERROR',
+        tipo: 'PROMISE_REJECTION',
+        componente: 'window',
+        fase: 'unhandledrejection',
+        error: reason instanceof Error ? reason : undefined,
+        mensaje: msg,
+        stack
       });
     });
 
@@ -69,10 +98,13 @@ class MitaTelemetry {
 
       const actionName = target.getAttribute('data-action') || target.tagName.toLowerCase();
       const start = performance.now();
+      const programarFrame = typeof requestAnimationFrame === 'function'
+        ? requestAnimationFrame
+        : (/** @type {() => void} */ cb) => setTimeout(cb, 0);
 
       // Dejamos que el Event Loop procese los handlers adjuntos al elemento
       // (Microtasks / Macrotasks) y cronometramos
-      requestAnimationFrame(() => {
+      programarFrame(() => {
         setTimeout(() => {
           const latency = performance.now() - start;
           // Si el botón tardó más de 50ms en procesarse, es un "Slow Event"

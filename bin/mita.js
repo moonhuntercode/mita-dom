@@ -3,8 +3,39 @@
 import fs from 'fs';
 import path from 'path';
 import { simularComandoCliMita } from '../src/utils/cliSimulator.js';
+import { auditarCodigoAntiAdBlocker } from '../src/core/adBlockGuard.js';
 
 const args = process.argv.slice(2);
+
+// Comando P2.2: `npx mita audit [directorio]` — escanea clases bloqueables por Kaspersky/uBlock
+if (args[0] === 'audit') {
+  const objetivo = path.resolve(process.cwd(), args[1] || 'src');
+  if (!fs.existsSync(objetivo)) {
+    console.error(`❌ [Mita Audit] No existe la ruta: ${objetivo}`);
+    process.exit(1);
+  }
+  const hallazgos = [];
+  const escanear = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        if (!['node_modules', 'dist', '.git', 'coverage'].includes(entry.name)) escanear(full);
+      } else if (/\.(js|html|css)$/i.test(entry.name) && entry.name !== 'adBlockGuard.js') {
+        const codigo = fs.readFileSync(full, 'utf8');
+        hallazgos.push(...auditarCodigoAntiAdBlocker(codigo, path.relative(process.cwd(), full)));
+      }
+    }
+  };
+  escanear(objetivo);
+  if (hallazgos.length > 0) {
+    console.error(`\n🚨 [Mita Audit] ${hallazgos.length} clase(s) bloqueable(s) por AdBlockers/Kaspersky detectada(s):`);
+    hallazgos.forEach((h) => console.error(`  - ${h.archivo}:${h.linea} -> .${h.clase} (usa .${h.alternativa})`));
+    process.exit(1);
+  }
+  console.log(`\n✅ [Mita Audit] 0 clases bloqueables por AdBlockers/Kaspersky en ${path.relative(process.cwd(), objetivo) || '.'}.\n`);
+  process.exit(0);
+}
+
 const resultado = simularComandoCliMita(args.join(' '));
 
 console.log(`\n🛠️  ${resultado.resumen}\n`);

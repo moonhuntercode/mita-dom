@@ -57,22 +57,22 @@ function generarReferenciaAPI() {
     {
       titulo: '⚡ 1. Hooks / Signals, Vue 3 DX y Reactividad Granular',
       resumen: 'Equivalente a `useState`, `useMemo`, `useEffect`, `useContext`, `untrack` y Vue 3 (`computed`, `watch`, `defineProps`, `defineEmits`, `provide`/`inject`, `v-model`) sin Virtual DOM.',
-      archivos: ['src/core/signals.js', 'src/core/vueDx.js', 'src/core/render.js', 'src/core/resource.js']
+      archivos: ['src/core/signals.js', 'src/core/vueDx.js', 'src/core/render.js', 'src/core/renderLista.js', 'src/core/resource.js', 'src/core/httpClient.js']
     },
     {
-      titulo: '🧬 2. Componentes Nativos, Ciclo de Vida y Props/@defer',
-      resumen: 'Web Components Light DOM con ciclo de vida en español (`alCrear` → `render` → `alMontar` → `alCambiarProp` → `alDesmontar`), Props complejas y `@defer`.',
-      archivos: ['src/core/mitaElement.js', 'src/core/componentes.js', 'src/core/propsYDefer.js']
+      titulo: '🧬 2. Componentes Nativos, Ciclo de Vida, Control de Errores (errorHub) y Props/@defer',
+      resumen: 'Web Components Light DOM con ciclo de vida en español (`alCrear` → `render` → `alMontar` → `alCambiarProp` → `alError` → `alDesmontar`), Centro Único de Errores (`errorHub`), filtro de extensiones, Props complejas y `@defer`.',
+      archivos: ['src/core/mitaElement.js', 'src/core/elementHelpers.js', 'src/core/errorHub.js', 'src/core/guiaErrorElement.js', 'src/core/componentes.js', 'src/core/propsYDefer.js']
     },
     {
       titulo: '🌐 3. Async Graph (Solid 2.0), Data Router Maduro, Streaming SSR, Suspense e Islands',
       resumen: 'Promesas en el grafo reactivo, `live()` SSE, Optimistic Rollback, Data Router multi-modo (nested routes, loaders, actions, fetchers, cookies/sesiones HMAC, blocker), Streaming SSR (`ReadableStream`) y Suspense/Await.',
-      archivos: ['src/core/asyncGraph.js', 'src/core/dataRouter.js', 'src/core/streamingSsr.js', 'src/core/ssrInfraYRealtime.js', 'src/core/ssr.js', 'src/core/router.js', 'src/core/mitaRouter.js']
+      archivos: ['src/core/asyncGraph.js', 'src/core/dataRouter.js', 'src/core/router/ssrBridge.js', 'src/core/streamingSsr.js', 'src/core/ssrInfraYRealtime.js', 'src/core/ssr.js', 'src/core/router.js', 'src/core/mitaRouter.js']
     },
     {
       titulo: '🦀 4. Seguridad, Protección de Memoria (RustGuard) y Animaciones',
       resumen: 'Borrow Checker inmutable (`&T`/`&mut T`), RAII Drop, sanitización XSS, `mitaResult` y animaciones nativas.',
-      archivos: ['src/core/rustGuard.js', 'src/seguridad.js', 'src/utils/result.js', 'src/core/mitaAnim.js', 'src/core/mitaTween.js']
+      archivos: ['src/core/rustGuard.js', 'src/core/adBlockGuard.js', 'src/seguridad.js', 'src/utils/result.js', 'src/core/mitaAnim.js', 'src/core/mitaTween.js']
     },
     {
       titulo: '🛡️ 5. UI, Formularios, Moderación, Fullstack y DevTools',

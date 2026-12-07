@@ -35,4 +35,18 @@ La UI actual carece de interpolación elegante entre estados.
 - **Interpolación Matemática (TweenJS):** Para animaciones lógicas puras (ej. interpolar una coordenada `x: 0` a `x: 100` a 60 FPS en un Canvas 2D), MitaDOM recomendará la integración oficial con [es6-tween](https://github.com/tweenjs/es6-tween) o similares. Esto permitirá que una variable en el Store (ej. `grosorTronco`) cambie de forma elástica, y que el *Signal* dispare repintados suaves en el canvas sin saturar el DOM.
 
 ---
+
+## 3. Plan de Acción Priorizado `v2.10.0 → v3.0.0` (Evidencia de Producción `2026-12-07`)
+
+A partir del despliegue real de `busca-en-potosi` en VPS Debian 13, el roadmap hacia `v3.0.0` se ejecuta en **4 niveles estrictos de prioridad**:
+
+- **🔴 P0 (Crítico):** Centro Único de Errores (`errorHub.js`), conexión de `Signal.notificar()` + `MitaElement.alError` + `telemetry` y filtro nativo de ruido de extensiones Chrome (`content-script-start.js`, `main.js?attr=`).
+- **🟠 P1 (Alto Impacto DX):** Núcleo Dorado de 8 Primitivas con sintaxis explícita en español (`alEnviarFormulario`, `alHacerClic`, `ejecutarCada`, `claveDeRender`, `siFalla`) y cliente HTTP resiliente (`mita-dom/http` con validación JSON vs HTML y `AbortController`).
+- **🟡 P2 (Arquitectura):** Modularizar `dataRouter.js` (`1.624` líneas → 5 archivos `<= 300` líneas con puente SSR `/api/v1/page`), Auditor Anti-AdBlocker (`.ad-card`/`.ads-grid`) y consolidación de un único `types/index.d.ts`.
+- **🟢 P3 (Madurez v3.0):** `renderizarLista` keyed en Light DOM, `<mita-guia-error>` + Modo Rayos X educativo en `<mita-devtools>` y validación de los 8 KPIs en producción.
+
+📄 **Plan detallado, estrategia de testeo y KPIs:** [PLAN_ACCION_PRIORIDADES_V2_10_A_V3_2026-12-07.md](./PLAN_ACCION_PRIORIDADES_V2_10_A_V3_2026-12-07.md)  
+📘 **Guía Canónica de las 8 Primitivas y Glosario:** [GUIA_CANONICA_8_PRIMITIVAS_Y_GLOSARIO_2026-12-07.md](../aprende/GUIA_CANONICA_8_PRIMITIVAS_Y_GLOSARIO_2026-12-07.md)
+
+---
 *MitaDOM Core Team - Arquitectura a Largo Plazo*

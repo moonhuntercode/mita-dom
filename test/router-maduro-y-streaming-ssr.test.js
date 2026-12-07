@@ -408,16 +408,18 @@ test('crearManejadorPeticionSSR: aislamiento 100% concurrente (Request-Scoped), 
   assert.equal(res404.status, 404);
 });
 
-test('Subpath Exports ./router, ./streaming y ./devtools-panel existen en package.json con types y en disco', () => {
+test('Subpath Exports ./router, ./streaming, ./devtools-panel y ./errors existen en package.json con types y en disco', () => {
   const pkg = JSON.parse(fs.readFileSync(path.resolve('package.json'), 'utf8'));
-  assert.equal(pkg.version, '2.9.0');
+  assert.match(pkg.version, /^2\.\d+\.\d+$/);
   assert.equal(pkg.exports['./router'].default, './src/core/dataRouter.js');
   assert.equal(pkg.exports['./streaming'].default, './src/core/streamingSsr.js');
   assert.equal(pkg.exports['./devtools-panel'].default, './src/core/devtoolsPanel.js');
+  assert.equal(pkg.exports['./errors'].default, './src/core/errorHub.js');
   assert.equal(pkg.exports['./router'].types, './types/index.d.ts');
   assert.ok(fs.existsSync(path.resolve(pkg.exports['./router'].default)));
   assert.ok(fs.existsSync(path.resolve(pkg.exports['./streaming'].default)));
   assert.ok(fs.existsSync(path.resolve(pkg.exports['./devtools-panel'].default)));
+  assert.ok(fs.existsSync(path.resolve(pkg.exports['./errors'].default)));
 });
 
 test('validarSiguienteRutaSegura (safeNext): bloquea Open Redirects y bucles de login', () => {

@@ -1,7 +1,7 @@
 {
-  "version": "2.9.0",
-  "fecha": "2026-12-01",
-  "totalSimbolos": 152,
+  "version": "2.10.0",
+  "fecha": "2026-12-07",
+  "totalSimbolos": 176,
   "simbolos": [
     {
       "nombre": "$",
@@ -22,10 +22,28 @@
       "resumen": "Símbolo público exportado por el núcleo de MitaDOM."
     },
     {
+      "nombre": "ALTERNATIVAS_ANTI_ADBLOCK",
+      "tipo": "const",
+      "subpath": "mita-dom/audit",
+      "resumen": "Símbolo público exportado por el núcleo de MitaDOM."
+    },
+    {
       "nombre": "aplicarETagAResponse",
       "tipo": "function",
       "subpath": "mita-dom/ssr-pro",
       "resumen": "Aplica `ETag` a un `Response` y devuelve **`304 Not Modified`** (0 bytes de body) si coincide `If-None-Match`."
+    },
+    {
+      "nombre": "auditarAntiAdBlocker",
+      "tipo": "function",
+      "subpath": "mita-dom/audit",
+      "resumen": "Audita un árbol DOM en ejecución (Navegador o JSDOM) para detectar clases bloqueables y elementos cuyo estilo computado "
+    },
+    {
+      "nombre": "auditarCodigoAntiAdBlocker",
+      "tipo": "function",
+      "subpath": "mita-dom/audit",
+      "resumen": "Escanea código fuente (HTML, JS o CSS) buscando clases CSS propensas a bloqueo por AdBlockers."
     },
     {
       "nombre": "auditarHistorial$",
@@ -70,6 +88,12 @@
       "resumen": "Catálogo oficial de científicos para demos y tests del tutorial de Props."
     },
     {
+      "nombre": "clasificarOrigenError",
+      "tipo": "function",
+      "subpath": "mita-dom/errors",
+      "resumen": "Clasifica el origen de un error para separar fallos propios de ruido de extensiones."
+    },
+    {
       "nombre": "comprimirRespuestaHTTP",
       "tipo": "function",
       "subpath": "mita-dom/ssr-pro",
@@ -80,6 +104,36 @@
       "tipo": "function",
       "subpath": "mita-dom/vue-dx",
       "resumen": "Crea un valor reactivo derivado que auto-rastrea **múltiples** Signals (equivalente a `computed()` de Vue 3)."
+    },
+    {
+      "nombre": "conectarClicDelegado",
+      "tipo": "function",
+      "subpath": "mita-dom",
+      "resumen": "Registra un clic delegado sobre el componente que sobrevive a re-renders internos."
+    },
+    {
+      "nombre": "conectarEnvioFormulario",
+      "tipo": "function",
+      "subpath": "mita-dom",
+      "resumen": "Maneja el envío de un formulario con `preventDefault()`, extracción de `datos`, bloqueo anti doble-clic y error handling"
+    },
+    {
+      "nombre": "conectarEventoDOM",
+      "tipo": "function",
+      "subpath": "mita-dom",
+      "resumen": "Escucha un evento DOM en un nodo, `window`, `document` o selector y devuelve función de limpieza."
+    },
+    {
+      "nombre": "conectarTareaPeriodica",
+      "tipo": "function",
+      "subpath": "mita-dom",
+      "resumen": "Ejecuta una tarea periódica inteligente que se pausa al ocultar pestaña, se detiene tras fallos consecutivos y se limpia"
+    },
+    {
+      "nombre": "configurarControlDeErroresMita",
+      "tipo": "function",
+      "subpath": "mita-dom/errors",
+      "resumen": "Configura el comportamiento del Centro Único de Errores de MitaDOM."
     },
     {
       "nombre": "congelarProfundamenteInmutable",
@@ -136,6 +190,12 @@
       "resumen": "Caché **LRU (Least Recently Used)** en memoria con complejidad O(1). Compatible con la interfaz `{ get, set, delete, cle"
     },
     {
+      "nombre": "crearClienteHttpMita",
+      "tipo": "function",
+      "subpath": "mita-dom/http",
+      "resumen": "Crea un cliente HTTP resiliente para consumir APIs REST / JSON."
+    },
+    {
       "nombre": "crearClienteSSE",
       "tipo": "function",
       "subpath": "mita-dom/ssr-pro",
@@ -146,6 +206,12 @@
       "tipo": "function",
       "subpath": "mita-dom/ssr-pro",
       "resumen": "Cliente **WebSocket bidireccional** con reconexión automática (backoff exponencial), cola de mensajes offline y estado r"
+    },
+    {
+      "nombre": "crearConsultaReactiva",
+      "tipo": "function",
+      "subpath": "mita-dom/http",
+      "resumen": "Crea una consulta reactiva con `AbortController` automático (cancela consultas anteriores ante race conditions)."
     },
     {
       "nombre": "crearContextoRouter",
@@ -212,6 +278,12 @@
       "tipo": "function",
       "subpath": "mita-dom/router",
       "resumen": "Crea una respuesta de error estructurada para Error Boundaries por ruta."
+    },
+    {
+      "nombre": "crearEstadoCalculado",
+      "tipo": "function",
+      "subpath": "mita-dom/signals",
+      "resumen": "🧮 Crea un estado calculado (solo lectura) explícito a partir de uno o varios Signals (P1.3)."
     },
     {
       "nombre": "crearEstadoCompartido",
@@ -350,6 +422,12 @@
       "tipo": "function",
       "subpath": "mita-dom/streaming",
       "resumen": "Adaptador ligero para conectar `crearManejadorPeticionSSR` directamente en Express 5 (`app.use(...)`). Soporta tanto res"
+    },
+    {
+      "nombre": "crearNavegadorMita",
+      "tipo": "function",
+      "subpath": "mita-dom",
+      "resumen": "Crea un navegador híbrido SSR+SPA configurable y testeable."
     },
     {
       "nombre": "crearRecurso",
@@ -532,6 +610,12 @@
       "resumen": "🌐 Catálogo claro de las 5 estrategias de renderizado soportadas por MitaDOM (combinando SPA, SSR, SSG, Hybrid Islands y"
     },
     {
+      "nombre": "extraerDatosFormulario",
+      "tipo": "function",
+      "subpath": "mita-dom",
+      "resumen": "Convierte un `<form>` en un objeto plano leyendo todos sus controles vía `FormData`."
+    },
+    {
       "nombre": "filtrarColeccion",
       "tipo": "function",
       "subpath": "mita-dom",
@@ -622,6 +706,12 @@
       "resumen": "🧹 Limpia el historial de diagnósticos (útil en tests y DevTools)."
     },
     {
+      "nombre": "limpiarHistorialErroresMita",
+      "tipo": "function",
+      "subpath": "mita-dom/errors",
+      "resumen": "Limpia el historial de errores registrados (mantiene configuración y suscriptores)."
+    },
+    {
       "nombre": "listarEstadosCompartidos",
       "tipo": "function",
       "subpath": "mita-dom/signals",
@@ -646,6 +736,12 @@
       "resumen": "⏱️ Guardián de Performance: mide cuánto tarda una función de renderizado o cálculo y alerta si supera el presupuesto de "
     },
     {
+      "nombre": "MITA_ERROR_EVENT",
+      "tipo": "const",
+      "subpath": "mita-dom/errors",
+      "resumen": "🩺 Centro Único de Errores y Diagnóstico de MitaDOM (`v2.10.0` — Prioridad P0). Unifica en un solo contrato JSON los err"
+    },
+    {
       "nombre": "MitaAnim",
       "tipo": "class",
       "subpath": "mita-dom",
@@ -662,6 +758,12 @@
       "tipo": "class",
       "subpath": "mita-dom/element",
       "resumen": "Clase base MitaElement para crear Web Components Nativos con ciclo de vida completo y legible. Orden garantizado del cic"
+    },
+    {
+      "nombre": "MitaGuiaErrorElement",
+      "tipo": "class",
+      "subpath": "mita-dom/guia-error",
+      "resumen": "Símbolo público exportado por el núcleo de MitaDOM."
     },
     {
       "nombre": "mitaHmrPlugin",
@@ -748,6 +850,12 @@
       "resumen": "📜 Obtiene el historial auditable de mutaciones realizadas con `mutarEstadoConHistorial()`."
     },
     {
+      "nombre": "obtenerHistorialErroresMita",
+      "tipo": "function",
+      "subpath": "mita-dom/errors",
+      "resumen": "Devuelve una copia inmutable del historial actual de errores propios capturados."
+    },
+    {
       "nombre": "obtenerHuellaDispositivoLocal",
       "tipo": "function",
       "subpath": "mita-dom/ui",
@@ -796,6 +904,24 @@
       "resumen": "Crea una respuesta de redirección HTTP estándar (`redirect`)."
     },
     {
+      "nombre": "REGEX_CLASES_BLOQUEABLES_ADBLOCK",
+      "tipo": "const",
+      "subpath": "mita-dom/audit",
+      "resumen": "Símbolo público exportado por el núcleo de MitaDOM."
+    },
+    {
+      "nombre": "registrarGuiaErrorMita",
+      "tipo": "function",
+      "subpath": "mita-dom/guia-error",
+      "resumen": "Registra `<mita-guia-error>` en `customElements` de forma segura e idempotente."
+    },
+    {
+      "nombre": "reiniciarControlDeErroresMita",
+      "tipo": "function",
+      "subpath": "mita-dom/errors",
+      "resumen": "Reinicia configuración, historial y suscriptores del hub (útil en suites de pruebas)."
+    },
+    {
       "nombre": "renderCondicional",
       "tipo": "const",
       "subpath": "mita-dom",
@@ -806,6 +932,12 @@
       "tipo": "function",
       "subpath": "mita-dom/ssr-pro",
       "resumen": "Renderiza un documento SSR completo a `string` HTML (`renderToString` equivalente). Útil para SSG, caché HTML, bots o re"
+    },
+    {
+      "nombre": "renderizarLista",
+      "tipo": "function",
+      "subpath": "mita-dom",
+      "resumen": "Renderiza una colección reactiva con conciliación keyed sin destruir nodos existentes."
     },
     {
       "nombre": "renderizarSiSeCumpleCondicion",
@@ -830,6 +962,12 @@
       "tipo": "function",
       "subpath": "mita-dom/ssr",
       "resumen": "🚀 Renderizador Universal de Vistas de MitaDOM. Soporta las 4 estrategias: - `'ssr'`: Server-Side Rendering dinámico por"
+    },
+    {
+      "nombre": "reportarErrorMita",
+      "tipo": "function",
+      "subpath": "mita-dom/errors",
+      "resumen": "Registra y distribuye un error al Centro Único de Errores de MitaDOM."
     },
     {
       "nombre": "resolverManifiestoVite",
@@ -890,6 +1028,12 @@
       "tipo": "function",
       "subpath": "mita-dom/signals",
       "resumen": "🙈 Ejecuta una función leyendo o mutando Signals SIN registrarlos como dependencias del `crearEfecto()` activo (equivale"
+    },
+    {
+      "nombre": "suscribirErroresMita",
+      "tipo": "function",
+      "subpath": "mita-dom/errors",
+      "resumen": "Suscribe un observador global a todos los errores propios detectados por MitaDOM."
     },
     {
       "nombre": "telemetry",

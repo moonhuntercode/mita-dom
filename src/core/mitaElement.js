@@ -1,7 +1,9 @@
 // @ts-check
 import { mitaResult } from '../utils/result.js';
 import { telemetry } from './telemetry.js';
+import { reportarErrorMita } from './errorHub.js';
 import { renderCondicional, vincularTexto } from './render.js';
+import { conectarClicDelegado, conectarEnvioFormulario, conectarEventoDOM, conectarTareaPeriodica } from './elementHelpers.js';
 
 // Shim isomórfico para permitir importar MitaElement en Node.js (SSR / SSG) sin JSDOM
 if (typeof HTMLElement === 'undefined') {
@@ -58,25 +60,37 @@ export class MitaElement extends HTMLElement {
   }
 
   /**
-   * Reporta un error de ciclo de vida a telemetría y al hook opcional `alError(error, fase)`.
+   * Reporta un error de ciclo de vida a telemetría, al Centro Único de Errores (`errorHub`)
+   * y al hook opcional `alError(error, fase, diagnostico)`.
    * @private
    * @param {string} fase
    * @param {Error} err
+   * @param {{ nombreEstado?: string | null, yaReportadoEnHub?: boolean, diagnostico?: any }} [extra]
    */
-  _reportarErrorFase(fase, err) {
+  _reportarErrorFase(fase, err, extra = {}) {
     this._faseCiclo = 'error';
     const tag = (this.tagName || 'mita-element').toLowerCase();
-    console.error(`[MitaDOM] Error en ${fase} de <${tag}>:`, err);
     telemetry.capture({
       type: 'COMPONENT_LIFECYCLE_ERROR',
       component: tag,
       method: fase,
+      nombreEstado: extra.nombreEstado || null,
       message: err.message,
       stack: err.stack
     });
+    const diagnostico = extra.yaReportadoEnHub
+      ? extra.diagnostico
+      : reportarErrorMita({
+          codigo: 'MITA_COMPONENT_ERROR',
+          tipo: 'COMPONENT_LIFECYCLE_ERROR',
+          componente: tag,
+          nombreEstado: extra.nombreEstado || null,
+          fase,
+          error: err
+        });
     // @ts-ignore
     if (typeof this.alError === 'function') {
-      mitaResult(() => this.alError(err, fase));
+      mitaResult(() => this.alError(err, fase, diagnostico));
     }
   }
 
@@ -99,20 +113,88 @@ export class MitaElement extends HTMLElement {
    * @returns {() => void}
    */
   escucharEstado(signal, callback) {
-    const detener = signal.suscribir(callback);
+    const tag = (this.tagName || 'mita-element').toLowerCase();
+    const nombreEstado = /** @type {any} */ (signal)?.options?.nombre || /** @type {any} */ (signal)?.options?.persistKey || null;
+    const suscriptorSeguro = (/** @type {T} */ valor) => callback(valor);
+    /** @type {any} */ (suscriptorSeguro).__mitaComponente = tag;
+    /** @type {any} */ (suscriptorSeguro).__mitaFase = 'escucharEstado';
+    /** @type {any} */ (suscriptorSeguro).__mitaOnError = (/** @type {Error} */ err, /** @type {any} */ diag) => {
+      this._reportarErrorFase('escucharEstado', err instanceof Error ? err : new Error(String(err)), {
+        nombreEstado,
+        yaReportadoEnHub: true,
+        diagnostico: diag
+      });
+    };
+
+    let detener = () => {};
+    try {
+      detener = signal.suscribir(suscriptorSeguro);
+    } catch (err) {
+      const errorObj = err instanceof Error ? err : new Error(String(err));
+      this._reportarErrorFase('escucharEstado', errorObj, { nombreEstado });
+      detener = () => {
+        if (typeof (/** @type {any} */ (signal)).desuscribir === 'function') {
+          /** @type {any} */ (signal).desuscribir(suscriptorSeguro);
+        }
+      };
+    }
     this.registrarLimpieza(detener);
     return detener;
   }
 
   /**
-   * 🔀 Atajo legible para `renderCondicional` con limpieza automática al desmontar.
-   * @param {any} configuracion Objeto `{ estado, contenedor, cuando, mostrar, sino }`
+   * 🔀 Atajo legible para `renderCondicional` con soporte de selector CSS y limpieza automática al desmontar.
+   * @param {any} configuracion Objeto `{ estado, contenedor, cuando, claveDeRender?, mostrar, sino?, siFalla? }`
    * @returns {() => void}
    */
   mostrarSi(configuracion) {
-    const detener = renderCondicional(configuracion);
+    const cfg = configuracion && typeof configuracion === 'object' ? { raiz: this, ...configuracion } : configuracion;
+    const detener = renderCondicional(cfg);
     this.registrarLimpieza(detener);
     return detener;
+  }
+
+  /**
+   * 📝 Maneja envío de formulario con `preventDefault()`, extracción `FormData`, anti doble-clic y auto-limpieza.
+   * @param {string} selector Selector CSS del `<form>`
+   * @param {{ validar?: (datos: Record<string, any>, form: HTMLFormElement) => boolean | string | null | undefined, alEnviar: (datos: Record<string, any>, ctx: { formulario: HTMLFormElement, evento: Event }) => void | Promise<void>, siFalla?: (err: Error, ctx: { formulario: HTMLFormElement, datos: Record<string, any> }) => void, bloquearMientrasEnvia?: boolean }} opciones
+   * @returns {() => void}
+   */
+  alEnviarFormulario(selector, opciones) {
+    return conectarEnvioFormulario(this, selector, opciones);
+  }
+
+  /**
+   * 👆 Escucha clics delegados sobre `selector` dentro del componente y auto-limpia al desmontar.
+   * @param {string} selector Selector CSS del botón o enlace
+   * @param {(elemento: Element, evento: Event) => void | Promise<void>} manejador
+   * @returns {() => void}
+   */
+  alHacerClic(selector, manejador) {
+    return conectarClicDelegado(this, selector, manejador);
+  }
+
+  /**
+   * 🎧 Escucha un evento DOM en un elemento, `window`, `document` o selector y auto-limpia al desmontar.
+   * @param {EventTarget | string | null} objetivo
+   * @param {string} evento
+   * @param {(ev: Event) => void} manejador
+   * @param {AddEventListenerOptions | boolean} [opciones]
+   * @returns {() => void}
+   */
+  escucharEventoDOM(objetivo, evento, manejador, opciones) {
+    return conectarEventoDOM(this, objetivo, evento, manejador, opciones);
+  }
+
+  /**
+   * ⏱️ Ejecuta una tarea periódica que se pausa en pestañas ocultas, frena tras fallos consecutivos y se limpia al desmontar.
+   * @param {() => void | Promise<void>} tarea
+   * @param {number} intervaloMs
+   * @param {{ pausarCuandoPestanaOculta?: boolean, detenerTrasFallosConsecutivos?: number, ejecutarAlInicio?: boolean, siFalla?: (err: Error, fallos: number) => void }} [opciones]
+   * @returns {() => void}
+   */
+  ejecutarCada(tarea, intervaloMs, opciones = {}) {
+    return conectarTareaPeriodica(this, tarea, intervaloMs, opciones);
   }
 
   /**
