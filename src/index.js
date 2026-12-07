@@ -197,8 +197,18 @@ export {
 import { telemetry, enableAIDevMode } from './core/telemetry.js';
 export { telemetry, enableAIDevMode };
 
-// 3. Plugins y DX
-export { mitaHmrPlugin, crearAliasViteMita, generarJsConfigAlias } from './plugins/vite.js';
+// 3. Backend Fullstack (ORM, Express 5), Plugins Vite y DX
+export {
+  crearRepositorioOrmMita,
+  crearAdaptadorSequelizeMita,
+  crearAdaptadorPrismaMita
+} from './core/ormBridge.js';
+export {
+  crearRouterCrudExpressMita,
+  crearMiddlewareErroresExpressMita,
+  crearHandlerPaginaHibridaExpressMita
+} from './core/expressKit.js';
+export { mitaHmrPlugin, mitaVitePlugin, crearAliasViteMita, generarJsConfigAlias } from './plugins/vite.js';
 
 // 4. Utilidades de DX y Telemetría
 import { checkMitaDomVersion } from './core/versionCheck.js';

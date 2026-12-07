@@ -4,7 +4,7 @@
 - **Fecha de Auto-Generación:** `2026-12-07`
 - **Comando:** `npm run docs:auto` (`scripts/auto-docs.js`)
 - **Referencia Modular Estilo `react.dev/reference`:** `docs/referencia/REF_OVERVIEW_MITADOM.md`
-- **Total de Símbolos Públicos Indexados:** `176`
+- **Total de Símbolos Públicos Indexados:** `183`
 
 > Este documento se regenera automáticamente leyendo los `export` y JSDoc reales de `src/` y está verificado al 100% por `test/docs-cobertura-api.test.js`.
 
@@ -37,7 +37,9 @@
 | `congelarProfundamenteInmutable` | `function` | `mita-dom/rust` | Congela recursivamente un objeto o array para simular una referencia inmutable `&T` de Rust. |
 | `construirRutasDesdeMapaArchivos` | `function` | `mita-dom/ssr-pro` | Convierte un mapa de módulos por archivo (compatible con `import.meta.glob('./pages/**\/*.js')` de Vite o escaneo con `f |
 | `crearAccionServidorIsomorfica` | `function` | `mita-dom/devtools` | 🖥️ Crea una Acción de Servidor Isomórfica (Inspirada en Server Actions para Node.js + Express + ORM). Permite ejecutar  |
-| `crearAliasViteMita` | `function` | `mita-dom` | Genera un mapa estándar de alias para `vite.config.js` (`resolve.alias`) evitando rutas relativas `../../../`. Compatibl |
+| `crearAdaptadorPrismaMita` | `function` | `mita-dom/orm` | Adaptador 1-línea para delegados de Prisma Client (`prisma.anuncio`, `prisma.usuario`, etc.). |
+| `crearAdaptadorSequelizeMita` | `function` | `mita-dom/orm` | Adaptador 1-línea para modelos de Sequelize ORM (MySQL / PostgreSQL / SQLite). |
+| `crearAliasViteMita` | `function` | `mita-dom/vite` | Genera un mapa estándar de alias para `vite.config.js` (`resolve.alias`) evitando rutas relativas `../../../`. Compatibl |
 | `crearAlmacenSesionCookie` | `function` | `mita-dom/router` | Almacén de sesiones en cookie firmada (`createCookieSessionStorage`). |
 | `crearAlmacenSesionMemoria` | `function` | `mita-dom/router` | Almacén de sesiones en memoria del servidor con ID en cookie (`createMemorySessionStorage`). |
 | `crearAmbitoConLimpiezaAutomatica` | `function` | `mita-dom/rust` | 🦀 Ownership & RAII Scope (`Drop` Trait de Rust para Web Components): Agrupa todas las suscripciones a Signals, efectos, |
@@ -76,15 +78,19 @@
 | `crearGestorPerfilesYDispositivo` | `function` | `mita-dom/ui` | 👤 Gestor de Perfiles Rápidos (sin obligar a registrar cuenta), Detección de Dispositivo en DB Local, Regla de 15 Días p |
 | `crearGestorTemaYAnimacionNavegacion` | `function` | `mita-dom/devtools` | 🎨 Gestor Reactivo de Paletas de Colores CSS3 y Manera/Animación de Navegación del Router. |
 | `crearGuardiaTresCapas` | `function` | `mita-dom/router` | Construye una **Defensa en 3 Capas** sincronizada sobre el mismo `userId` de sesión (patrón SolidStart): 1. **Capa 1 (`m |
+| `crearHandlerPaginaHibridaExpressMita` | `function` | `mita-dom/express` | Crea un handler Express para `/api/v1/page?url=...` compatible 100% con `crearNavegadorMita()`. |
 | `crearHeadPorPeticion` | `function` | `mita-dom/streaming` | Crea un gestor de `<head>` aislado por petición HTTP (sin singletons globales). Garantiza 0 contaminación entre usuarios |
 | `crearLimiteSuspense` | `function` | `mita-dom/streaming` | Frontera Suspense coordinada para múltiples promesas simultáneas (`crearLimiteSuspense`). Mantiene un único `fallback` c |
 | `crearManejadorEstatico` | `function` | `mita-dom/router` | Crea un manejador estático para SSR/SSG en servidor (`createStaticHandler`). Cada llamada a `consultar(request)` está 10 |
 | `crearManejadorPeticionSSR` | `function` | `mita-dom/streaming` | Crea un manejador HTTP SSR/Streaming estándar (`(Request) => Promise<Response>`). - 100% Request-Scoped: cada petición t |
 | `crearMemoAsincrono` | `function` | `mita-dom/async` | ⚡ Solid 2.0 Async Graph + Angular `resource()`: Crea un cómputo asíncrono reactivo que: - Rastrea automáticamente cualqu |
+| `crearMiddlewareErroresExpressMita` | `function` | `mita-dom/express` | Middleware central de errores Express 5 compatible con `MITA_ORM_*` y `errorHub`. |
 | `crearMiddlewareExpressSSR` | `function` | `mita-dom/streaming` | Adaptador ligero para conectar `crearManejadorPeticionSSR` directamente en Express 5 (`app.use(...)`). Soporta tanto res |
 | `crearNavegadorMita` | `function` | `mita-dom` | Crea un navegador híbrido SSR+SPA configurable y testeable. |
 | `crearRecurso` | `function` | `mita-dom` | Crea un recurso reactivo a partir de una promesa o función asíncrona. Ideal para el "Granular Fetching". |
+| `crearRepositorioOrmMita` | `function` | `mita-dom/orm` | Crea un Repositorio ORM agnóstico (Sequelize, Prisma o Memoria) con validación, unicidad y paginación. |
 | `crearRespuestaSSE` | `function` | `mita-dom/ssr-pro` | Crea una respuesta HTTP **Server-Sent Events (SSE)** estándar (`text/event-stream`). Compatible con Node.js 24, Express  |
+| `crearRouterCrudExpressMita` | `function` | `mita-dom/express` | Genera rutas CRUD REST (`GET /`, `GET /:id`, `POST /`, `PATCH /:id`, `DELETE /:id`) sobre un `express.Router()` conectad |
 | `crearRouterDatos` | `function` | `mita-dom/router` | Crea un Data Router completo de MitaDOM con soporte de los 3 modos, loaders, actions, fetchers, bloqueadores, prefetch,  |
 | `crearRouterHash` | `function` | `mita-dom/router` | Atajo: Router por Hash (`#/ruta` — `createHashRouter`). |
 | `crearRouterMemoria` | `function` | `mita-dom/router` | Atajo: Router en memoria (tests, Electron, widgets embebidos — `createMemoryRouter`). |
@@ -115,7 +121,7 @@
 | `ESTRATEGIAS_RENDER_MITA` | `const` | `mita-dom/async` | 🌐 Catálogo claro de las 5 estrategias de renderizado soportadas por MitaDOM (combinando SPA, SSR, SSG, Hybrid Islands y |
 | `extraerDatosFormulario` | `function` | `mita-dom` | Convierte un `<form>` en un objeto plano leyendo todos sus controles vía `FormData`. |
 | `filtrarColeccion` | `function` | `mita-dom` | 🔍 Filtra una colección de objetos por término de búsqueda y categoría. Ideal para buscadores de documentación, salas de |
-| `generarJsConfigAlias` | `function` | `mita-dom` | Genera el objeto `compilerOptions.paths` para `jsconfig.json` o `tsconfig.json`, sincronizado con `crearAliasViteMita()` |
+| `generarJsConfigAlias` | `function` | `mita-dom/vite` | Genera el objeto `compilerOptions.paths` para `jsconfig.json` o `tsconfig.json`, sincronizado con `crearAliasViteMita()` |
 | `generarLinksPrefetch` | `function` | `mita-dom/ssr-pro` | Genera etiquetas `<link rel="prefetch">` y `<link rel="modulepreload">` para rutas futuras. |
 | `generarRuta` | `function` | `mita-dom/router` | Genera una URL concreta rellenando `:param`, `:param?` y `*` splat (`generatePath`). |
 | `hidratarConsultaUnaVez` | `function` | `mita-dom/streaming` | Patrón **"Queries Render Once"** (adoptar datos SSR sin doble `fetch` en hidratación). - Si el servidor ya serializó la  |
@@ -139,11 +145,12 @@
 | `MitaDevtoolsPanel` | `class` | `mita-dom/devtools-panel` | Web Component nativo `<mita-devtools>` en Light DOM semántico. Se conecta opcionalmente a un `router` (`panel.conectar({ |
 | `MitaElement` | `class` | `mita-dom/element` | Clase base MitaElement para crear Web Components Nativos con ciclo de vida completo y legible. Orden garantizado del cic |
 | `MitaGuiaErrorElement` | `class` | `mita-dom/guia-error` | Símbolo público exportado por el núcleo de MitaDOM. |
-| `mitaHmrPlugin` | `function` | `mita-dom` | Plugin oficial de MitaDOM para Vite que activa HMR granular en plantillas `.html?raw`. |
+| `mitaHmrPlugin` | `function` | `mita-dom/vite` | /*'] }; } /** Plugin oficial de MitaDOM para Vite que activa HMR granular en plantillas `.html?raw`. |
 | `MitaMeta` | `const` | `mita-dom/ssr` | 🏷️ Gestor Isomórfico de SEO y `<head>` (Funciona en Node SSR/SSG y en Browser SPA). |
 | `mitaResult` | `function` | `mita-dom` | Patrón "Result" (Inspirado en Rust y Go) Evita el uso del destructivo `try/catch` que rompe el flujo léxico y obliga al  |
 | `MitaRouter` | `class` | `mita-dom` | MitaRouter - Paginación Animada NATIVA. Consume `<template data-path="/ruta">` de su Light DOM y los renderiza con anima |
 | `MitaTween` | `class` | `mita-dom` | Símbolo público exportado por el núcleo de MitaDOM. |
+| `mitaVitePlugin` | `function` | `mita-dom/vite` | Plugin integral `mitaVitePlugin` (`mita-dom/vite`): 1) Inyecta alias automáticos (`crearAliasViteMita`) en `resolve.alia |
 | `montarDevtoolsMita` | `function` | `mita-dom/devtools-panel` | Monta e inicializa rápidamente el panel DevTools Light DOM conectado al router y reporte de hidratación. Funciona de for |
 | `montarRouterEnContenedor` | `function` | `mita-dom/router` | Renderiza una cadena de rutas anidadas en Light DOM resolviendo `<mita-outlet></mita-outlet>` y atrapando errores por ru |
 | `mutarEstadoConHistorial` | `function` | `mita-dom/rust` | ✍️ Préstamo Mutable Controlado (`&mut T` en Rust): Actualiza el estado de forma atómica, congela el nuevo snapshot para  |
@@ -220,6 +227,8 @@
 | 3. | `src/core/asyncGraph.js` | `CATALOGO_DIAGNOSTICOS_AGENTE`, `emitirDiagnosticoAgente`, `obtenerDiagnosticosAgente`, `limpiarDiagnosticosAgente`, `crearMemoAsincrono`, `crearEstadoVinculado`, `crearEstadoOptimistaConRollback`, `crearFuncionServidor`, `crearFuncionServidorEnVivo`, `ESTRATEGIAS_RENDER_MITA`, `definirEstrategiaRenderRuta`, `cambiarEstrategiaRender`, `obtenerMapaEstrategiasRender` |
 | 3. | `src/core/dataRouter.js` | `parsearRuta`, `resolverRuta`, `crearSearchParams`, `generarRuta`, `matchRuta`, `matchRutas`, `redirigir`, `respuestaDatos`, `crearErrorDeRuta`, `esErrorDeRuta`, `crearContextoRouter`, `crearCookie`, `crearAlmacenSesionCookie`, `crearAlmacenSesionMemoria`, `ejecutarCicloDeRuta`, `crearRouterDatos`, `crearRouterMemoria`, `crearRouterNavegador`, `crearRouterHash`, `crearManejadorEstatico`, `montarRouterEnContenedor`, `crearStubRutas`, `validarSiguienteRutaSegura`, `crearGuardiaTresCapas` |
 | 3. | `src/core/router/ssrBridge.js` | `crearNavegadorMita` |
+| 3. | `src/core/ormBridge.js` | `crearAdaptadorSequelizeMita`, `crearAdaptadorPrismaMita`, `crearRepositorioOrmMita` |
+| 3. | `src/core/expressKit.js` | `crearRouterCrudExpressMita`, `crearMiddlewareErroresExpressMita`, `crearHandlerPaginaHibridaExpressMita` |
 | 3. | `src/core/streamingSsr.js` | `escaparJsonParaHtml`, `esperarDatos`, `crearLimiteSuspense`, `diferirEnStream`, `esFragmentoStream`, `renderizarStreamSSR`, `leerStreamComoTexto`, `crearHeadPorPeticion`, `crearManejadorPeticionSSR`, `crearMiddlewareExpressSSR`, `leerDatosHidratacion`, `hidratarConsultaUnaVez`, `invalidarConsultaHidratada`, `invalidarTodasLasConsultasHidratadas`, `hidratarSegunEstrategia` |
 | 3. | `src/core/ssrInfraYRealtime.js` | `renderizarAStringSSR`, `detectarDesajusteHidratacion`, `resolverManifiestoVite`, `generarLinksPrefetch`, `crearRespuestaSSE`, `crearClienteSSE`, `crearClienteWebSocket`, `definirComponenteServidor`, `serializarEstadoResumible`, `activarResumabilidadPorDelegacion`, `crearCacheLRU`, `crearCacheISR`, `calcularETag`, `aplicarETagAResponse`, `comprimirRespuestaHTTP`, `construirRutasDesdeMapaArchivos` |
 | 3. | `src/core/ssr.js` | `MitaMeta`, `renderizarVistaUniversal` |
@@ -241,7 +250,7 @@
 | 5. | `src/core/devtoolsPanel.js` | `crearSnapshotDevtools`, `MitaDevtoolsPanel`, `montarDevtoolsMita` |
 | 5. | `src/core/telemetry.js` | `telemetry`, `enableAIDevMode` |
 | 5. | `src/core/versionCheck.js` | `checkMitaDomVersion` |
-| 5. | `src/plugins/vite.js` | `mitaHmrPlugin`, `crearAliasViteMita`, `generarJsConfigAlias` |
+| 5. | `src/plugins/vite.js` | `crearAliasViteMita`, `generarJsConfigAlias`, `mitaHmrPlugin`, `mitaVitePlugin` |
 
 ---
 
@@ -869,6 +878,58 @@ Crea un navegador híbrido SSR+SPA configurable y testeable.
 - `@param {(destino: string, error: Error) => void} [opciones.alFallarNavegacion]`
 - `@param {typeof fetch} [opciones.fetchImpl]`
 
+### 📦 Módulo `src/core/ormBridge.js`
+
+#### `function crearAdaptadorSequelizeMita(ModeloSequelize)`
+
+Adaptador 1-línea para modelos de Sequelize ORM (MySQL / PostgreSQL / SQLite).
+- `@param {any} ModeloSequelize Modelo retornado por `sequelize.define(...)``
+
+#### `function crearAdaptadorPrismaMita(modeloPrisma)`
+
+Adaptador 1-línea para delegados de Prisma Client (`prisma.anuncio`, `prisma.usuario`, etc.).
+- `@param {any} modeloPrisma Delegado de tabla Prisma`
+
+#### `function crearRepositorioOrmMita(opciones)`
+
+Crea un Repositorio ORM agnóstico (Sequelize, Prisma o Memoria) con validación, unicidad y paginación.
+- `@param {Object} opciones`
+- `@param {string} opciones.nombre Nombre de la entidad (ej. `'anuncios'`)`
+- `@param {Array<string>} [opciones.camposPermitidos] Lista blanca de columnas editables (anti Mass-Assignment)`
+- `@param {Array<string>} [opciones.camposUnicos] Columnas que no pueden duplicarse (lanza `409 MITA_ORM_CONFLICT`)`
+- `@param {(datos: Record<string, any>, modo: 'crear' | 'actualizar') => boolean | string | Array<string>} [opciones.validar]`
+- `@param {any} [opciones.adaptador=null] Adaptador (`crearAdaptadorSequelizeMita`, `crearAdaptadorPrismaMita` o `null` para Memoria)`
+- `@param {Array<Record<string, any>>} [opciones.datosIniciales=[]] Semilla inicial cuando usa Memoria`
+
+### 📦 Módulo `src/core/expressKit.js`
+
+#### `function crearRouterCrudExpressMita({
+  router,
+  repositorio,
+  rutaBase = '/',
+  verificarPermiso = null,
+  alMutarse = null
+})`
+
+Genera rutas CRUD REST (`GET /`, `GET /:id`, `POST /`, `PATCH /:id`, `DELETE /:id`) sobre un `express.Router()` conectadas a un repositorio `crearRepositorioOrmMita()`.
+- `@param {Object} configuracion`
+- `@param {any} configuracion.router Instancia de `express.Router()` (o router compatible)`
+- `@param {any} configuracion.repositorio Repositorio creado con `crearRepositorioOrmMita()``
+- `@param {string} [configuracion.rutaBase='/'] Prefijo de la entidad (ej. `'/anuncios'`)`
+- `@param {(req: any, accion: 'listar' | 'ver' | 'crear' | 'actualizar' | 'eliminar') => boolean | Promise<boolean>} [configuracion.verificarPermiso]`
+- `@param {(evento: { accion: string, registro: any, req: any }) => void | Promise<void>} [configuracion.alMutarse]`
+- `@returns {any} El mismo router con las 5 rutas CRUD registradas`
+
+#### `function crearMiddlewareErroresExpressMita(opciones = {})`
+
+Middleware central de errores Express 5 compatible con `MITA_ORM_*` y `errorHub`.
+- `@param {{ esProduccion?: boolean, alError?: (err: Error, req: any, status: number) => void }} [opciones={}]`
+
+#### `function crearHandlerPaginaHibridaExpressMita({ resolverVista })`
+
+Crea un handler Express para `/api/v1/page?url=...` compatible 100% con `crearNavegadorMita()`.
+- `@param {{ resolverVista: (url: string, req: any) => Promise<{ status?: number, title: string, mainHtml: string, initialState?: any }> }} configuracion`
+
 ### 📦 Módulo `src/core/streamingSsr.js`
 
 #### `function escaparJsonParaHtml(valor)`
@@ -1447,14 +1508,10 @@ Comprueba de forma asíncrona si existe una nueva versión de MitaDOM Se recomie
 
 ### 📦 Módulo `src/plugins/vite.js`
 
-#### `function mitaHmrPlugin()`
-
-Plugin oficial de MitaDOM para Vite que activa HMR granular en plantillas `.html?raw`.
-
 #### `function crearAliasViteMita(dirRaiz = '.', aliasExtra = {})`
 
 Genera un mapa estándar de alias para `vite.config.js` (`resolve.alias`) evitando rutas relativas `../../../`. Compatible con Windows 11, Docker y Debian 13.
-- `@param {string} [dirRaiz=process.cwd()]`
+- `@param {string} [dirRaiz='.']`
 - `@param {Record<string, string>} [aliasExtra={}]`
 - `@returns {Record<string, string>}`
 
@@ -1462,6 +1519,21 @@ Genera un mapa estándar de alias para `vite.config.js` (`resolve.alias`) evitan
 
 Genera el objeto `compilerOptions.paths` para `jsconfig.json` o `tsconfig.json`, sincronizado con `crearAliasViteMita()` para autocompletado real en VS Code (JS y TS).
 - `@param {Record<string, string[]>} [pathsExtra={}]`
+
+#### `function mitaHmrPlugin()`
+
+/*'] }; } /** Plugin oficial de MitaDOM para Vite que activa HMR granular en plantillas `.html?raw`.
+
+#### `function mitaVitePlugin(opciones = {})`
+
+Plugin integral `mitaVitePlugin` (`mita-dom/vite`): 1) Inyecta alias automáticos (`crearAliasViteMita`) en `resolve.alias`. 2) Activa recarga HMR segura para plantillas `.html?raw`. 3) Audita clases bloqueables por Kaspersky/AdBlockers (ver `ALTERNATIVAS_ANTI_ADBLOCK`) al transformar archivos en `src/`, avisando o deteniendo el build en `modoEstrictoAdBlock: true`.
+- `@param {Object} [opciones={}]`
+- `@param {string} [opciones.raiz='.'] Directorio raíz del proyecto`
+- `@param {Record<string, string>} [opciones.aliasExtra={}] Alias adicionales`
+- `@param {boolean} [opciones.inyectarAlias=true] Inyectar `resolve.alias` automáticamente`
+- `@param {boolean} [opciones.hmrHtml=true] Recargar al editar `.html``
+- `@param {boolean} [opciones.auditarAdBlock=true] Detectar clases bloqueables por AdBlockers`
+- `@param {boolean} [opciones.modoEstrictoAdBlock=false] Si `true`, falla el build si hay clases bloqueables`
 
 
 ---

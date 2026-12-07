@@ -2,7 +2,12 @@
 
 MitaDOM es una librería hiper-ligera, sin dependencias de runtime, para crear **Web Components Nativos** usando JavaScript puro (Vanilla JS) con reactividad granular por Signals, ciclo de vida completo en español (`MitaElement`), **Centro Único de Errores (`mita-dom/errors` con filtro nativo de extensiones Chrome/Kaspersky y trazabilidad `Signal → MitaElement.alError`)**, **Data Router Maduro** (`mita-dom/router`), **Streaming SSR real + Suspense/`<Await>`** (`mita-dom/streaming`), Async Graph estilo Solid 2.0, `linkedSignal`, `sinRastrear`, Rust Memory Guard, 11 Subpath Exports y Agent Repair Guide (`skills/`).
 
+- 🗺️ **Índice Maestro Ordenado de Toda la Documentación:** [docs/INDEX_MAESTRO_DOCUMENTACION.md](./docs/INDEX_MAESTRO_DOCUMENTACION.md)
 - ⏱️ **Empieza en 15 Minutos (De Cero a App Reactiva + Control de Errores):** [docs/aprende/GUIA_EN_15_MINUTOS_MITA_DOM_2026-12-07.md](./docs/aprende/GUIA_EN_15_MINUTOS_MITA_DOM_2026-12-07.md)
+- 🔑 **Guía Breve de Cada Keyword (Resumen en 1 Frase):** [docs/aprende/GUIA_BREVE_KEYWORDS_MITA_DOM_2026-12-07.md](./docs/aprende/GUIA_BREVE_KEYWORDS_MITA_DOM_2026-12-07.md)
+- 🧪 **Ejemplos y Casos de Uso por Keyword (Ruta Separada):** [docs/aprende/EJEMPLOS_Y_CASOS_DE_USO_POR_KEYWORD_2026-12-07.md](./docs/aprende/EJEMPLOS_Y_CASOS_DE_USO_POR_KEYWORD_2026-12-07.md)
+- 🚂 **Guía Completa Fullstack (Node.js + Express 5 + ORM Sequelize/Prisma + Vite):** [docs/referencia/GUIA_COMPLETA_NODE_EXPRESS_ORM_Y_VITE_2026-12-07.md](./docs/referencia/GUIA_COMPLETA_NODE_EXPRESS_ORM_Y_VITE_2026-12-07.md)
+- 🔍 **Auditoría Integral `v2.10.0` (Qué Faltaba, Mejoras y Fallas):** [docs/referencia/AUDITORIA_INTEGRAL_MITA_DOM_V2_10_2026-12-07.md](./docs/referencia/AUDITORIA_INTEGRAL_MITA_DOM_V2_10_2026-12-07.md)
 - 📘 **Guía Canónica de las 8 Primitivas Oficiales + Glosario Técnico:** [docs/aprende/GUIA_CANONICA_8_PRIMITIVAS_Y_GLOSARIO_2026-12-07.md](./docs/aprende/GUIA_CANONICA_8_PRIMITIVAS_Y_GLOSARIO_2026-12-07.md)
 - 🗺️ **Plan de Acción Priorizado (`P0–P3`) + KPIs (`v2.10 → v3.0`):** [docs/referencia/PLAN_ACCION_PRIORIDADES_V2_10_A_V3_2026-12-07.md](./docs/referencia/PLAN_ACCION_PRIORIDADES_V2_10_A_V3_2026-12-07.md)
 - 🚀 **Guía Paso a Paso para Publicar Nueva Versión en NPM y GitHub Releases:** [docs/referencia/GUIA_PUBLICAR_NUEVA_VERSION_NPM_Y_GITHUB_2026-12-07.md](./docs/referencia/GUIA_PUBLICAR_NUEVA_VERSION_NPM_Y_GITHUB_2026-12-07.md)

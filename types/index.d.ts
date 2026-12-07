@@ -177,6 +177,49 @@ export function renderizarLista<T, I>(configuracion: {
 export class MitaGuiaErrorElement extends HTMLElement {}
 export function registrarGuiaErrorMita(): void;
 
+export function crearAdaptadorSequelizeMita(ModeloSequelize: any): Record<string, any>;
+export function crearAdaptadorPrismaMita(modeloPrisma: any): Record<string, any>;
+export function crearRepositorioOrmMita(opciones: {
+  nombre: string;
+  camposPermitidos?: string[];
+  camposUnicos?: string[];
+  validar?: (datos: Record<string, any>, modo: 'crear' | 'actualizar') => boolean | string | string[];
+  adaptador?: any;
+  datosIniciales?: Array<Record<string, any>>;
+}): {
+  nombre: string;
+  motor: string;
+  listar: (opts?: { filtro?: Record<string, any>; pagina?: number; limite?: number }) => Promise<{ items: any[]; total: number; pagina: number; limite: number; totalPaginas: number }>;
+  buscarPorId: (id: string | number) => Promise<any | null>;
+  crear: (datos: Record<string, any>) => Promise<any>;
+  actualizar: (id: string | number, cambios: Record<string, any>) => Promise<any>;
+  eliminar: (id: string | number) => Promise<{ eliminado: boolean; id: string | number }>;
+};
+
+export function crearRouterCrudExpressMita(configuracion: {
+  router: any;
+  repositorio: ReturnType<typeof crearRepositorioOrmMita>;
+  rutaBase?: string;
+  verificarPermiso?: (req: any, accion: 'listar' | 'ver' | 'crear' | 'actualizar' | 'eliminar') => boolean | Promise<boolean>;
+  alMutarse?: (evento: { accion: string; registro: any; req: any }) => void | Promise<void>;
+}): any;
+export function crearMiddlewareErroresExpressMita(opciones?: {
+  esProduccion?: boolean;
+  alError?: (err: Error, req: any, status: number) => void;
+}): (err: any, req: any, res: any, next: any) => void;
+export function crearHandlerPaginaHibridaExpressMita(configuracion: {
+  resolverVista: (url: string, req: any) => Promise<{ status?: number; title: string; mainHtml: string; initialState?: any }>;
+}): (req: any, res: any, next: any) => void;
+
+export function mitaVitePlugin(opciones?: {
+  raiz?: string;
+  aliasExtra?: Record<string, string>;
+  inyectarAlias?: boolean;
+  hmrHtml?: boolean;
+  auditarAdBlock?: boolean;
+  modoEstrictoAdBlock?: boolean;
+}): Record<string, any>;
+
 export interface RenderCondicionalConfig<T> {
   estado: Signal<T>;
   contenedor: HTMLElement | null;

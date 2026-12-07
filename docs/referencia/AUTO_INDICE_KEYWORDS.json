@@ -1,7 +1,7 @@
 {
   "version": "2.10.0",
   "fecha": "2026-12-07",
-  "totalSimbolos": 176,
+  "totalSimbolos": 183,
   "simbolos": [
     {
       "nombre": "$",
@@ -154,9 +154,21 @@
       "resumen": "🖥️ Crea una Acción de Servidor Isomórfica (Inspirada en Server Actions para Node.js + Express + ORM). Permite ejecutar "
     },
     {
+      "nombre": "crearAdaptadorPrismaMita",
+      "tipo": "function",
+      "subpath": "mita-dom/orm",
+      "resumen": "Adaptador 1-línea para delegados de Prisma Client (`prisma.anuncio`, `prisma.usuario`, etc.)."
+    },
+    {
+      "nombre": "crearAdaptadorSequelizeMita",
+      "tipo": "function",
+      "subpath": "mita-dom/orm",
+      "resumen": "Adaptador 1-línea para modelos de Sequelize ORM (MySQL / PostgreSQL / SQLite)."
+    },
+    {
       "nombre": "crearAliasViteMita",
       "tipo": "function",
-      "subpath": "mita-dom",
+      "subpath": "mita-dom/vite",
       "resumen": "Genera un mapa estándar de alias para `vite.config.js` (`resolve.alias`) evitando rutas relativas `../../../`. Compatibl"
     },
     {
@@ -388,6 +400,12 @@
       "resumen": "Construye una **Defensa en 3 Capas** sincronizada sobre el mismo `userId` de sesión (patrón SolidStart): 1. **Capa 1 (`m"
     },
     {
+      "nombre": "crearHandlerPaginaHibridaExpressMita",
+      "tipo": "function",
+      "subpath": "mita-dom/express",
+      "resumen": "Crea un handler Express para `/api/v1/page?url=...` compatible 100% con `crearNavegadorMita()`."
+    },
+    {
       "nombre": "crearHeadPorPeticion",
       "tipo": "function",
       "subpath": "mita-dom/streaming",
@@ -418,6 +436,12 @@
       "resumen": "⚡ Solid 2.0 Async Graph + Angular `resource()`: Crea un cómputo asíncrono reactivo que: - Rastrea automáticamente cualqu"
     },
     {
+      "nombre": "crearMiddlewareErroresExpressMita",
+      "tipo": "function",
+      "subpath": "mita-dom/express",
+      "resumen": "Middleware central de errores Express 5 compatible con `MITA_ORM_*` y `errorHub`."
+    },
+    {
       "nombre": "crearMiddlewareExpressSSR",
       "tipo": "function",
       "subpath": "mita-dom/streaming",
@@ -436,10 +460,22 @@
       "resumen": "Crea un recurso reactivo a partir de una promesa o función asíncrona. Ideal para el \"Granular Fetching\"."
     },
     {
+      "nombre": "crearRepositorioOrmMita",
+      "tipo": "function",
+      "subpath": "mita-dom/orm",
+      "resumen": "Crea un Repositorio ORM agnóstico (Sequelize, Prisma o Memoria) con validación, unicidad y paginación."
+    },
+    {
       "nombre": "crearRespuestaSSE",
       "tipo": "function",
       "subpath": "mita-dom/ssr-pro",
       "resumen": "Crea una respuesta HTTP **Server-Sent Events (SSE)** estándar (`text/event-stream`). Compatible con Node.js 24, Express "
+    },
+    {
+      "nombre": "crearRouterCrudExpressMita",
+      "tipo": "function",
+      "subpath": "mita-dom/express",
+      "resumen": "Genera rutas CRUD REST (`GET /`, `GET /:id`, `POST /`, `PATCH /:id`, `DELETE /:id`) sobre un `express.Router()` conectad"
     },
     {
       "nombre": "crearRouterDatos",
@@ -624,7 +660,7 @@
     {
       "nombre": "generarJsConfigAlias",
       "tipo": "function",
-      "subpath": "mita-dom",
+      "subpath": "mita-dom/vite",
       "resumen": "Genera el objeto `compilerOptions.paths` para `jsconfig.json` o `tsconfig.json`, sincronizado con `crearAliasViteMita()`"
     },
     {
@@ -768,8 +804,8 @@
     {
       "nombre": "mitaHmrPlugin",
       "tipo": "function",
-      "subpath": "mita-dom",
-      "resumen": "Plugin oficial de MitaDOM para Vite que activa HMR granular en plantillas `.html?raw`."
+      "subpath": "mita-dom/vite",
+      "resumen": "/*'] }; } /** Plugin oficial de MitaDOM para Vite que activa HMR granular en plantillas `.html?raw`."
     },
     {
       "nombre": "MitaMeta",
@@ -794,6 +830,12 @@
       "tipo": "class",
       "subpath": "mita-dom",
       "resumen": "Símbolo público exportado por el núcleo de MitaDOM."
+    },
+    {
+      "nombre": "mitaVitePlugin",
+      "tipo": "function",
+      "subpath": "mita-dom/vite",
+      "resumen": "Plugin integral `mitaVitePlugin` (`mita-dom/vite`): 1) Inyecta alias automáticos (`crearAliasViteMita`) en `resolve.alia"
     },
     {
       "nombre": "montarDevtoolsMita",

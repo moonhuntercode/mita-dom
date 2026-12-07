@@ -54,6 +54,18 @@
       "types": "./types/index.d.ts",
       "default": "./src/core/guiaErrorElement.js"
     },
+    "./orm": {
+      "types": "./types/index.d.ts",
+      "default": "./src/core/ormBridge.js"
+    },
+    "./express": {
+      "types": "./types/index.d.ts",
+      "default": "./src/core/expressKit.js"
+    },
+    "./vite": {
+      "types": "./types/index.d.ts",
+      "default": "./src/plugins/vite.js"
+    },
     "./async": {
       "types": "./types/index.d.ts",
       "default": "./src/core/asyncGraph.js"

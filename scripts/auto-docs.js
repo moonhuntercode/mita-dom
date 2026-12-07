@@ -67,7 +67,7 @@ function generarReferenciaAPI() {
     {
       titulo: '🌐 3. Async Graph (Solid 2.0), Data Router Maduro, Streaming SSR, Suspense e Islands',
       resumen: 'Promesas en el grafo reactivo, `live()` SSE, Optimistic Rollback, Data Router multi-modo (nested routes, loaders, actions, fetchers, cookies/sesiones HMAC, blocker), Streaming SSR (`ReadableStream`) y Suspense/Await.',
-      archivos: ['src/core/asyncGraph.js', 'src/core/dataRouter.js', 'src/core/router/ssrBridge.js', 'src/core/streamingSsr.js', 'src/core/ssrInfraYRealtime.js', 'src/core/ssr.js', 'src/core/router.js', 'src/core/mitaRouter.js']
+      archivos: ['src/core/asyncGraph.js', 'src/core/dataRouter.js', 'src/core/router/ssrBridge.js', 'src/core/ormBridge.js', 'src/core/expressKit.js', 'src/core/streamingSsr.js', 'src/core/ssrInfraYRealtime.js', 'src/core/ssr.js', 'src/core/router.js', 'src/core/mitaRouter.js']
     },
     {
       titulo: '🦀 4. Seguridad, Protección de Memoria (RustGuard) y Animaciones',

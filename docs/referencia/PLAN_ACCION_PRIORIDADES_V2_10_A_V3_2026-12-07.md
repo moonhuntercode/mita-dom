@@ -27,6 +27,7 @@ La auditoría del código real de `mita-dom v2.9.0` reveló **7 brechas estructu
 ## 2. Matriz de Prioridades (Orden Estricto de Ejecución: P0 → P1 → P2 → P3)
 
 ### 🔴 Prioridad P0 — Crítico / Bloqueante (`v2.10.0` · ✅ COMPLETADO `2026-12-07`)
+
 *Objetivo: Cero errores ciegos, cero falsos positivos de extensiones y trazabilidad completa en cada fallo.*
 
 | ID | Cambio a Implementar | Archivos Objetivo | Justificación Técnica (Por qué es P0) | Estado |
@@ -38,6 +39,7 @@ La auditoría del código real de `mita-dom v2.9.0` reveló **7 brechas estructu
 ---
 
 ### 🟠 Prioridad P1 — Alto Impacto DX, Sintaxis Clara y Data Fetching Real (`v2.10.0` – `v2.11.0` · Semana 2)
+
 *Objetivo: Reducir el boilerplate en `>= 60%`, unificar la sintaxis en el "Núcleo Dorado de 8 Primitivas" y blindar la capa HTTP.*
 
 | ID | Cambio a Implementar | Archivos Objetivo | Justificación Técnica (Por qué es P1) | Criterio de Aceptación |
@@ -50,6 +52,7 @@ La auditoría del código real de `mita-dom v2.9.0` reveló **7 brechas estructu
 ---
 
 ### 🟡 Prioridad P2 — Arquitectura Sostenible, Routing Modular y Guardia Anti-AdBlocker (`v2.11.0` · Semana 3)
+
 *Objetivo: Eliminar deuda técnica estructural (`1.624` líneas en un archivo), consolidar tipos y proteger la UI contra AdBlockers.*
 
 | ID | Cambio a Implementar | Archivos Objetivo | Justificación Técnica (Por qué es P2) | Criterio de Aceptación |
@@ -61,6 +64,7 @@ La auditoría del código real de `mita-dom v2.9.0` reveló **7 brechas estructu
 ---
 
 ### 🟢 Prioridad P3 — Madurez `v3.0.0`, UI/UX Educativa y Migración Real (`v3.0.0` · Semana 4)
+
 *Objetivo: Renderizado de listas sin pérdida de foco, experiencia educativa de primera clase y validación cuantitativa de KPIs en producción.*
 
 | ID | Cambio a Implementar | Archivos Objetivo | Justificación Técnica (Por qué es P3) | Criterio de Aceptación |
@@ -137,7 +141,6 @@ Ninguna mejora (`P0.1` a `P3.3`) se considera terminada si no deja trazabilidad 
 - **Roadmap V3 actualizado:** [docs/referencia/ROADMAP_V3.md](./ROADMAP_V3.md)
 - **Referencia Automática de API:** [docs/referencia/AUTO_API_REFERENCIA.md](./AUTO_API_REFERENCIA.md)
 - **Bitácora Histórica de Errores:** [docs/referencia/BITACORA_ERRORES_Y_APRENDIZAJE_2026-11-22.md](./BITACORA_ERRORES_Y_APRENDIZAJE_2026-11-22.md)
-
 
 ---
 
