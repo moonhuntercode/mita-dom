@@ -90,10 +90,18 @@ export const renderCondicional = (
             currentConditionState = nextConditionState;
             currentRenderKey = nextRenderKey;
 
-            // Inyectamos de forma granular únicamente dentro del nodo asignado
-            mountNode.innerHTML = nextConditionState
+            // Inyectamos de forma granular: si devuelve Node/DocumentFragment usamos replaceChildren (0 innerHTML)
+            const esNodo = (v) => Boolean(v && typeof v === 'object' && typeof v.nodeType === 'number');
+            const salida = nextConditionState
                 ? trueTemplate(state)
                 : falseTemplate(state);
+            if (esNodo(salida)) {
+                mountNode.replaceChildren(salida);
+            } else if (Array.isArray(salida) && salida.every(esNodo)) {
+                mountNode.replaceChildren(...salida);
+            } else {
+                mountNode.innerHTML = String(salida ?? '');
+            }
         } catch (err) {
             const diagnostico = reportarErrorMita({
                 codigo: 'MITA_RENDER_CONDICIONAL_ERROR',
@@ -104,7 +112,12 @@ export const renderCondicional = (
                 error: err
             });
             if (siFallaFn) {
-                mountNode.innerHTML = siFallaFn(diagnostico, err);
+                const fallback = siFallaFn(diagnostico, err);
+                if (fallback && typeof fallback === 'object' && typeof fallback.nodeType === 'number') {
+                    mountNode.replaceChildren(fallback);
+                } else {
+                    mountNode.innerHTML = String(fallback ?? '');
+                }
             }
         }
     };

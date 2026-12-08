@@ -32,7 +32,39 @@ export {
 export { renderCondicional, vincularTexto } from './core/render.js';
 export { renderizarLista } from './core/renderLista.js';
 export { extraerDatosFormulario } from './core/elementHelpers.js';
-export { crearClienteHttpMita, crearConsultaReactiva } from './core/httpClient.js';
+export { crearClienteHttpMita, crearConsultaReactiva, crearConsultaSWR } from './core/httpClient.js';
+export {
+  h,
+  fragmento,
+  reemplazarHijos,
+  actualizarTexto,
+  montarRaiz,
+  establecerHtmlSeguro,
+  crearAmbitoDom,
+  conAmbitoDom,
+  crearArbolVNode,
+  materializarVNode,
+  renderizarVNodeAString,
+  esSignalReactivo,
+  escaparHtmlSeguro,
+  registrarLimpiezaDom
+} from './core/domGranular.js';
+export {
+  crearSenalDag,
+  signal,
+  crearComputadoDag,
+  computed,
+  crearEfectoDag,
+  effect,
+  agruparActualizaciones,
+  batch,
+  programarMicrotarea
+} from './core/signalsDag.js';
+export {
+  marcarIslaSSR,
+  hidratarConCursor,
+  hidratarIslaDiferida
+} from './core/hydrationCursor.js';
 export { crearNavegadorMita } from './core/router/ssrBridge.js';
 export {
   ALTERNATIVAS_ANTI_ADBLOCK,

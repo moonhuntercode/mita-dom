@@ -1,24 +1,13 @@
 // @ts-check
 /**
- * 🛠️ MitaDOM DevTools Panel (`<mita-devtools>`) — v2.9.0
- * Inspector visual en vivo 100% Light DOM semántico (0 Shadow DOM, 0 dependencias externas).
- * Permite auditar en tiempo real:
- * - Data Router (ruta, params, searchParams, Pending UI, loaders, actions, errores, fetchers)
- * - Signals Compartidos (`listarEstadosCompartidos`)
- * - Estrategia de Render e Hidratación (`CSR` / `SSR` / `SSG` / `HYBRID` Islands)
- * - Diagnósticos de Agentes IA (`obtenerDiagnosticosAgente`)
+ * 🛠️ MitaDOM DevTools Panel (`<mita-devtools>`) — v2.11.0 (100% Granular Light DOM · 0 innerHTML).
+ * Inspector visual en vivo 100% Light DOM semántico (0 Shadow DOM, 0 innerHTML, 0 dependencias externas).
  */
 
 import { MitaElement } from './mitaElement.js';
 import { listarEstadosCompartidos } from './signals.js';
 import { obtenerDiagnosticosAgente, limpiarDiagnosticosAgente } from './asyncGraph.js';
-
-function escaparHtml(texto) {
-  return String(texto ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
-}
+import { actualizarTexto, h, reemplazarHijos } from './domGranular.js';
 
 function formatearJsonSeguro(valor) {
   try {
@@ -66,8 +55,7 @@ export function crearSnapshotDevtools(fuentes = {}) {
 }
 
 /**
- * Monta el contenido interactivo de DevTools dentro de cualquier contenedor Light DOM
- * (reutilizado por `<mita-devtools>` y por `montarDevtoolsMita()` para compatibilidad total navegador + JSDOM).
+ * Monta la interfaz de DevTools usando exclusivamente nodos nativos (`h` + `replaceChildren` + `textContent`).
  * @param {HTMLElement} host
  * @param {{ router?: any, hidratacion?: any }} [fuentesIniciales={}]
  */
@@ -79,59 +67,52 @@ function inicializarInterfazDevtools(host, fuentesIniciales = {}) {
 
   host.setAttribute('role', 'region');
   host.setAttribute('aria-label', 'MitaDOM DevTools');
-  host.innerHTML = `
-    <aside class="mita-devtools-shell" data-mita-devtools="true">
-      <header class="mita-devtools-bar">
-        <strong class="mita-devtools-title">🛠️ MitaDOM DevTools</strong>
-        <output class="mita-devtools-pill" data-dt-pill>idle</output>
-        <menu class="mita-devtools-actions">
-          <li><button type="button" data-dt-action="toggle">Abrir Panel</button></li>
-          <li><button type="button" data-dt-action="refresh">🔄 Refrescar</button></li>
-          <li><button type="button" data-dt-action="revalidate">⚡ Revalidar</button></li>
-          <li><button type="button" data-dt-action="clear-diag">🧹 Limpiar Diagnósticos</button></li>
-        </menu>
-      </header>
-      <section class="mita-devtools-body" data-dt-body hidden>
-        <details open>
-          <summary>🧭 Data Router &amp; Navigation</summary>
-          <pre data-dt-router></pre>
-        </details>
-        <details open>
-          <summary>📡 Signals Compartidos</summary>
-          <pre data-dt-signals></pre>
-        </details>
-        <details>
-          <summary>💧 Hidratación &amp; Estrategia de Render</summary>
-          <pre data-dt-hydration></pre>
-        </details>
-        <details>
-          <summary>🤖 Diagnósticos de Agentes IA</summary>
-          <pre data-dt-agent></pre>
-        </details>
-      </section>
-    </aside>
-  `;
+
+  const pill = h('output', { className: 'mita-devtools-pill', dataset: { dtPill: '' } }, 'idle');
+  const toggleBtn = h('button', { type: 'button', dataset: { dtAction: 'toggle' } }, 'Abrir Panel');
+  const rEl = h('pre', { dataset: { dtRouter: '' } });
+  const sEl = h('pre', { dataset: { dtSignals: '' } });
+  const hEl = h('pre', { dataset: { dtHydration: '' } });
+  const aEl = h('pre', { dataset: { dtAgent: '' } });
+  const body = h(
+    'section',
+    { className: 'mita-devtools-body', dataset: { dtBody: '' }, hidden: true },
+    h('details', { open: true }, h('summary', {}, '🧭 Data Router & Navigation'), rEl),
+    h('details', { open: true }, h('summary', {}, '📡 Signals Compartidos'), sEl),
+    h('details', {}, h('summary', {}, '💧 Hidratación & Estrategia de Render'), hEl),
+    h('details', {}, h('summary', {}, '🤖 Diagnósticos de Agentes IA'), aEl)
+  );
+
+  const shell = h(
+    'aside',
+    { className: 'mita-devtools-shell', dataset: { mitaDevtools: 'true' } },
+    h(
+      'header',
+      { className: 'mita-devtools-bar' },
+      h('strong', { className: 'mita-devtools-title' }, '🛠️ MitaDOM DevTools'),
+      pill,
+      h(
+        'menu',
+        { className: 'mita-devtools-actions' },
+        h('li', {}, toggleBtn),
+        h('li', {}, h('button', { type: 'button', dataset: { dtAction: 'refresh' } }, '🔄 Refrescar')),
+        h('li', {}, h('button', { type: 'button', dataset: { dtAction: 'revalidate' } }, '⚡ Revalidar')),
+        h('li', {}, h('button', { type: 'button', dataset: { dtAction: 'clear-diag' } }, '🧹 Limpiar Diagnósticos'))
+      )
+    ),
+    body
+  );
+  reemplazarHijos(host, shell);
 
   const actualizarVista = () => {
     const snap = crearSnapshotDevtools(fuentes);
-    const pill = host.querySelector('[data-dt-pill]');
-    if (pill) {
-      const ruta = snap.router?.url || 'sin-router';
-      const estadoNav = snap.router?.navegacion?.estado || 'idle';
-      pill.textContent = `${ruta} • ${estadoNav} • ${snap.signalsCompartidos.length} signals`;
-    }
-
-    const rEl = host.querySelector('[data-dt-router]');
-    if (rEl) rEl.innerHTML = escaparHtml(formatearJsonSeguro(snap.router || { aviso: 'Sin Data Router conectado' }));
-
-    const sEl = host.querySelector('[data-dt-signals]');
-    if (sEl) sEl.innerHTML = escaparHtml(formatearJsonSeguro(snap.signalsCompartidos));
-
-    const hEl = host.querySelector('[data-dt-hydration]');
-    if (hEl) hEl.innerHTML = escaparHtml(formatearJsonSeguro(snap.hidratacion || { modo: 'CSR' }));
-
-    const aEl = host.querySelector('[data-dt-agent]');
-    if (aEl) aEl.innerHTML = escaparHtml(formatearJsonSeguro(snap.diagnosticosAgente));
+    const ruta = snap.router?.url || 'sin-router';
+    const estadoNav = snap.router?.navegacion?.estado || 'idle';
+    actualizarTexto(pill, `${ruta} • ${estadoNav} • ${snap.signalsCompartidos.length} signals`);
+    actualizarTexto(rEl, formatearJsonSeguro(snap.router || { aviso: 'Sin Data Router conectado' }));
+    actualizarTexto(sEl, formatearJsonSeguro(snap.signalsCompartidos));
+    actualizarTexto(hEl, formatearJsonSeguro(snap.hidratacion || { modo: 'CSR' }));
+    actualizarTexto(aEl, formatearJsonSeguro(snap.diagnosticosAgente));
   };
 
   const conectar = (nuevasFuentes = {}) => {
@@ -152,9 +133,8 @@ function inicializarInterfazDevtools(host, fuentesIniciales = {}) {
     const accion = btn.getAttribute('data-dt-action');
     if (accion === 'toggle') {
       abierto = !abierto;
-      const body = host.querySelector('[data-dt-body]');
-      if (body) /** @type {HTMLElement} */ (body).hidden = !abierto;
-      btn.textContent = abierto ? 'Cerrar Panel' : 'Abrir Panel';
+      body.hidden = !abierto;
+      actualizarTexto(toggleBtn, abierto ? 'Cerrar Panel' : 'Abrir Panel');
       actualizarVista();
     } else if (accion === 'refresh') {
       actualizarVista();
@@ -187,8 +167,7 @@ function inicializarInterfazDevtools(host, fuentesIniciales = {}) {
 }
 
 /**
- * Web Component nativo `<mita-devtools>` en Light DOM semántico.
- * Se conecta opcionalmente a un `router` (`panel.conectar({ router, hidratacion })`).
+ * Web Component nativo `<mita-devtools>` en Light DOM semántico (0 `innerHTML`).
  */
 export class MitaDevtoolsPanel extends MitaElement {
   alCrear() {
@@ -216,7 +195,6 @@ export class MitaDevtoolsPanel extends MitaElement {
 
 /**
  * Monta e inicializa rápidamente el panel DevTools Light DOM conectado al router y reporte de hidratación.
- * Funciona de forma idéntica en navegadores reales (`<mita-devtools>`) y en entornos multi-realm / JSDOM.
  * @param {{ contenedor?: HTMLElement, router?: any, hidratacion?: any }} [opciones={}]
  */
 export function montarDevtoolsMita(opciones = {}) {

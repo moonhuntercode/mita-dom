@@ -1,6 +1,38 @@
-# 📜 Changelog Consolidado de MitaDOM (hasta v2.10.0)
+# 📜 Changelog Consolidado de MitaDOM (hasta v2.11.0)
 
-> Auto-consolidado el `2026-12-07` desde `changelogs/*.md` mediante `npm run docs:auto`.
+> Auto-consolidado el `2026-12-08` desde `changelogs/*.md` mediante `npm run docs:auto`.
+
+---
+
+<!-- Fuente: changelogs/2026-12-07-v2.11.0.md -->
+# Changelog `v2.11.0` — DOM Granular Cero `innerHTML`, Signals Push-Pull DAG Glitch-Free, Hidratación Determinista, Routing Avanzado y Data Fetching SWR
+
+**Fecha (Bolivia):** `2026-12-07` · **Rama Git Flow:** `feat/v2.11.0-granular-dom-dag-signals-hydrate-routing` (local, sin push)
+
+---
+
+## Resumen de Novedades (Antes vs Después)
+
+### 1. Motor Granular Cero `innerHTML` e Isomorfismo SSR (`mita-dom/dom`)
+- **Antes (`v2.10.0`):** No existía helper `h()`, `DocumentFragment` ni saneamiento `setHTML`; `renderCondicional` y `MitaDevtoolsPanel` dependían de `innerHTML`.
+- **Después (`v2.11.0`):** Nuevo módulo `src/core/domGranular.js` (`h`, `fragmento`, `reemplazarHijos`, `actualizarTexto`, `montarRaiz`, `establecerHtmlSeguro`, `conAmbitoDom`, `crearArbolVNode`, `renderizarVNodeAString`). `renderCondicional` ahora acepta `Node | DocumentFragment` (usando `replaceChildren`) y `devtoolsPanel.js` usa **0 `innerHTML`**.
+
+### 2. Motor Reactivo Push-Pull DAG Glitch-Free (`mita-dom/dag`)
+- **Antes (`v2.10.0`):** `SignalDerivado` recalculaba en cada cambio del padre sin batching transaccional ni detección de ciclos DFS.
+- **Después (`v2.11.0`):** Nuevo módulo `src/core/signalsDag.js` (`signal` / `crearSenalDag`, `computed` / `crearComputadoDag`, `effect` / `crearEfectoDag`, `batch` / `agruparActualizaciones`, `programarMicrotarea`) con Push-Pull lazy, orden topológico sin glitches en diamantes, DFS 3 colores (`MITA_DAG_CYCLE_ERROR`), poda dinámica de dependencias `if` y corte temprano `Object.is`.
+
+### 3. Hidratación Determinista e Islas (`mita-dom/hydrate`)
+- **Antes (`v2.10.0`):** Hidratación basada en strings sin cursor de adopción de nodos SSR ni aislamiento por mismatch.
+- **Después (`v2.11.0`):** Nuevo módulo `src/core/hydrationCursor.js` (`marcarIslaSSR`, `hidratarConCursor`, `hidratarIslaDiferida`) adoptando nodos SSR existentes sin recrearlos, con recuperación aislada ante mismatch y estrategias `client:load`, `client:idle` y `client:visible`.
+
+### 4. Routing Híbrido Avanzado (`src/core/router/ssrBridge.js`)
+- Agregados **middlewares encadenados (`middlewares: [...]`)**, **prefetch con caché TTL (`precargarRuta`)**, **scroll restoration**, preservación de `#hash` y `customElements.upgrade()` automático.
+
+### 5. Data Fetching Resiliente con Backoff y SWR (`src/core/httpClient.js`)
+- Agregados **reintentos con backoff exponencial** (`reintentos`, `backoffBaseMs`) ante red/`502`/`503`/`504` y **`crearConsultaSWR`** con **mutación optimista y rollback automático**.
+
+## Pruebas Automáticas
+- Nueva suite integral `test/v211-dom-granular-dag-hydration-routing-swr.test.js` cubriendo las 5 áreas + casos borde XSS, diamantes glitch-free, ciclos DFS, mismatch de hidratación, prefetch/middlewares y rollback SWR.
 
 ---
 

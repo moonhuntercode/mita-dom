@@ -1140,3 +1140,65 @@ export function crearAliasViteMita(
 export function generarJsConfigAlias(
   pathsExtra?: Record<string, string[]>
 ): { compilerOptions: Record<string, any>; include: string[] };
+
+// === v2.11.0: DOM Granular (0 innerHTML), Push-Pull DAG Signals, Hidratación Determinista y SWR ===
+export function h(tag: string, props?: Record<string, any>, ...children: any[]): any;
+export function fragmento(...children: any[]): any;
+export function reemplazarHijos(el: Element | null, ...children: any[]): void;
+export function actualizarTexto(el: Element | null, valor: any): void;
+export function montarRaiz(host: HTMLElement, tag?: string, props?: Record<string, any>): HTMLElement;
+export function establecerHtmlSeguro(el: Element | null, htmlString: string): void;
+export function crearAmbitoDom(): { registrar(fn: () => void): void; limpiar(): void };
+export function conAmbitoDom<T>(fn: () => T): { resultado: T; limpiar: () => void };
+export function crearArbolVNode<T>(fn: () => T): T;
+export function materializarVNode(vnode: any): Node;
+export function renderizarVNodeAString(node: any): string;
+export function esSignalReactivo(val: any): boolean;
+export function escaparHtmlSeguro(texto: any): string;
+export function registrarLimpiezaDom(unsub: (() => void) | null | undefined): void;
+
+export interface SignalDag<T> {
+  get(): T;
+  set(nuevoValor: T): boolean;
+  update(fn: (anterior: T) => T): boolean;
+  suscribir(cb: (valor: T) => void): () => void;
+}
+export interface ComputedDag<T> {
+  get(): T;
+  suscribir(cb: (valor: T) => void): () => void;
+}
+export function crearSenalDag<T>(valorInicial: T, opciones?: { nombre?: string }): SignalDag<T>;
+export const signal: typeof crearSenalDag;
+export function crearComputadoDag<T>(calcularFn: () => T, opciones?: { nombre?: string }): ComputedDag<T>;
+export const computed: typeof crearComputadoDag;
+export function crearEfectoDag(efectoFn: () => void | (() => void)): () => void;
+export const effect: typeof crearEfectoDag;
+export function agruparActualizaciones<T>(fn: () => T): T;
+export const batch: typeof agruparActualizaciones;
+export function programarMicrotarea(fn: () => void): void;
+
+export function marcarIslaSSR(nombreIsla: string, estrategia?: 'load' | 'idle' | 'visible', props?: Record<string, any>, ...contenido: any[]): any;
+export function hidratarConCursor(
+  contenedor: Element | null,
+  fabricaVNode: () => any,
+  opciones?: { alDetectarMismatch?: (detalle: string) => void }
+): { ok: boolean; adoptados: number; mismatches: string[]; fallbackCliente: boolean; limpiar: () => void };
+export function hidratarIslaDiferida(
+  elemento: Element | null,
+  cargadorFn: () => void | Promise<void>,
+  estrategia?: 'load' | 'idle' | 'visible'
+): () => void;
+
+export function crearConsultaSWR<T = any>(opciones: {
+  cliente: any;
+  ruta: string | (() => string);
+  nombre?: string;
+  valorInicial?: T | null;
+  staleMs?: number;
+  reintentos?: number;
+}): {
+  estado: Signal<{ datos: T | null; cargando: boolean; revalidando: boolean; error: string | null; esStale: boolean; actualizadoEn: number }>;
+  revalidar(opts?: { forzar?: boolean }): Promise<T | null>;
+  mutarOptimista(aplicarOptimistaFn: (anterior: T | null) => T, mutacionRemotaFn: () => Promise<T | void>): Promise<{ ok: boolean; datos?: T | null; revertido?: boolean; error?: string | null }>;
+  limpiar(): void;
+};

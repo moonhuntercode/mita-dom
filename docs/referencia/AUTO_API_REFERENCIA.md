@@ -1,10 +1,10 @@
-# 🤖 Referencia de API Auto-Generada — MitaDOM v2.10.0
+# 🤖 Referencia de API Auto-Generada — MitaDOM v2.11.0
 
-- **Versión:** `v2.10.0`
-- **Fecha de Auto-Generación:** `2026-12-07`
+- **Versión:** `v2.11.0`
+- **Fecha de Auto-Generación:** `2026-12-08`
 - **Comando:** `npm run docs:auto` (`scripts/auto-docs.js`)
 - **Referencia Modular Estilo `react.dev/reference`:** `docs/referencia/REF_OVERVIEW_MITADOM.md`
-- **Total de Símbolos Públicos Indexados:** `184`
+- **Total de Símbolos Públicos Indexados:** `211`
 
 > Este documento se regenera automáticamente leyendo los `export` y JSDoc reales de `src/` y está verificado al 100% por `test/docs-cobertura-api.test.js`.
 
@@ -15,11 +15,14 @@
 | `$` | `class` | `mita-dom` | Símbolo público exportado por el núcleo de MitaDOM. |
 | `activarResumabilidadPorDelegacion` | `function` | `mita-dom/ssr-pro` | Activa **Resumability por Delegación Global** (`0` hidratación al cargar). Escucha eventos delegados en `raiz` y recién  |
 | `actualizar$` | `function` | `mita-dom` | Símbolo público exportado por el núcleo de MitaDOM. |
+| `actualizarTexto` | `function` | `mita-dom/dom` | Actualiza solo el `textContent` si cambió el valor (0 XSS, 0 reflow redundante). |
+| `agruparActualizaciones` | `function` | `mita-dom/dag` | Agrupa múltiples escrituras de signals en una sola transacción atómica (0 glitches, 1 solo ciclo de efectos). |
 | `ALTERNATIVAS_ANTI_ADBLOCK` | `const` | `mita-dom/audit` | Símbolo público exportado por el núcleo de MitaDOM. |
 | `aplicarETagAResponse` | `function` | `mita-dom/ssr-pro` | Aplica `ETag` a un `Response` y devuelve **`304 Not Modified`** (0 bytes de body) si coincide `If-None-Match`. |
 | `auditarAntiAdBlocker` | `function` | `mita-dom/audit` | Audita un árbol DOM en ejecución (Navegador o JSDOM) para detectar clases bloqueables y elementos cuyo estilo computado  |
 | `auditarCodigoAntiAdBlocker` | `function` | `mita-dom/audit` | Escanea código fuente (HTML, JS o CSS) buscando clases CSS propensas a bloqueo por AdBlockers. |
 | `auditarHistorial$` | `function` | `mita-dom` | Símbolo público exportado por el núcleo de MitaDOM. |
+| `batch` | `const` | `mita-dom/dag` | Símbolo público exportado por el núcleo de MitaDOM. |
 | `calcularETag` | `function` | `mita-dom/ssr-pro` | Calcula un **ETag débil (`W/"..."`)** usando SHA-256 (Web Crypto API, compatible Node 24 y Edge). |
 | `calcularRecomendacionSemVer` | `function` | `mita-dom/devtools` | 📦 `SemVer Release Advisor`: Ayuda al mantenedor a decidir si puede dejar la versión actual o a qué número exacto debe s |
 | `cambiarEstrategiaRender` | `function` | `mita-dom/async` | 🔄 Alias explícito y ultra-legible para cambiar la estrategia de una ruta existente. |
@@ -29,6 +32,8 @@
 | `clasificarOrigenError` | `function` | `mita-dom/errors` | Clasifica el origen de un error para separar fallos propios de ruido de extensiones. |
 | `comprimirRespuestaHTTP` | `function` | `mita-dom/ssr-pro` | Comprime un `Response` HTTP con `CompressionStream` (`gzip` / `deflate`) según `Accept-Encoding`. Evita comprimir respue |
 | `computado` | `function` | `mita-dom/vue-dx` | Crea un valor reactivo derivado que auto-rastrea **múltiples** Signals (equivalente a `computed()` de Vue 3). |
+| `computed` | `const` | `mita-dom/dag` | Símbolo público exportado por el núcleo de MitaDOM. |
+| `conAmbitoDom` | `function` | `mita-dom/dom` | Ejecuta una función recolectando automáticamente sus suscripciones reactivas de `h()`. |
 | `conectarClicDelegado` | `function` | `mita-dom` | Registra un clic delegado sobre el componente que sobrevive a re-renders internos. |
 | `conectarEnvioFormulario` | `function` | `mita-dom` | Maneja el envío de un formulario con `preventDefault()`, extracción de `datos`, bloqueo anti doble-clic y error handling |
 | `conectarEventoDOM` | `function` | `mita-dom` | Escucha un evento DOM en un nodo, `window`, `document` o selector y devuelve función de limpieza. |
@@ -43,12 +48,16 @@
 | `crearAlmacenSesionCookie` | `function` | `mita-dom/router` | Almacén de sesiones en cookie firmada (`createCookieSessionStorage`). |
 | `crearAlmacenSesionMemoria` | `function` | `mita-dom/router` | Almacén de sesiones en memoria del servidor con ID en cookie (`createMemorySessionStorage`). |
 | `crearAmbitoConLimpiezaAutomatica` | `function` | `mita-dom/rust` | 🦀 Ownership & RAII Scope (`Drop` Trait de Rust para Web Components): Agrupa todas las suscripciones a Signals, efectos, |
+| `crearAmbitoDom` | `function` | `mita-dom/dom` | Crea un ámbito RAII para recolectar y limpiar todas las suscripciones creadas por `h()`. |
+| `crearArbolVNode` | `function` | `mita-dom/dom` | Ejecuta una fábrica `h()` forzando salida VNode isomórfica (usado por SSR y Cursor de Adopción). |
 | `crearCacheISR` | `function` | `mita-dom/ssr-pro` | Motor **ISR (Incremental Static Regeneration)** por ruta con caché LRU o adaptador externo (**Redis**). - Dentro de `ttl |
 | `crearCacheLRU` | `function` | `mita-dom/ssr-pro` | Caché **LRU (Least Recently Used)** en memoria con complejidad O(1). Compatible con la interfaz `{ get, set, delete, cle |
 | `crearClienteHttpMita` | `function` | `mita-dom/http` | Crea un cliente HTTP resiliente para consumir APIs REST / JSON. |
 | `crearClienteSSE` | `function` | `mita-dom/ssr-pro` | Cliente SSE reactivo conectado a un `Signal` de MitaDOM (ideal para notificaciones, dashboards y logs). |
 | `crearClienteWebSocket` | `function` | `mita-dom/ssr-pro` | Cliente **WebSocket bidireccional** con reconexión automática (backoff exponencial), cola de mensajes offline y estado r |
+| `crearComputadoDag` | `function` | `mita-dom/dag` | Crea un valor computado Push-Pull perezoso, Glitch-Free (orden topológico), con poda dinámica y corte temprano `Object.i |
 | `crearConsultaReactiva` | `function` | `mita-dom/http` | Crea una consulta reactiva con `AbortController` automático (cancela consultas anteriores ante race conditions). |
+| `crearConsultaSWR` | `function` | `mita-dom` | 🔄 Consulta SWR (Stale-While-Revalidate) + Mutación Optimista con Rollback Automático (v2.11.0). Muestra instantáneament |
 | `crearContextoRouter` | `function` | `mita-dom/router` | Crea un contenedor de contexto tipado y aislado por navegación/petición HTTP (`RouterContextProvider`). Evita usar `glob |
 | `crearControladorAuth` | `function` | `mita-dom` | 🔐 Controlador Reactivo de Autenticación con Render Condicional (Login / Registro / Logout). Permite montar en cualquier |
 | `crearControladorCrudCategorias` | `function` | `mita-dom` | 1. 📦 CRUD Completo Multi-Categoría con Filtración, Búsqueda y Auditoría Ideal para administrar Empleos, Productos, Curs |
@@ -59,6 +68,7 @@
 | `crearControlSpam` | `function` | `mita-dom` | Crea un guardián Anti-Spam con control de frecuencia (cooldown), detección de mensajes duplicados, límite de longitud y  |
 | `crearCookie` | `function` | `mita-dom/router` | Crea una cookie isomórfica (Web Standards) con firma opcional HMAC-SHA256 y rotación de secretos (`createCookie`). path? |
 | `crearEfecto` | `function` | `mita-dom/signals` | ⚡ Crea un efecto reactivo con auto-rastreo de dependencias. Cualquier Signal leído con `.get()` dentro de `fn` re-ejecut |
+| `crearEfectoDag` | `function` | `mita-dom/dag` | Crea un efecto reactivo Glitch-Free con poda dinámica de dependencias y limpieza RAII. |
 | `crearErrorDeRuta` | `function` | `mita-dom/router` | Crea una respuesta de error estructurada para Error Boundaries por ruta. |
 | `crearEstadoCalculado` | `function` | `mita-dom/signals` | 🧮 Crea un estado calculado (solo lectura) explícito a partir de uno o varios Signals (P1.3). |
 | `crearEstadoCompartido` | `function` | `mita-dom/signals` | 🤝 Crea o recupera un Estado Compartido con nombre explícito. Pensado para máxima claridad y legibilidad al compartir da |
@@ -86,7 +96,7 @@
 | `crearMemoAsincrono` | `function` | `mita-dom/async` | ⚡ Solid 2.0 Async Graph + Angular `resource()`: Crea un cómputo asíncrono reactivo que: - Rastrea automáticamente cualqu |
 | `crearMiddlewareErroresExpressMita` | `function` | `mita-dom/express` | Middleware central de errores Express 5 compatible con `MITA_ORM_*` y `errorHub`. |
 | `crearMiddlewareExpressSSR` | `function` | `mita-dom/streaming` | Adaptador ligero para conectar `crearManejadorPeticionSSR` directamente en Express 5 (`app.use(...)`). Soporta tanto res |
-| `crearNavegadorMita` | `function` | `mita-dom` | Crea un navegador híbrido SSR+SPA configurable y testeable. |
+| `crearNavegadorMita` | `function` | `mita-dom` | Crea un navegador híbrido SSR+SPA avanzado, configurable y testeable. |
 | `crearRecurso` | `function` | `mita-dom` | Crea un recurso reactivo a partir de una promesa o función asíncrona. Ideal para el "Granular Fetching". |
 | `crearRepositorioOrmMita` | `function` | `mita-dom/orm` | Crea un Repositorio ORM agnóstico (Sequelize, Prisma o Memoria) con validación, unicidad y paginación. |
 | `crearRespuestaSSE` | `function` | `mita-dom/ssr-pro` | Crea una respuesta HTTP **Server-Sent Events (SSE)** estándar (`text/event-stream`). Compatible con Node.js 24, Express  |
@@ -96,6 +106,7 @@
 | `crearRouterMemoria` | `function` | `mita-dom/router` | Atajo: Router en memoria (tests, Electron, widgets embebidos — `createMemoryRouter`). |
 | `crearRouterNavegador` | `function` | `mita-dom/router` | Atajo: Router de navegador (`History API` + `ViewTransitions` — `createBrowserRouter`). |
 | `crearSearchParams` | `function` | `mita-dom/router` | Crea un `URLSearchParams` desde string, objeto o iterable. |
+| `crearSenalDag` | `function` | `mita-dom/dag` | Crea un Signal DAG compatible con `.get()`, `.set()`, `.update()` y `.suscribir()` (integrable directo en `h()`). |
 | `crearSistemaModeracionAnuncios` | `function` | `mita-dom/ui` | 📢 Sistema Integral de Anuncios con: - Descargo de Responsabilidad Legal editable y visible. - Badge `"⚠️ No Verificado" |
 | `crearSnapshotDevtools` | `function` | `mita-dom/devtools-panel` | Crea un snapshot estructurado del estado actual de la aplicación para DevTools o consola (`mita.inspect()`). |
 | `crearStubRutas` | `function` | `mita-dom/router` | Helper de testing (`createRoutesStub`) para montar rutas aisladas con `loader`, `action` y `errorBoundary` en Vitest/Nod |
@@ -107,24 +118,32 @@
 | `detectarDesajusteHidratacion` | `function` | `mita-dom/ssr-pro` | Compara la estructura/firma del HTML entregado por servidor contra lo esperado por el cliente para detectar **Hydration  |
 | `diferirEnStream` | `function` | `mita-dom/streaming` | Declara un fragmento asíncrono diferido para Streaming SSR (`diferirEnStream`). Se pinta primero su `fallback` dentro de |
 | `Easings` | `const` | `mita-dom` | Símbolo público exportado por el núcleo de MitaDOM. |
+| `effect` | `const` | `mita-dom/dag` | Símbolo público exportado por el núcleo de MitaDOM. |
 | `ejecutarCicloDeRuta` | `function` | `mita-dom/router` | Ejecuta middlewares + action (si aplica) + loaders en paralelo para una URL dada. Reutilizado tanto por el Data Router d |
 | `ejecutarConsejeroMitaDoc` | `function` | `mita-dom/devtools` | 🩺 `Mita Doc Advisor`: Analiza la aplicación en vivo y aconseja al desarrollador qué está usando BIEN y qué debería corr |
 | `ejecutarSuiteVerificacionMita` | `function` | `mita-dom/rust` | 🧪 Suite Automática de Auto-Verificación de Mita-DOM (Ejecutable en Browser y en Node Tests). Verifica las garantías tip |
 | `eliminarEstadoCompartido` | `function` | `mita-dom/signals` | 🧹 Elimina un Estado Compartido del registro y limpia sus suscriptores. Útil en tests o al cerrar sesión administrativa. |
 | `emitirDiagnosticoAgente` | `function` | `mita-dom/async` | 🤖 Emite un diagnóstico estructurado legible tanto por desarrolladores como por Agentes IA. |
 | `enableAIDevMode` | `function` | `mita-dom` | Símbolo público exportado por el núcleo de MitaDOM. |
+| `escaparHtmlSeguro` | `function` | `mita-dom/dom` | Escapa texto para serialización HTML segura en SSR. |
 | `escaparJsonParaHtml` | `function` | `mita-dom/streaming` | Escapa JSON para incrustarlo en `<script>` sin vulnerabilidad XSS (`</script>`, `<!--`, U+2028/U+2029). |
 | `esErrorDeRuta` | `function` | `mita-dom/router` | Determina si un error atrapado es una respuesta de error HTTP de ruta (`isRouteErrorResponse`). |
 | `esFragmentoStream` | `function` | `mita-dom/streaming` | Determina si un objeto es un fragmento diferido creado con `diferirEnStream()`. |
 | `esperarDatos` | `function` | `mita-dom/streaming` | Primitiva `<Await>` / Suspense individual en Light DOM (`esperarDatos`). - Muestra `fallback` mientras la promesa está p |
+| `esSignalReactivo` | `function` | `mita-dom/dom` | Detecta si un valor cumple el contrato de Signal reactivo (`get` + `suscribir`). |
+| `establecerHtmlSeguro` | `function` | `mita-dom/dom` | Inserta HTML externo de forma segura usando la Sanitizer API nativa (`el.setHTML`) o `DOMParser` + allowlist estricta (n |
 | `estado$` | `const` | `mita-dom` | Símbolo público exportado por el núcleo de MitaDOM. |
 | `ESTRATEGIAS_RENDER_MITA` | `const` | `mita-dom/async` | 🌐 Catálogo claro de las 5 estrategias de renderizado soportadas por MitaDOM (combinando SPA, SSR, SSG, Hybrid Islands y |
 | `extraerDatosFormulario` | `function` | `mita-dom` | Convierte un `<form>` en un objeto plano leyendo todos sus controles vía `FormData`. |
 | `filtrarColeccion` | `function` | `mita-dom` | 🔍 Filtra una colección de objetos por término de búsqueda y categoría. Ideal para buscadores de documentación, salas de |
+| `fragmento` | `function` | `mita-dom/dom` | Construye un `DocumentFragment` (navegador) o fragmento VNode (SSR) para montaje por lote (1 reflow). |
 | `generarJsConfigAlias` | `function` | `mita-dom/vite` | Genera el objeto `compilerOptions.paths` para `jsconfig.json` o `tsconfig.json`, sincronizado con `crearAliasViteMita()` |
 | `generarLinksPrefetch` | `function` | `mita-dom/ssr-pro` | Genera etiquetas `<link rel="prefetch">` y `<link rel="modulepreload">` para rutas futuras. |
 | `generarRuta` | `function` | `mita-dom/router` | Genera una URL concreta rellenando `:param`, `:param?` y `*` splat (`generatePath`). |
+| `h` | `function` | `mita-dom/dom` | Crea un nodo DOM nativo (en navegador) o un VNode isomórfico (en Node SSR / modo adopción). Inmune a XSS: todo texto hij |
+| `hidratarConCursor` | `function` | `mita-dom/hydrate` | Hidrata un contenedor SSR adoptando los nodos DOM existentes mediante Cursor Determinista. Si detecta un mismatch estruc |
 | `hidratarConsultaUnaVez` | `function` | `mita-dom/streaming` | Patrón **"Queries Render Once"** (adoptar datos SSR sin doble `fetch` en hidratación). - Si el servidor ya serializó la  |
+| `hidratarIslaDiferida` | `function` | `mita-dom/hydrate` | Hidrata una isla de forma diferida según su estrategia (`load`, `idle`, `visible`). |
 | `hidratarSegunEstrategia` | `function` | `mita-dom/streaming` | Orquestador oficial de **Hidratación por Estrategia** (`CSR` \| `SSR` \| `SSG` \| `HYBRID` Islands). - **`CSR`**: monta la  |
 | `invalidarConsultaHidratada` | `function` | `mita-dom/streaming` | Invalida una consulta cacheada tras una mutación (ej. `signIn`, `signOut`, creación de pedido). |
 | `invalidarTodasLasConsultasHidratadas` | `function` | `mita-dom/streaming` | Invalida TODAS las consultas hidratadas (útil al iniciar o cerrar sesión para refrescar `<Header>` y rutas protegidas). |
@@ -137,12 +156,14 @@
 | `limpiarDiagnosticosAgente` | `function` | `mita-dom/async` | 🧹 Limpia el historial de diagnósticos (útil en tests y DevTools). |
 | `limpiarHistorialErroresMita` | `function` | `mita-dom/errors` | Limpia el historial de errores registrados (mantiene configuración y suscriptores). |
 | `listarEstadosCompartidos` | `function` | `mita-dom/signals` | 📋 Lista todos los estados compartidos activos para inspección en Panel Admin / DevTools. |
+| `marcarIslaSSR` | `function` | `mita-dom/hydrate` | Envuelve un VNode SSR en un marcador semántico de isla hidratable. |
 | `matchRuta` | `function` | `mita-dom/router` | Evalúa si un patrón de ruta coincide con un `pathname` concreto (`matchPath`). |
 | `matchRutas` | `function` | `mita-dom/router` | Empareja un árbol de rutas anidadas (`children`, `index`, `:params`, `*`) contra una ubicación (`matchRoutes`). |
+| `materializarVNode` | `function` | `mita-dom/dom` | Materializa un VNode isomórfico a nodos DOM reales en el navegador. |
 | `medirPresupuestoDeRenderizado` | `function` | `mita-dom/rust` | ⏱️ Guardián de Performance: mide cuánto tarda una función de renderizado o cálculo y alerta si supera el presupuesto de  |
 | `MITA_ERROR_EVENT` | `const` | `mita-dom/errors` | 🩺 Centro Único de Errores y Diagnóstico de MitaDOM (`v2.10.0` — Prioridad P0). Unifica en un solo contrato JSON los err |
 | `MitaAnim` | `class` | `mita-dom` | MitaAnim - Envoltura pragmática sobre la Web Animations API (WAAPI). Permite ejecutar transiciones sobre el Light/Shadow |
-| `MitaDevtoolsPanel` | `class` | `mita-dom/devtools-panel` | Web Component nativo `<mita-devtools>` en Light DOM semántico. Se conecta opcionalmente a un `router` (`panel.conectar({ |
+| `MitaDevtoolsPanel` | `class` | `mita-dom/devtools-panel` | Web Component nativo `<mita-devtools>` en Light DOM semántico (0 `innerHTML`). |
 | `MitaElement` | `class` | `mita-dom/element` | Clase base MitaElement para crear Web Components Nativos con ciclo de vida completo y legible. Orden garantizado del cic |
 | `MitaGuiaErrorElement` | `class` | `mita-dom/guia-error` | Símbolo público exportado por el núcleo de MitaDOM. |
 | `mitaHmrPlugin` | `function` | `mita-dom/vite` | /*'] }; } /** Plugin oficial de MitaDOM para Vite que activa HMR granular en plantillas `.html?raw`. |
@@ -151,7 +172,8 @@
 | `MitaRouter` | `class` | `mita-dom` | MitaRouter - Paginación Animada NATIVA. Consume `<template data-path="/ruta">` de su Light DOM y los renderiza con anima |
 | `MitaTween` | `class` | `mita-dom` | Símbolo público exportado por el núcleo de MitaDOM. |
 | `mitaVitePlugin` | `function` | `mita-dom/vite` | Plugin integral `mitaVitePlugin` (`mita-dom/vite`): 1) Inyecta alias automáticos (`crearAliasViteMita`) en `resolve.alia |
-| `montarDevtoolsMita` | `function` | `mita-dom/devtools-panel` | Monta e inicializa rápidamente el panel DevTools Light DOM conectado al router y reporte de hidratación. Funciona de for |
+| `montarDevtoolsMita` | `function` | `mita-dom/devtools-panel` | Monta e inicializa rápidamente el panel DevTools Light DOM conectado al router y reporte de hidratación. |
+| `montarRaiz` | `function` | `mita-dom/dom` | Monta un contenedor raíz semántico dentro de un Web Component sin `this.innerHTML`. |
 | `montarRouterEnContenedor` | `function` | `mita-dom/router` | Renderiza una cadena de rutas anidadas en Light DOM resolviendo `<mita-outlet></mita-outlet>` y atrapando errores por ru |
 | `mutarEstadoConHistorial` | `function` | `mita-dom/rust` | ✍️ Préstamo Mutable Controlado (`&mut T` en Rust): Actualiza el estado de forma atómica, congela el nuevo snapshot para  |
 | `navegarA` | `function` | `mita-dom` | Función helper para navegar programáticamente con Graceful Fallback (Navigation API -> History API -> SSR Signal) |
@@ -168,10 +190,13 @@
 | `PALETAS_COLORES_MITA` | `const` | `mita-dom/devtools` | Símbolo público exportado por el núcleo de MitaDOM. |
 | `parsearRuta` | `function` | `mita-dom/router` | Parsea una URL o ruta relativa en `{ pathname, search, hash }`. |
 | `pasarPropsAElemento` | `function` | `mita-dom/props` | 📦 Pasa un objeto de Props rico (objetos anidados, números, booleanos, funciones) a un Web Component en Light DOM y disp |
+| `programarMicrotarea` | `function` | `mita-dom/dag` | Programa una tarea coalescida en el microtask queue (`queueMicrotask`) evitando múltiples renders en el mismo tick. |
 | `proveer` | `function` | `mita-dom/vue-dx` | Provee un servicio o configuración por clave para cualquier componente descendiente (`provide()` de Vue 3). |
 | `redirigir` | `function` | `mita-dom/router` | Crea una respuesta de redirección HTTP estándar (`redirect`). |
+| `reemplazarHijos` | `function` | `mita-dom/dom` | Reemplaza todos los hijos de un nodo de forma atómica (`replaceChildren`, 1 solo reflow, 0 `innerHTML`). |
 | `REGEX_CLASES_BLOQUEABLES_ADBLOCK` | `const` | `mita-dom/audit` | Símbolo público exportado por el núcleo de MitaDOM. |
 | `registrarGuiaErrorMita` | `function` | `mita-dom/guia-error` | Registra `<mita-guia-error>` en `customElements` de forma segura e idempotente. |
+| `registrarLimpiezaDom` | `function` | `mita-dom/dom` | Registra una función de limpieza dentro del ámbito activo de `conAmbitoDom()`. |
 | `reiniciarControlDeErroresMita` | `function` | `mita-dom/errors` | Reinicia configuración, historial y suscriptores del hub (útil en suites de pruebas). |
 | `renderCondicional` | `const` | `mita-dom` | Motor de Renderizado Condicional Granular para MitaDOM. Evalúa un Signal y decide qué template insertar dentro del nodo  |
 | `renderizarAStringSSR` | `function` | `mita-dom/ssr-pro` | Renderiza un documento SSR completo a `string` HTML (`renderToString` equivalente). Útil para SSG, caché HTML, bots o re |
@@ -180,6 +205,7 @@
 | `renderizarStreamSSR` | `function` | `mita-dom/streaming` | Renderiza un documento HTML completo en **Streaming SSR real** (`ReadableStream<Uint8Array>`). - Chunk 1 inmediato: `<!d |
 | `renderizarVistaDiferida` | `function` | `mita-dom/props` | ⏳ Renderiza una Vista Diferida (Inspirado en `Deferrable Views / @defer` de `angular.dev/tutorials/deferrable-views`). P |
 | `renderizarVistaUniversal` | `function` | `mita-dom/ssr` | 🚀 Renderizador Universal de Vistas de MitaDOM. Soporta las 4 estrategias: - `'ssr'`: Server-Side Rendering dinámico por |
+| `renderizarVNodeAString` | `function` | `mita-dom/dom` | Serializa un VNode isomórfico (producido por `h()` / `fragmento()` en Node.js) a string HTML5 seguro. |
 | `reportarErrorMita` | `function` | `mita-dom/errors` | Registra y distribuye un error al Centro Único de Errores de MitaDOM. |
 | `resolverManifiestoVite` | `function` | `mita-dom/ssr-pro` | Resuelve recursivamente el `manifest.json` generado por Vite (`build.manifest: true`) devolviendo `<link rel="stylesheet |
 | `resolverRuta` | `function` | `mita-dom/router` | Resuelve una ruta destino (absoluta o relativa) respecto a una ruta origen. |
@@ -187,6 +213,7 @@
 | `rutaActual` | `const` | `mita-dom` | 🧭 Signal global que contiene el `pathname` actual de la aplicación (Modo Declarativo). |
 | `sanitizarTexto` | `function` | `mita-dom` | 🔒 Sanitiza strings antes de inyectarlos en el DOM Justificación: Previene que un usuario malicioso inyecte un <script>  |
 | `serializarEstadoResumible` | `function` | `mita-dom/ssr-pro` | Serializa el estado resumible (tipo Qwik) en un bloque `<script type="application/json">` para reanudar sin hidratar en  |
+| `signal` | `const` | `mita-dom/dag` | Símbolo público exportado por el núcleo de MitaDOM. |
 | `Signal` | `class` | `mita-dom/signals` | Motor Reactivo Granular Avanzado (Signals con CRUD, Auth y Telemetría) |
 | `SignalDerivado` | `class` | `mita-dom/signals` | 🧠 SignalDerivado (Estado Derivado o Calculado) Inspirado en Vue.js (computed) y SolidJS (createMemo). Actúa como un cac |
 | `simularComandoCliMita` | `function` | `mita-dom` | Genera en memoria los archivos para un componente, store, página universal o diagnóstico `doctor`. |
@@ -214,11 +241,14 @@
 | Grupo | Archivo Fuente | Símbolos Públicos Exportados |
 | --- | --- | --- |
 | 1. | `src/core/signals.js` | `Signal`, `SignalDerivado`, `crearEstadoGlobal`, `crearEstadoLocal`, `crearEfecto`, `sinRastrear`, `crearEstadoCompartido`, `obtenerEstadoCompartido`, `listarEstadosCompartidos`, `eliminarEstadoCompartido`, `crearEstadoCalculado` |
+| 1. | `src/core/signalsDag.js` | `agruparActualizaciones`, `batch`, `programarMicrotarea`, `crearSenalDag`, `signal`, `crearComputadoDag`, `computed`, `crearEfectoDag`, `effect` |
+| 1. | `src/core/domGranular.js` | `esSignalReactivo`, `escaparHtmlSeguro`, `crearAmbitoDom`, `conAmbitoDom`, `crearArbolVNode`, `registrarLimpiezaDom`, `h`, `materializarVNode`, `fragmento`, `reemplazarHijos`, `actualizarTexto`, `montarRaiz`, `establecerHtmlSeguro`, `renderizarVNodeAString` |
 | 1. | `src/core/vueDx.js` | `computado`, `observar`, `observarEfecto`, `definirProps`, `definirEmits`, `proveer`, `inyectar`, `vincularModelo` |
 | 1. | `src/core/render.js` | `renderCondicional`, `vincularTexto` |
 | 1. | `src/core/renderLista.js` | `renderizarLista` |
 | 1. | `src/core/resource.js` | `crearRecurso` |
 | 1. | `src/core/httpClient.js` | `crearClienteHttpMita`, `crearConsultaReactiva` |
+| 1. | `src/core/httpSwr.js` | `crearConsultaSWR` |
 | 2. | `src/core/mitaElement.js` | `MitaElement` |
 | 2. | `src/core/elementHelpers.js` | `extraerDatosFormulario`, `conectarEventoDOM`, `conectarClicDelegado`, `conectarEnvioFormulario`, `conectarTareaPeriodica` |
 | 2. | `src/core/errorHub.js` | `MITA_ERROR_EVENT`, `clasificarOrigenError`, `suscribirErroresMita`, `configurarControlDeErroresMita`, `reportarErrorMita`, `obtenerHistorialErroresMita`, `limpiarHistorialErroresMita`, `reiniciarControlDeErroresMita`, `obtenerAnaliticaMejoraMita` |
@@ -228,6 +258,7 @@
 | 3. | `src/core/asyncGraph.js` | `CATALOGO_DIAGNOSTICOS_AGENTE`, `emitirDiagnosticoAgente`, `obtenerDiagnosticosAgente`, `limpiarDiagnosticosAgente`, `crearMemoAsincrono`, `crearEstadoVinculado`, `crearEstadoOptimistaConRollback`, `crearFuncionServidor`, `crearFuncionServidorEnVivo`, `ESTRATEGIAS_RENDER_MITA`, `definirEstrategiaRenderRuta`, `cambiarEstrategiaRender`, `obtenerMapaEstrategiasRender` |
 | 3. | `src/core/dataRouter.js` | `parsearRuta`, `resolverRuta`, `crearSearchParams`, `generarRuta`, `matchRuta`, `matchRutas`, `redirigir`, `respuestaDatos`, `crearErrorDeRuta`, `esErrorDeRuta`, `crearContextoRouter`, `crearCookie`, `crearAlmacenSesionCookie`, `crearAlmacenSesionMemoria`, `ejecutarCicloDeRuta`, `crearRouterDatos`, `crearRouterMemoria`, `crearRouterNavegador`, `crearRouterHash`, `crearManejadorEstatico`, `montarRouterEnContenedor`, `crearStubRutas`, `validarSiguienteRutaSegura`, `crearGuardiaTresCapas` |
 | 3. | `src/core/router/ssrBridge.js` | `crearNavegadorMita` |
+| 3. | `src/core/hydrationCursor.js` | `marcarIslaSSR`, `hidratarConCursor`, `hidratarIslaDiferida` |
 | 3. | `src/core/ormBridge.js` | `crearAdaptadorSequelizeMita`, `crearAdaptadorPrismaMita`, `crearRepositorioOrmMita` |
 | 3. | `src/core/expressKit.js` | `crearRouterCrudExpressMita`, `crearMiddlewareErroresExpressMita`, `crearHandlerPaginaHibridaExpressMita` |
 | 3. | `src/core/streamingSsr.js` | `escaparJsonParaHtml`, `esperarDatos`, `crearLimiteSuspense`, `diferirEnStream`, `esFragmentoStream`, `renderizarStreamSSR`, `leerStreamComoTexto`, `crearHeadPorPeticion`, `crearManejadorPeticionSSR`, `crearMiddlewareExpressSSR`, `leerDatosHidratacion`, `hidratarConsultaUnaVez`, `invalidarConsultaHidratada`, `invalidarTodasLasConsultasHidratadas`, `hidratarSegunEstrategia` |
@@ -332,6 +363,140 @@ Crea un estado local. Ideal para uso efímero dentro de un solo componente web (
 🧮 Crea un estado calculado (solo lectura) explícito a partir de uno o varios Signals (P1.3).
 - `@param {{ nombre?: string, dependeDe: Signal<any> | Array<Signal<any>>, calcular: (...valores: any[]) => R }} configuracion`
 - `@returns {Signal<R>}`
+
+### 📦 Módulo `src/core/signalsDag.js`
+
+#### `function agruparActualizaciones(fn)`
+
+Agrupa múltiples escrituras de signals en una sola transacción atómica (0 glitches, 1 solo ciclo de efectos).
+- `@param {() => T} fn`
+- `@returns {T}`
+
+#### `const batch`
+
+Símbolo público exportado por el núcleo de MitaDOM.
+
+#### `function programarMicrotarea(fn)`
+
+Programa una tarea coalescida en el microtask queue (`queueMicrotask`) evitando múltiples renders en el mismo tick.
+- `@param {() => void} fn`
+
+#### `function crearSenalDag(valorInicial, opciones = {})`
+
+Crea un Signal DAG compatible con `.get()`, `.set()`, `.update()` y `.suscribir()` (integrable directo en `h()`).
+- `@param {T} valorInicial`
+- `@param {{ nombre?: string }} [opciones={}]`
+
+#### `const signal`
+
+Símbolo público exportado por el núcleo de MitaDOM.
+
+#### `function crearComputadoDag(calcularFn, opciones = {})`
+
+Crea un valor computado Push-Pull perezoso, Glitch-Free (orden topológico), con poda dinámica y corte temprano `Object.is`.
+- `@param {() => T} calcularFn`
+- `@param {{ nombre?: string }} [opciones={}]`
+
+#### `const computed`
+
+Símbolo público exportado por el núcleo de MitaDOM.
+
+#### `function crearEfectoDag(efectoFn)`
+
+Crea un efecto reactivo Glitch-Free con poda dinámica de dependencias y limpieza RAII.
+- `@param {() => void | (() => void)} efectoFn`
+- `@returns {() => void} Función `detener()``
+
+#### `const effect`
+
+Símbolo público exportado por el núcleo de MitaDOM.
+
+### 📦 Módulo `src/core/domGranular.js`
+
+#### `function esSignalReactivo(val)`
+
+Detecta si un valor cumple el contrato de Signal reactivo (`get` + `suscribir`).
+- `@param {any} val`
+- `@returns {boolean}`
+
+#### `function escaparHtmlSeguro(texto)`
+
+Escapa texto para serialización HTML segura en SSR.
+- `@param {any} texto`
+- `@returns {string}`
+
+#### `function crearAmbitoDom()`
+
+Crea un ámbito RAII para recolectar y limpiar todas las suscripciones creadas por `h()`.
+
+#### `function conAmbitoDom(fn)`
+
+Ejecuta una función recolectando automáticamente sus suscripciones reactivas de `h()`.
+- `@param {() => T} fn`
+- `@returns {{ resultado: T, limpiar: () => void }}`
+
+#### `function crearArbolVNode(fn)`
+
+Ejecuta una fábrica `h()` forzando salida VNode isomórfica (usado por SSR y Cursor de Adopción).
+- `@param {() => T} fn`
+- `@returns {T}`
+
+#### `function registrarLimpiezaDom(unsub)`
+
+Registra una función de limpieza dentro del ámbito activo de `conAmbitoDom()`.
+- `@param {(() => void) | null | undefined} unsub`
+
+#### `function h(tag, props = {}, ...children)`
+
+Crea un nodo DOM nativo (en navegador) o un VNode isomórfico (en Node SSR / modo adopción). Inmune a XSS: todo texto hijo se inserta como `TextNode` (o escapado en SSR).
+- `@param {string} tag`
+- `@param {Record<string, any>} [props={}]`
+- `@param {...any} children`
+- `@returns {any}`
+
+#### `function materializarVNode(vnode)`
+
+Materializa un VNode isomórfico a nodos DOM reales en el navegador.
+- `@param {any} vnode`
+- `@returns {Node}`
+
+#### `function fragmento(...children)`
+
+Construye un `DocumentFragment` (navegador) o fragmento VNode (SSR) para montaje por lote (1 reflow).
+- `@param {...any} children`
+- `@returns {any}`
+
+#### `function reemplazarHijos(el, ...children)`
+
+Reemplaza todos los hijos de un nodo de forma atómica (`replaceChildren`, 1 solo reflow, 0 `innerHTML`).
+- `@param {Element | null} el`
+- `@param {...any} children`
+
+#### `function actualizarTexto(el, valor)`
+
+Actualiza solo el `textContent` si cambió el valor (0 XSS, 0 reflow redundante).
+- `@param {Element | null} el`
+- `@param {any} valor`
+
+#### `function montarRaiz(host, tag = 'section', props = {})`
+
+Monta un contenedor raíz semántico dentro de un Web Component sin `this.innerHTML`.
+- `@param {HTMLElement} host`
+- `@param {string} [tag='section']`
+- `@param {Record<string, any>} [props={}]`
+- `@returns {HTMLElement}`
+
+#### `function establecerHtmlSeguro(el, htmlString)`
+
+Inserta HTML externo de forma segura usando la Sanitizer API nativa (`el.setHTML`) o `DOMParser` + allowlist estricta (nunca `innerHTML` directo).
+- `@param {Element | null} el`
+- `@param {string} htmlString`
+
+#### `function renderizarVNodeAString(node)`
+
+Serializa un VNode isomórfico (producido por `h()` / `fragmento()` en Node.js) a string HTML5 seguro.
+- `@param {any} node`
+- `@returns {string}`
 
 ### 📦 Módulo `src/core/vueDx.js`
 
@@ -462,6 +627,26 @@ Crea una consulta reactiva con `AbortController` automático (cancela consultas 
 - `@param {T | null} [opciones.valorInicial=null]`
 - `@param {boolean} [opciones.cargarAlInicio=false]`
 - `@param {(raw: any) => T} [opciones.transformar]`
+
+### 📦 Módulo `src/core/httpSwr.js`
+
+#### `function crearConsultaSWR({
+  cliente,
+  ruta,
+  nombre = 'consulta-swr',
+  valorInicial = null,
+  staleMs = 15000,
+  reintentos = 1
+})`
+
+🔄 Consulta SWR (Stale-While-Revalidate) + Mutación Optimista con Rollback Automático (v2.11.0). Muestra instantáneamente el último valor cacheado mientras revalida en segundo plano.
+- `@param {Object} opciones`
+- `@param {{ get: (ruta: string, ops?: Record<string, any>) => Promise<any> }} opciones.cliente`
+- `@param {string | (() => string)} opciones.ruta`
+- `@param {string} [opciones.nombre='consulta-swr']`
+- `@param {T | null} [opciones.valorInicial=null]`
+- `@param {number} [opciones.staleMs=15000]`
+- `@param {number} [opciones.reintentos=1]`
 
 ## 🧬 2. Componentes Nativos, Ciclo de Vida, Control de Errores (errorHub) y Props/@defer
 
@@ -873,15 +1058,43 @@ Construye una **Defensa en 3 Capas** sincronizada sobre el mismo `userId` de ses
 
 #### `function crearNavegadorMita(opciones = {})`
 
-Crea un navegador híbrido SSR+SPA configurable y testeable.
+Crea un navegador híbrido SSR+SPA avanzado, configurable y testeable.
 - `@param {Object} [opciones={}]`
 - `@param {string} [opciones.endpointPagina='/api/v1/page']`
 - `@param {string} [opciones.selectorMain='main']`
+- `@param {number} [opciones.prefetchTtlMs=30000]`
+- `@param {Array<(ctx: { destino: string, actual: string }) => boolean | { permitir?: boolean, redirigirA?: string } | Promise<any>>} [opciones.middlewares]`
 - `@param {(destino: string) => string} [opciones.resolverUrlEndpoint]`
 - `@param {(destino: string) => boolean | { permitir?: boolean, redirigirA?: string } | Promise<boolean | { permitir?: boolean, redirigirA?: string }>} [opciones.guardiaAntesDeNavegar]`
-- `@param {(pagina: { url: string, title?: string, mainHtml?: string, initialState?: any }) => void} [opciones.alNavegar]`
+- `@param {(pagina: { url: string, title?: string, mainHtml?: string, initialState?: any, desdePrefetch?: boolean }) => void} [opciones.alNavegar]`
 - `@param {(destino: string, error: Error) => void} [opciones.alFallarNavegacion]`
 - `@param {typeof fetch} [opciones.fetchImpl]`
+
+### 📦 Módulo `src/core/hydrationCursor.js`
+
+#### `function marcarIslaSSR(nombreIsla, estrategia = 'load', props = {}, ...contenido)`
+
+Envuelve un VNode SSR en un marcador semántico de isla hidratable.
+- `@param {string} nombreIsla`
+- `@param {'load' | 'idle' | 'visible'} [estrategia='load']`
+- `@param {Record<string, any>} [props={}]`
+- `@param {...any} contenido`
+
+#### `function hidratarConCursor(contenedor, fabricaVNode, opciones = {})`
+
+Hidrata un contenedor SSR adoptando los nodos DOM existentes mediante Cursor Determinista. Si detecta un mismatch estructural, aplica fallback seguro solo en ese contenedor.
+- `@param {Element | null} contenedor Nodo DOM con HTML ya renderizado por SSR`
+- `@param {() => any} fabricaVNode Función que construye el árbol usando `h()``
+- `@param {{ alDetectarMismatch?: (detalle: string) => void }} [opciones={}]`
+- `@returns {{ ok: boolean, adoptados: number, mismatches: string[], fallbackCliente: boolean, limpiar: () => void }}`
+
+#### `function hidratarIslaDiferida(elemento, cargadorFn, estrategia = 'load')`
+
+Hidrata una isla de forma diferida según su estrategia (`load`, `idle`, `visible`).
+- `@param {Element | null} elemento`
+- `@param {() => void | Promise<void>} cargadorFn`
+- `@param {'load' | 'idle' | 'visible'} [estrategia='load']`
+- `@returns {() => void} Función para cancelar antes de que dispare`
 
 ### 📦 Módulo `src/core/ormBridge.js`
 
@@ -1488,11 +1701,11 @@ Crea un snapshot estructurado del estado actual de la aplicación para DevTools 
 
 #### `class MitaDevtoolsPanel`
 
-Web Component nativo `<mita-devtools>` en Light DOM semántico. Se conecta opcionalmente a un `router` (`panel.conectar({ router, hidratacion })`).
+Web Component nativo `<mita-devtools>` en Light DOM semántico (0 `innerHTML`).
 
 #### `function montarDevtoolsMita(opciones = {})`
 
-Monta e inicializa rápidamente el panel DevTools Light DOM conectado al router y reporte de hidratación. Funciona de forma idéntica en navegadores reales (`<mita-devtools>`) y en entornos multi-realm / JSDOM.
+Monta e inicializa rápidamente el panel DevTools Light DOM conectado al router y reporte de hidratación.
 - `@param {{ contenedor?: HTMLElement, router?: any, hidratacion?: any }} [opciones={}]`
 
 ### 📦 Módulo `src/core/telemetry.js`

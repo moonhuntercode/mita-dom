@@ -1,6 +1,6 @@
 {
   "name": "mita-dom",
-  "version": "2.10.0",
+  "version": "2.11.0",
   "homepage": "https://github.com/moonhuntercode/mita-dom#readme",
   "repository": {
     "type": "git",
@@ -37,6 +37,18 @@
     "./signals": {
       "types": "./types/index.d.ts",
       "default": "./src/core/signals.js"
+    },
+    "./dom": {
+      "types": "./types/index.d.ts",
+      "default": "./src/core/domGranular.js"
+    },
+    "./dag": {
+      "types": "./types/index.d.ts",
+      "default": "./src/core/signalsDag.js"
+    },
+    "./hydrate": {
+      "types": "./types/index.d.ts",
+      "default": "./src/core/hydrationCursor.js"
     },
     "./errors": {
       "types": "./types/index.d.ts",

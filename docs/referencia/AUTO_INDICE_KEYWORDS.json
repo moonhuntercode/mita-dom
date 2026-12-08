@@ -1,7 +1,7 @@
 {
-  "version": "2.10.0",
-  "fecha": "2026-12-07",
-  "totalSimbolos": 184,
+  "version": "2.11.0",
+  "fecha": "2026-12-08",
+  "totalSimbolos": 211,
   "simbolos": [
     {
       "nombre": "$",
@@ -20,6 +20,18 @@
       "tipo": "function",
       "subpath": "mita-dom",
       "resumen": "Símbolo público exportado por el núcleo de MitaDOM."
+    },
+    {
+      "nombre": "actualizarTexto",
+      "tipo": "function",
+      "subpath": "mita-dom/dom",
+      "resumen": "Actualiza solo el `textContent` si cambió el valor (0 XSS, 0 reflow redundante)."
+    },
+    {
+      "nombre": "agruparActualizaciones",
+      "tipo": "function",
+      "subpath": "mita-dom/dag",
+      "resumen": "Agrupa múltiples escrituras de signals en una sola transacción atómica (0 glitches, 1 solo ciclo de efectos)."
     },
     {
       "nombre": "ALTERNATIVAS_ANTI_ADBLOCK",
@@ -49,6 +61,12 @@
       "nombre": "auditarHistorial$",
       "tipo": "function",
       "subpath": "mita-dom",
+      "resumen": "Símbolo público exportado por el núcleo de MitaDOM."
+    },
+    {
+      "nombre": "batch",
+      "tipo": "const",
+      "subpath": "mita-dom/dag",
       "resumen": "Símbolo público exportado por el núcleo de MitaDOM."
     },
     {
@@ -104,6 +122,18 @@
       "tipo": "function",
       "subpath": "mita-dom/vue-dx",
       "resumen": "Crea un valor reactivo derivado que auto-rastrea **múltiples** Signals (equivalente a `computed()` de Vue 3)."
+    },
+    {
+      "nombre": "computed",
+      "tipo": "const",
+      "subpath": "mita-dom/dag",
+      "resumen": "Símbolo público exportado por el núcleo de MitaDOM."
+    },
+    {
+      "nombre": "conAmbitoDom",
+      "tipo": "function",
+      "subpath": "mita-dom/dom",
+      "resumen": "Ejecuta una función recolectando automáticamente sus suscripciones reactivas de `h()`."
     },
     {
       "nombre": "conectarClicDelegado",
@@ -190,6 +220,18 @@
       "resumen": "🦀 Ownership & RAII Scope (`Drop` Trait de Rust para Web Components): Agrupa todas las suscripciones a Signals, efectos,"
     },
     {
+      "nombre": "crearAmbitoDom",
+      "tipo": "function",
+      "subpath": "mita-dom/dom",
+      "resumen": "Crea un ámbito RAII para recolectar y limpiar todas las suscripciones creadas por `h()`."
+    },
+    {
+      "nombre": "crearArbolVNode",
+      "tipo": "function",
+      "subpath": "mita-dom/dom",
+      "resumen": "Ejecuta una fábrica `h()` forzando salida VNode isomórfica (usado por SSR y Cursor de Adopción)."
+    },
+    {
       "nombre": "crearCacheISR",
       "tipo": "function",
       "subpath": "mita-dom/ssr-pro",
@@ -220,10 +262,22 @@
       "resumen": "Cliente **WebSocket bidireccional** con reconexión automática (backoff exponencial), cola de mensajes offline y estado r"
     },
     {
+      "nombre": "crearComputadoDag",
+      "tipo": "function",
+      "subpath": "mita-dom/dag",
+      "resumen": "Crea un valor computado Push-Pull perezoso, Glitch-Free (orden topológico), con poda dinámica y corte temprano `Object.i"
+    },
+    {
       "nombre": "crearConsultaReactiva",
       "tipo": "function",
       "subpath": "mita-dom/http",
       "resumen": "Crea una consulta reactiva con `AbortController` automático (cancela consultas anteriores ante race conditions)."
+    },
+    {
+      "nombre": "crearConsultaSWR",
+      "tipo": "function",
+      "subpath": "mita-dom",
+      "resumen": "🔄 Consulta SWR (Stale-While-Revalidate) + Mutación Optimista con Rollback Automático (v2.11.0). Muestra instantáneament"
     },
     {
       "nombre": "crearContextoRouter",
@@ -284,6 +338,12 @@
       "tipo": "function",
       "subpath": "mita-dom/signals",
       "resumen": "⚡ Crea un efecto reactivo con auto-rastreo de dependencias. Cualquier Signal leído con `.get()` dentro de `fn` re-ejecut"
+    },
+    {
+      "nombre": "crearEfectoDag",
+      "tipo": "function",
+      "subpath": "mita-dom/dag",
+      "resumen": "Crea un efecto reactivo Glitch-Free con poda dinámica de dependencias y limpieza RAII."
     },
     {
       "nombre": "crearErrorDeRuta",
@@ -451,7 +511,7 @@
       "nombre": "crearNavegadorMita",
       "tipo": "function",
       "subpath": "mita-dom",
-      "resumen": "Crea un navegador híbrido SSR+SPA configurable y testeable."
+      "resumen": "Crea un navegador híbrido SSR+SPA avanzado, configurable y testeable."
     },
     {
       "nombre": "crearRecurso",
@@ -506,6 +566,12 @@
       "tipo": "function",
       "subpath": "mita-dom/router",
       "resumen": "Crea un `URLSearchParams` desde string, objeto o iterable."
+    },
+    {
+      "nombre": "crearSenalDag",
+      "tipo": "function",
+      "subpath": "mita-dom/dag",
+      "resumen": "Crea un Signal DAG compatible con `.get()`, `.set()`, `.update()` y `.suscribir()` (integrable directo en `h()`)."
     },
     {
       "nombre": "crearSistemaModeracionAnuncios",
@@ -574,6 +640,12 @@
       "resumen": "Símbolo público exportado por el núcleo de MitaDOM."
     },
     {
+      "nombre": "effect",
+      "tipo": "const",
+      "subpath": "mita-dom/dag",
+      "resumen": "Símbolo público exportado por el núcleo de MitaDOM."
+    },
+    {
       "nombre": "ejecutarCicloDeRuta",
       "tipo": "function",
       "subpath": "mita-dom/router",
@@ -610,6 +682,12 @@
       "resumen": "Símbolo público exportado por el núcleo de MitaDOM."
     },
     {
+      "nombre": "escaparHtmlSeguro",
+      "tipo": "function",
+      "subpath": "mita-dom/dom",
+      "resumen": "Escapa texto para serialización HTML segura en SSR."
+    },
+    {
       "nombre": "escaparJsonParaHtml",
       "tipo": "function",
       "subpath": "mita-dom/streaming",
@@ -632,6 +710,18 @@
       "tipo": "function",
       "subpath": "mita-dom/streaming",
       "resumen": "Primitiva `<Await>` / Suspense individual en Light DOM (`esperarDatos`). - Muestra `fallback` mientras la promesa está p"
+    },
+    {
+      "nombre": "esSignalReactivo",
+      "tipo": "function",
+      "subpath": "mita-dom/dom",
+      "resumen": "Detecta si un valor cumple el contrato de Signal reactivo (`get` + `suscribir`)."
+    },
+    {
+      "nombre": "establecerHtmlSeguro",
+      "tipo": "function",
+      "subpath": "mita-dom/dom",
+      "resumen": "Inserta HTML externo de forma segura usando la Sanitizer API nativa (`el.setHTML`) o `DOMParser` + allowlist estricta (n"
     },
     {
       "nombre": "estado$",
@@ -658,6 +748,12 @@
       "resumen": "🔍 Filtra una colección de objetos por término de búsqueda y categoría. Ideal para buscadores de documentación, salas de"
     },
     {
+      "nombre": "fragmento",
+      "tipo": "function",
+      "subpath": "mita-dom/dom",
+      "resumen": "Construye un `DocumentFragment` (navegador) o fragmento VNode (SSR) para montaje por lote (1 reflow)."
+    },
+    {
       "nombre": "generarJsConfigAlias",
       "tipo": "function",
       "subpath": "mita-dom/vite",
@@ -676,10 +772,28 @@
       "resumen": "Genera una URL concreta rellenando `:param`, `:param?` y `*` splat (`generatePath`)."
     },
     {
+      "nombre": "h",
+      "tipo": "function",
+      "subpath": "mita-dom/dom",
+      "resumen": "Crea un nodo DOM nativo (en navegador) o un VNode isomórfico (en Node SSR / modo adopción). Inmune a XSS: todo texto hij"
+    },
+    {
+      "nombre": "hidratarConCursor",
+      "tipo": "function",
+      "subpath": "mita-dom/hydrate",
+      "resumen": "Hidrata un contenedor SSR adoptando los nodos DOM existentes mediante Cursor Determinista. Si detecta un mismatch estruc"
+    },
+    {
       "nombre": "hidratarConsultaUnaVez",
       "tipo": "function",
       "subpath": "mita-dom/streaming",
       "resumen": "Patrón **\"Queries Render Once\"** (adoptar datos SSR sin doble `fetch` en hidratación). - Si el servidor ya serializó la "
+    },
+    {
+      "nombre": "hidratarIslaDiferida",
+      "tipo": "function",
+      "subpath": "mita-dom/hydrate",
+      "resumen": "Hidrata una isla de forma diferida según su estrategia (`load`, `idle`, `visible`)."
     },
     {
       "nombre": "hidratarSegunEstrategia",
@@ -754,6 +868,12 @@
       "resumen": "📋 Lista todos los estados compartidos activos para inspección en Panel Admin / DevTools."
     },
     {
+      "nombre": "marcarIslaSSR",
+      "tipo": "function",
+      "subpath": "mita-dom/hydrate",
+      "resumen": "Envuelve un VNode SSR en un marcador semántico de isla hidratable."
+    },
+    {
       "nombre": "matchRuta",
       "tipo": "function",
       "subpath": "mita-dom/router",
@@ -764,6 +884,12 @@
       "tipo": "function",
       "subpath": "mita-dom/router",
       "resumen": "Empareja un árbol de rutas anidadas (`children`, `index`, `:params`, `*`) contra una ubicación (`matchRoutes`)."
+    },
+    {
+      "nombre": "materializarVNode",
+      "tipo": "function",
+      "subpath": "mita-dom/dom",
+      "resumen": "Materializa un VNode isomórfico a nodos DOM reales en el navegador."
     },
     {
       "nombre": "medirPresupuestoDeRenderizado",
@@ -787,7 +913,7 @@
       "nombre": "MitaDevtoolsPanel",
       "tipo": "class",
       "subpath": "mita-dom/devtools-panel",
-      "resumen": "Web Component nativo `<mita-devtools>` en Light DOM semántico. Se conecta opcionalmente a un `router` (`panel.conectar({"
+      "resumen": "Web Component nativo `<mita-devtools>` en Light DOM semántico (0 `innerHTML`)."
     },
     {
       "nombre": "MitaElement",
@@ -841,7 +967,13 @@
       "nombre": "montarDevtoolsMita",
       "tipo": "function",
       "subpath": "mita-dom/devtools-panel",
-      "resumen": "Monta e inicializa rápidamente el panel DevTools Light DOM conectado al router y reporte de hidratación. Funciona de for"
+      "resumen": "Monta e inicializa rápidamente el panel DevTools Light DOM conectado al router y reporte de hidratación."
+    },
+    {
+      "nombre": "montarRaiz",
+      "tipo": "function",
+      "subpath": "mita-dom/dom",
+      "resumen": "Monta un contenedor raíz semántico dentro de un Web Component sin `this.innerHTML`."
     },
     {
       "nombre": "montarRouterEnContenedor",
@@ -940,6 +1072,12 @@
       "resumen": "📦 Pasa un objeto de Props rico (objetos anidados, números, booleanos, funciones) a un Web Component en Light DOM y disp"
     },
     {
+      "nombre": "programarMicrotarea",
+      "tipo": "function",
+      "subpath": "mita-dom/dag",
+      "resumen": "Programa una tarea coalescida en el microtask queue (`queueMicrotask`) evitando múltiples renders en el mismo tick."
+    },
+    {
       "nombre": "proveer",
       "tipo": "function",
       "subpath": "mita-dom/vue-dx",
@@ -952,6 +1090,12 @@
       "resumen": "Crea una respuesta de redirección HTTP estándar (`redirect`)."
     },
     {
+      "nombre": "reemplazarHijos",
+      "tipo": "function",
+      "subpath": "mita-dom/dom",
+      "resumen": "Reemplaza todos los hijos de un nodo de forma atómica (`replaceChildren`, 1 solo reflow, 0 `innerHTML`)."
+    },
+    {
       "nombre": "REGEX_CLASES_BLOQUEABLES_ADBLOCK",
       "tipo": "const",
       "subpath": "mita-dom/audit",
@@ -962,6 +1106,12 @@
       "tipo": "function",
       "subpath": "mita-dom/guia-error",
       "resumen": "Registra `<mita-guia-error>` en `customElements` de forma segura e idempotente."
+    },
+    {
+      "nombre": "registrarLimpiezaDom",
+      "tipo": "function",
+      "subpath": "mita-dom/dom",
+      "resumen": "Registra una función de limpieza dentro del ámbito activo de `conAmbitoDom()`."
     },
     {
       "nombre": "reiniciarControlDeErroresMita",
@@ -1012,6 +1162,12 @@
       "resumen": "🚀 Renderizador Universal de Vistas de MitaDOM. Soporta las 4 estrategias: - `'ssr'`: Server-Side Rendering dinámico por"
     },
     {
+      "nombre": "renderizarVNodeAString",
+      "tipo": "function",
+      "subpath": "mita-dom/dom",
+      "resumen": "Serializa un VNode isomórfico (producido por `h()` / `fragmento()` en Node.js) a string HTML5 seguro."
+    },
+    {
       "nombre": "reportarErrorMita",
       "tipo": "function",
       "subpath": "mita-dom/errors",
@@ -1052,6 +1208,12 @@
       "tipo": "function",
       "subpath": "mita-dom/ssr-pro",
       "resumen": "Serializa el estado resumible (tipo Qwik) en un bloque `<script type=\"application/json\">` para reanudar sin hidratar en "
+    },
+    {
+      "nombre": "signal",
+      "tipo": "const",
+      "subpath": "mita-dom/dag",
+      "resumen": "Símbolo público exportado por el núcleo de MitaDOM."
     },
     {
       "nombre": "Signal",

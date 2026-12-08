@@ -34,14 +34,23 @@ npm run test:vitest
 
 ---
 
-## 3. Commit, Tag y Push a GitHub
+## 3. Git Flow Local + Merge a `main`, Tag y Push a GitHub (`v2.11.0`)
 
 ```powershell
 Set-Location "E:\investigations\webs\mita-dom"
+
+# 1. Revisar commits en la rama feature (antes de fusionar o hacer push)
+git branch -a
 git status
-git add .
-git commit -m "feat(release): v2.10.0 — Prioridad P0 errorHub, filtro extensiones y trazabilidad"
-git tag v2.10.0
+git log -n 5 --oneline
+
+# 2. Cuando decidas liberar v2.11.0 a producción: fusionar en main con --no-ff (Git Flow)
+git checkout main
+git merge --no-ff feat/v2.11.0-granular-dom-dag-signals-hydrate-routing -m "feat(release): v2.11.0 — DOM Granular 0 innerHTML, Signals Push-Pull DAG, Hidratación Determinista, Routing Prefetch y SWR"
+
+# 3. Verificación final en main + etiqueta SemVer + push
+npm run release:check
+git tag v2.11.0
 git push origin main --tags
 ```
 
@@ -50,7 +59,7 @@ git push origin main --tags
 ## 4. Crear el Release Oficial en GitHub (`gh` CLI)
 
 ```powershell
-gh release create v2.10.0 -F changelogs/2026-12-07-v2.10.0.md -t "v2.10.0 — Centro Único de Errores (P0), Filtro Extensiones y Guía 15 min"
+gh release create v2.11.0 -F changelogs/2026-12-07-v2.11.0.md -t "v2.11.0 — DOM Granular (0 innerHTML), Push-Pull DAG Signals, Hidratación Determinista, Routing Prefetch y SWR"
 ```
 
 ✅ Esto crea la etiqueta verde **Latest** en `https://github.com/moonhuntercode/mita-dom/releases`.
@@ -80,21 +89,21 @@ npm view mita-dom version
 
 ## 6. Sincronizar el Portal Visual de Docs (`example-mita-spa-01-js`) y Proyectos Consumidores
 
-Una vez que `npm view mita-dom version` muestre `2.10.0`:
+Una vez que `npm view mita-dom version` muestre `2.11.0`:
 
 ```powershell
 # A) Actualizar portal de documentación (docs-mita-dom.vercel.app)
 Set-Location "E:\investigations\webs\example-mita-spa-01-js"
-npm install mita-dom@2.10.0
+npm install mita-dom@2.11.0
 npm run qa
 git add .
-git commit -m "docs: sincronizar mita-dom v2.10.0 (Guía 15 min, Plan P0-P3 y errorHub)"
+git commit -m "docs: sincronizar mita-dom v2.11.0 (DOM Granular, DAG Signals, Hidratación, Routing Prefetch y SWR)"
 git push origin main
 
-# B) Actualizar busca-en-potosi (cuando quieras adoptar v2.10.0 en producción)
+# B) Actualizar busca-en-potosi (para reemplazar el puente local domGranular.js por mita-dom/dom)
 Set-Location "E:\repositorios\busca-en-potosi"
-npm install mita-dom@2.10.0
-npm run qa
+npm install mita-dom@2.11.0
+.\run_safe.ps1 -CheckOnly
 ```
 
 > 🛡️ **`npm run test:vercel` en `example-mita-spa-01-js`** garantiza que todo símbolo importado en la UI de docs existe realmente en el tarball publicado en NPM antes de subir a Vercel.
