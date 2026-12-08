@@ -1,16 +1,20 @@
-# MitaDOM v2.10.0 🚀
+# MitaDOM v2.11.0 🚀
 
-MitaDOM es una librería hiper-ligera, sin dependencias de runtime, para crear **Web Components Nativos** usando JavaScript puro (Vanilla JS) con reactividad granular por Signals, ciclo de vida completo en español (`MitaElement`), **Centro Único de Errores (`mita-dom/errors` con filtro nativo de extensiones Chrome/Kaspersky y trazabilidad `Signal → MitaElement.alError`)**, **Data Router Maduro** (`mita-dom/router`), **Streaming SSR real + Suspense/`<Await>`** (`mita-dom/streaming`), Async Graph estilo Solid 2.0, `linkedSignal`, `sinRastrear`, Rust Memory Guard, 11 Subpath Exports y Agent Repair Guide (`skills/`).
+MitaDOM es una librería hiper-ligera, sin dependencias de runtime, para crear **Web Components Nativos** usando JavaScript puro (Vanilla JS) con **DOM Granular Cero `innerHTML` e Isomorfismo SSR (`mita-dom/dom`)**, **Motor Reactivo Push-Pull DAG Glitch-Free (`mita-dom/dag`)**, **Hidratación Determinista por Cursor e Islas (`mita-dom/hydrate`)**, **Routing Híbrido con Middlewares y Prefetch TTL (`mita-dom/router`)**, **Data Fetching Resiliente SWR + Backoff (`mita-dom/http`)**, ciclo de vida completo en español (`MitaElement`), **Centro Único de Errores (`mita-dom/errors`)**, Streaming SSR real + Suspense/`<Await>`, Rust Memory Guard y Agent Repair Guide (`skills/`).
 
-- 🗺️ **Índice Maestro Ordenado de Toda la Documentación:** [docs/INDEX_MAESTRO_DOCUMENTACION.md](./docs/INDEX_MAESTRO_DOCUMENTACION.md)
+- 🗺️ **Índice Maestro Ordenado de Toda la Documentación (`v2.11.0`):** [docs/INDEX_MAESTRO_DOCUMENTACION.md](./docs/INDEX_MAESTRO_DOCUMENTACION.md)
+- 🧱 **Guía Completa `v2.11.0` (Cero `innerHTML`, DAG Signals, Hidratación Determinista, Routing Prefetch y SWR + Glosario):** [docs/aprende/DOM_GRANULAR_SIGNALS_DAG_HIDRATACION_ROUTING_Y_FETCHING_V2_11.md](./docs/aprende/DOM_GRANULAR_SIGNALS_DAG_HIDRATACION_ROUTING_Y_FETCHING_V2_11.md)
+- 🎓 **Tutorial Práctico `v2.11.0` (Mejoras de Hoy Paso a Paso + Cómo se Reparó Cada Fallo QA):** [docs/aprende/TUTORIAL_PRACTICO_V2_11_HOY_DOM_DAG_HIDRATACION_SWR.md](./docs/aprende/TUTORIAL_PRACTICO_V2_11_HOY_DOM_DAG_HIDRATACION_SWR.md)
+- 🧭 **Plan Maestro Estratégico y Seguimiento `✅ Hecho vs 🔜 Pendiente` (`v2.11 → v3.0`):** [docs/referencia/PLAN_MAESTRO_ESTRATEGICO_V2_11_A_V3_2026-12-08.md](./docs/referencia/PLAN_MAESTRO_ESTRATEGICO_V2_11_A_V3_2026-12-08.md)
+- 📝 **Changelog v2.11.0 (Antes vs Después):** [changelogs/2026-12-07-v2.11.0.md](./changelogs/2026-12-07-v2.11.0.md)
 - ⏱️ **Empieza en 15 Minutos (De Cero a App Reactiva + Control de Errores):** [docs/aprende/GUIA_EN_15_MINUTOS_MITA_DOM_2026-12-07.md](./docs/aprende/GUIA_EN_15_MINUTOS_MITA_DOM_2026-12-07.md)
 - 🔑 **Guía Breve de Cada Keyword (Resumen en 1 Frase):** [docs/aprende/GUIA_BREVE_KEYWORDS_MITA_DOM_2026-12-07.md](./docs/aprende/GUIA_BREVE_KEYWORDS_MITA_DOM_2026-12-07.md)
 - 🧪 **Ejemplos y Casos de Uso por Keyword (Ruta Separada):** [docs/aprende/EJEMPLOS_Y_CASOS_DE_USO_POR_KEYWORD_2026-12-07.md](./docs/aprende/EJEMPLOS_Y_CASOS_DE_USO_POR_KEYWORD_2026-12-07.md)
 - 🚂 **Guía Completa Fullstack (Node.js + Express 5 + ORM Sequelize/Prisma + Vite):** [docs/referencia/GUIA_COMPLETA_NODE_EXPRESS_ORM_Y_VITE_2026-12-07.md](./docs/referencia/GUIA_COMPLETA_NODE_EXPRESS_ORM_Y_VITE_2026-12-07.md)
 - 🔍 **Auditoría Integral `v2.10.0` (Qué Faltaba, Mejoras y Fallas):** [docs/referencia/AUDITORIA_INTEGRAL_MITA_DOM_V2_10_2026-12-07.md](./docs/referencia/AUDITORIA_INTEGRAL_MITA_DOM_V2_10_2026-12-07.md)
 - 📘 **Guía Canónica de las 8 Primitivas Oficiales + Glosario Técnico:** [docs/aprende/GUIA_CANONICA_8_PRIMITIVAS_Y_GLOSARIO_2026-12-07.md](./docs/aprende/GUIA_CANONICA_8_PRIMITIVAS_Y_GLOSARIO_2026-12-07.md)
-- 🗺️ **Plan de Acción Priorizado (`P0–P3`) + KPIs (`v2.10 → v3.0`):** [docs/referencia/PLAN_ACCION_PRIORIDADES_V2_10_A_V3_2026-12-07.md](./docs/referencia/PLAN_ACCION_PRIORIDADES_V2_10_A_V3_2026-12-07.md)
-- 🚀 **Guía Paso a Paso para Publicar Nueva Versión en NPM y GitHub Releases:** [docs/referencia/GUIA_PUBLICAR_NUEVA_VERSION_NPM_Y_GITHUB_2026-12-07.md](./docs/referencia/GUIA_PUBLICAR_NUEVA_VERSION_NPM_Y_GITHUB_2026-12-07.md)
+- 🗺️ **Plan de Acción Priorizado (`P0–P5`) + KPIs (`v2.10 → v3.0`):** [docs/referencia/PLAN_ACCION_PRIORIDADES_V2_10_A_V3_2026-12-07.md](./docs/referencia/PLAN_ACCION_PRIORIDADES_V2_10_A_V3_2026-12-07.md)
+- 🚀 **Guía Paso a Paso para Publicar Nueva Versión en NPM y GitHub Releases (`v2.11.0`):** [docs/referencia/GUIA_PUBLICAR_NUEVA_VERSION_NPM_Y_GITHUB_2026-12-07.md](./docs/referencia/GUIA_PUBLICAR_NUEVA_VERSION_NPM_Y_GITHUB_2026-12-07.md)
 - 📝 **Changelog v2.10.0 (2026-12-07 — Prioridad P0 `errorHub`, filtro extensiones y trazabilidad):** [changelogs/2026-12-07-v2.10.0.md](./changelogs/2026-12-07-v2.10.0.md)
 - 📚 **Documentación Oficial y 17 Laboratorios Interactivos:** [docs-mita-dom.vercel.app](https://docs-mita-dom.vercel.app/)
 - 📖 **Referencia API Oficial (Estilo `react.dev/reference`):** [docs/referencia/REF_OVERVIEW_MITADOM.md](./docs/referencia/REF_OVERVIEW_MITADOM.md)
