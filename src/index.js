@@ -25,13 +25,46 @@ export {
   suscribirErroresMita,
   reportarErrorMita,
   obtenerHistorialErroresMita,
+  obtenerAnaliticaMejoraMita,
   limpiarHistorialErroresMita,
   reiniciarControlDeErroresMita
 } from './core/errorHub.js';
 export { renderCondicional, vincularTexto } from './core/render.js';
 export { renderizarLista } from './core/renderLista.js';
 export { extraerDatosFormulario } from './core/elementHelpers.js';
-export { crearClienteHttpMita, crearConsultaReactiva } from './core/httpClient.js';
+export { crearClienteHttpMita, crearConsultaReactiva, crearConsultaSWR } from './core/httpClient.js';
+export {
+  h,
+  fragmento,
+  reemplazarHijos,
+  actualizarTexto,
+  montarRaiz,
+  establecerHtmlSeguro,
+  crearAmbitoDom,
+  conAmbitoDom,
+  crearArbolVNode,
+  materializarVNode,
+  renderizarVNodeAString,
+  esSignalReactivo,
+  escaparHtmlSeguro,
+  registrarLimpiezaDom
+} from './core/domGranular.js';
+export {
+  crearSenalDag,
+  signal,
+  crearComputadoDag,
+  computed,
+  crearEfectoDag,
+  effect,
+  agruparActualizaciones,
+  batch,
+  programarMicrotarea
+} from './core/signalsDag.js';
+export {
+  marcarIslaSSR,
+  hidratarConCursor,
+  hidratarIslaDiferida
+} from './core/hydrationCursor.js';
 export { crearNavegadorMita } from './core/router/ssrBridge.js';
 export {
   ALTERNATIVAS_ANTI_ADBLOCK,
@@ -197,8 +230,18 @@ export {
 import { telemetry, enableAIDevMode } from './core/telemetry.js';
 export { telemetry, enableAIDevMode };
 
-// 3. Plugins y DX
-export { mitaHmrPlugin, crearAliasViteMita, generarJsConfigAlias } from './plugins/vite.js';
+// 3. Backend Fullstack (ORM, Express 5), Plugins Vite y DX
+export {
+  crearRepositorioOrmMita,
+  crearAdaptadorSequelizeMita,
+  crearAdaptadorPrismaMita
+} from './core/ormBridge.js';
+export {
+  crearRouterCrudExpressMita,
+  crearMiddlewareErroresExpressMita,
+  crearHandlerPaginaHibridaExpressMita
+} from './core/expressKit.js';
+export { mitaHmrPlugin, mitaVitePlugin, crearAliasViteMita, generarJsConfigAlias } from './plugins/vite.js';
 
 // 4. Utilidades de DX y Telemetría
 import { checkMitaDomVersion } from './core/versionCheck.js';

@@ -9,6 +9,7 @@ import {
   configurarControlDeErroresMita,
   reportarErrorMita,
   obtenerHistorialErroresMita,
+  obtenerAnaliticaMejoraMita,
   reiniciarControlDeErroresMita
 } from '../src/index.js';
 import { telemetry } from '../src/core/telemetry.js';
@@ -177,4 +178,24 @@ test('P0.2: telemetry.init() opera sin ReferenceError cuando no existe requestAn
     globalThis.requestAnimationFrame = prevRaf;
     reiniciarControlDeErroresMita();
   }
+});
+
+
+test('Analítica de Mejora Continua: obtenerAnaliticaMejoraMita agrega topErrores, porComponente, tasaRuidoFiltradoPct y recomendaciones', () => {
+  reiniciarControlDeErroresMita();
+  configurarControlDeErroresMita({ ignorarRuidoDeExtensiones: true, mostrarEnConsola: false });
+
+  reportarErrorMita({ mensaje: 'Could not establish connection. Receiving end does not exist.', archivo: 'content-script-start.js' });
+  reportarErrorMita({ codigo: 'MITA_SIGNAL_ERROR', componente: 'potosi-admin-devops', fase: 'escucharEstado', mensaje: "Cannot read properties of undefined (reading 'engine')" });
+  reportarErrorMita({ codigo: 'MITA_HTTP_HTML_INESPERADO', componente: 'httpClient', fase: 'GET', mensaje: 'HTML inesperado' });
+
+  const analitica = obtenerAnaliticaMejoraMita();
+  assert.equal(analitica.totalEventosProcesados, 3);
+  assert.equal(analitica.ruidoExtensionesFiltrado, 1);
+  assert.equal(analitica.erroresPropiosCapturados, 2);
+  assert.equal(analitica.tasaRuidoFiltradoPct, 33);
+  assert.equal(analitica.porCodigo.MITA_SIGNAL_ERROR, 1);
+  assert.equal(analitica.porComponente['potosi-admin-devops'], 1);
+  assert.ok(analitica.recomendacionesParaMitaDom.length >= 2);
+  reiniciarControlDeErroresMita();
 });

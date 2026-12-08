@@ -105,6 +105,18 @@ export function reportarErrorMita(entrada?: {
   stack?: string;
 }): DiagnosticoErrorMita;
 export function obtenerHistorialErroresMita(): Array<DiagnosticoErrorMita>;
+export function obtenerAnaliticaMejoraMita(): {
+  generadoEn: string;
+  totalEventosProcesados: number;
+  erroresPropiosCapturados: number;
+  ruidoExtensionesFiltrado: number;
+  tasaRuidoFiltradoPct: number;
+  porCodigo: Record<string, number>;
+  porComponente: Record<string, number>;
+  porFase: Record<string, number>;
+  topErrores: Array<{ codigo: string; total: number }>;
+  recomendacionesParaMitaDom: Array<string>;
+};
 export function limpiarHistorialErroresMita(): void;
 export function reiniciarControlDeErroresMita(): void;
 
@@ -176,6 +188,49 @@ export function renderizarLista<T, I>(configuracion: {
 
 export class MitaGuiaErrorElement extends HTMLElement {}
 export function registrarGuiaErrorMita(): void;
+
+export function crearAdaptadorSequelizeMita(ModeloSequelize: any): Record<string, any>;
+export function crearAdaptadorPrismaMita(modeloPrisma: any): Record<string, any>;
+export function crearRepositorioOrmMita(opciones: {
+  nombre: string;
+  camposPermitidos?: string[];
+  camposUnicos?: string[];
+  validar?: (datos: Record<string, any>, modo: 'crear' | 'actualizar') => boolean | string | string[];
+  adaptador?: any;
+  datosIniciales?: Array<Record<string, any>>;
+}): {
+  nombre: string;
+  motor: string;
+  listar: (opts?: { filtro?: Record<string, any>; pagina?: number; limite?: number }) => Promise<{ items: any[]; total: number; pagina: number; limite: number; totalPaginas: number }>;
+  buscarPorId: (id: string | number) => Promise<any | null>;
+  crear: (datos: Record<string, any>) => Promise<any>;
+  actualizar: (id: string | number, cambios: Record<string, any>) => Promise<any>;
+  eliminar: (id: string | number) => Promise<{ eliminado: boolean; id: string | number }>;
+};
+
+export function crearRouterCrudExpressMita(configuracion: {
+  router: any;
+  repositorio: ReturnType<typeof crearRepositorioOrmMita>;
+  rutaBase?: string;
+  verificarPermiso?: (req: any, accion: 'listar' | 'ver' | 'crear' | 'actualizar' | 'eliminar') => boolean | Promise<boolean>;
+  alMutarse?: (evento: { accion: string; registro: any; req: any }) => void | Promise<void>;
+}): any;
+export function crearMiddlewareErroresExpressMita(opciones?: {
+  esProduccion?: boolean;
+  alError?: (err: Error, req: any, status: number) => void;
+}): (err: any, req: any, res: any, next: any) => void;
+export function crearHandlerPaginaHibridaExpressMita(configuracion: {
+  resolverVista: (url: string, req: any) => Promise<{ status?: number; title: string; mainHtml: string; initialState?: any }>;
+}): (req: any, res: any, next: any) => void;
+
+export function mitaVitePlugin(opciones?: {
+  raiz?: string;
+  aliasExtra?: Record<string, string>;
+  inyectarAlias?: boolean;
+  hmrHtml?: boolean;
+  auditarAdBlock?: boolean;
+  modoEstrictoAdBlock?: boolean;
+}): Record<string, any>;
 
 export interface RenderCondicionalConfig<T> {
   estado: Signal<T>;
@@ -1085,3 +1140,65 @@ export function crearAliasViteMita(
 export function generarJsConfigAlias(
   pathsExtra?: Record<string, string[]>
 ): { compilerOptions: Record<string, any>; include: string[] };
+
+// === v2.11.0: DOM Granular (0 innerHTML), Push-Pull DAG Signals, Hidratación Determinista y SWR ===
+export function h(tag: string, props?: Record<string, any>, ...children: any[]): any;
+export function fragmento(...children: any[]): any;
+export function reemplazarHijos(el: Element | null, ...children: any[]): void;
+export function actualizarTexto(el: Element | null, valor: any): void;
+export function montarRaiz(host: HTMLElement, tag?: string, props?: Record<string, any>): HTMLElement;
+export function establecerHtmlSeguro(el: Element | null, htmlString: string): void;
+export function crearAmbitoDom(): { registrar(fn: () => void): void; limpiar(): void };
+export function conAmbitoDom<T>(fn: () => T): { resultado: T; limpiar: () => void };
+export function crearArbolVNode<T>(fn: () => T): T;
+export function materializarVNode(vnode: any): Node;
+export function renderizarVNodeAString(node: any): string;
+export function esSignalReactivo(val: any): boolean;
+export function escaparHtmlSeguro(texto: any): string;
+export function registrarLimpiezaDom(unsub: (() => void) | null | undefined): void;
+
+export interface SignalDag<T> {
+  get(): T;
+  set(nuevoValor: T): boolean;
+  update(fn: (anterior: T) => T): boolean;
+  suscribir(cb: (valor: T) => void): () => void;
+}
+export interface ComputedDag<T> {
+  get(): T;
+  suscribir(cb: (valor: T) => void): () => void;
+}
+export function crearSenalDag<T>(valorInicial: T, opciones?: { nombre?: string }): SignalDag<T>;
+export const signal: typeof crearSenalDag;
+export function crearComputadoDag<T>(calcularFn: () => T, opciones?: { nombre?: string }): ComputedDag<T>;
+export const computed: typeof crearComputadoDag;
+export function crearEfectoDag(efectoFn: () => void | (() => void)): () => void;
+export const effect: typeof crearEfectoDag;
+export function agruparActualizaciones<T>(fn: () => T): T;
+export const batch: typeof agruparActualizaciones;
+export function programarMicrotarea(fn: () => void): void;
+
+export function marcarIslaSSR(nombreIsla: string, estrategia?: 'load' | 'idle' | 'visible', props?: Record<string, any>, ...contenido: any[]): any;
+export function hidratarConCursor(
+  contenedor: Element | null,
+  fabricaVNode: () => any,
+  opciones?: { alDetectarMismatch?: (detalle: string) => void }
+): { ok: boolean; adoptados: number; mismatches: string[]; fallbackCliente: boolean; limpiar: () => void };
+export function hidratarIslaDiferida(
+  elemento: Element | null,
+  cargadorFn: () => void | Promise<void>,
+  estrategia?: 'load' | 'idle' | 'visible'
+): () => void;
+
+export function crearConsultaSWR<T = any>(opciones: {
+  cliente: any;
+  ruta: string | (() => string);
+  nombre?: string;
+  valorInicial?: T | null;
+  staleMs?: number;
+  reintentos?: number;
+}): {
+  estado: Signal<{ datos: T | null; cargando: boolean; revalidando: boolean; error: string | null; esStale: boolean; actualizadoEn: number }>;
+  revalidar(opts?: { forzar?: boolean }): Promise<T | null>;
+  mutarOptimista(aplicarOptimistaFn: (anterior: T | null) => T, mutacionRemotaFn: () => Promise<T | void>): Promise<{ ok: boolean; datos?: T | null; revertido?: boolean; error?: string | null }>;
+  limpiar(): void;
+};

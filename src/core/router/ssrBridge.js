@@ -2,50 +2,97 @@
 import { reportarErrorMita } from '../errorHub.js';
 
 /**
- * 🌉 Puente Oficial SSR Híbrido (Express / Node ↔ SPA Light DOM) — Prioridad P2.1.
+ * 🌉 Puente Oficial SSR Híbrido Avanzado (Express / Node ↔ SPA Light DOM) — v2.11.0.
  *
- * Consume un endpoint JSON de páginas (ej. `/api/v1/page?url=/admin/contenido`)
- * aplicando guardias antes de navegar y actualizando `history.pushState` ANTES de
- * inyectar `<main>`, para que los Web Components montados lean siempre la URL actual.
+ * - Middlewares encadenados (`middlewares: [mw1, mw2]`) + `guardiaAntesDeNavegar` (bloqueo/redirección).
+ * - Prefetch inteligente con caché TTL (`precargarRuta(url)`) para transiciones instantáneas al hover/viewport.
+ * - Restauración de scroll por ruta, preservación de `#hash` y `customElements.upgrade()` en islas montadas.
+ * - Actualiza `history.pushState` ANTES de montar `<main>`, garantizando lectura consistente de la URL.
  */
 
 /**
- * Crea un navegador híbrido SSR+SPA configurable y testeable.
+ * Crea un navegador híbrido SSR+SPA avanzado, configurable y testeable.
  * @param {Object} [opciones={}]
  * @param {string} [opciones.endpointPagina='/api/v1/page']
  * @param {string} [opciones.selectorMain='main']
+ * @param {number} [opciones.prefetchTtlMs=30000]
+ * @param {Array<(ctx: { destino: string, actual: string }) => boolean | { permitir?: boolean, redirigirA?: string } | Promise<any>>} [opciones.middlewares]
  * @param {(destino: string) => string} [opciones.resolverUrlEndpoint]
  * @param {(destino: string) => boolean | { permitir?: boolean, redirigirA?: string } | Promise<boolean | { permitir?: boolean, redirigirA?: string }>} [opciones.guardiaAntesDeNavegar]
- * @param {(pagina: { url: string, title?: string, mainHtml?: string, initialState?: any }) => void} [opciones.alNavegar]
+ * @param {(pagina: { url: string, title?: string, mainHtml?: string, initialState?: any, desdePrefetch?: boolean }) => void} [opciones.alNavegar]
  * @param {(destino: string, error: Error) => void} [opciones.alFallarNavegacion]
  * @param {typeof fetch} [opciones.fetchImpl]
  */
 export function crearNavegadorMita(opciones = {}) {
   const endpointPagina = opciones.endpointPagina || '/api/v1/page';
   const selectorMain = opciones.selectorMain || 'main';
+  const prefetchTtlMs = typeof opciones.prefetchTtlMs === 'number' ? opciones.prefetchTtlMs : 30000;
+  const middlewares = Array.isArray(opciones.middlewares) ? opciones.middlewares : [];
   const fetchFn = opciones.fetchImpl || (typeof fetch === 'function' ? fetch.bind(globalThis) : null);
 
+  /** @type {Map<string, { expiraEn: number, data: any, status: number }>} */
+  const cachePrefetch = new Map();
+  /** @type {Map<string, number>} */
+  const scrollPorRuta = new Map();
+  let rutaActualLocal = typeof window !== 'undefined' ? `${window.location.pathname}${window.location.search}` : '/';
+
+  const normalizarDestino = (raw) => {
+    const str = String(raw || '/').trim() || '/';
+    return str.startsWith('/') ? str : `/${str}`;
+  };
+
+  const construirUrlApi = (rutaSinHash) => (
+    typeof opciones.resolverUrlEndpoint === 'function'
+      ? opciones.resolverUrlEndpoint(rutaSinHash)
+      : `${endpointPagina}?url=${encodeURIComponent(rutaSinHash)}`
+  );
+
   /**
-   * Navega a una ruta interna consumiendo el endpoint SSR híbrido.
+   * Precarga una ruta SSR en segundo plano y la almacena en caché TTL para navegación instantánea.
    * @param {string} destinoRaw
-   * @param {{ reemplazarHistorial?: boolean }} [opts={}]
-   * @returns {Promise<{ ok: boolean, url: string, bloqueado?: boolean, redirigidoA?: string, status?: number }>}
+   * @returns {Promise<boolean>}
+   */
+  async function precargarRuta(destinoRaw) {
+    if (!fetchFn) return false;
+    const destino = normalizarDestino(destinoRaw).split('#')[0] || '/';
+    const existente = cachePrefetch.get(destino);
+    if (existente && existente.expiraEn > Date.now()) return true;
+    try {
+      const res = await fetchFn(construirUrlApi(destino), { headers: { Accept: 'application/json' } });
+      if (!res.ok) return false;
+      const data = await res.json();
+      cachePrefetch.set(destino, { expiraEn: Date.now() + prefetchTtlMs, data, status: res.status });
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  /**
+   * Navega a una ruta interna aplicando middlewares, guardias, prefetch caché y scroll restoration.
+   * @param {string} destinoRaw
+   * @param {{ reemplazarHistorial?: boolean, restaurarScroll?: boolean, omitirCache?: boolean }} [opts={}]
+   * @returns {Promise<{ ok: boolean, url: string, bloqueado?: boolean, redirigidoA?: string, status?: number, desdePrefetch?: boolean }>}
    */
   async function navegarA(destinoRaw, opts = {}) {
-    const destino = String(destinoRaw || '/').startsWith('/') ? String(destinoRaw || '/') : `/${destinoRaw}`;
+    const destinoCompleto = normalizarDestino(destinoRaw);
+    const [rutaSinHash, hashFrag = ''] = destinoCompleto.split('#');
+    const destino = rutaSinHash || '/';
 
+    // 1. Middlewares encadenados + guardiaAntesDeNavegar
+    const cadena = [...middlewares];
     if (typeof opciones.guardiaAntesDeNavegar === 'function') {
-      const veredicto = await opciones.guardiaAntesDeNavegar(destino);
-      if (veredicto === false) {
-        return { ok: false, url: destino, bloqueado: true };
-      }
+      cadena.push(({ destino: d }) => opciones.guardiaAntesDeNavegar(d));
+    }
+
+    for (const mw of cadena) {
+      const veredicto = await mw({ destino, actual: rutaActualLocal });
+      if (veredicto === false) return { ok: false, url: destino, bloqueado: true };
       if (veredicto && typeof veredicto === 'object') {
         if (veredicto.redirigirA && veredicto.redirigirA !== destino) {
           return navegarA(veredicto.redirigirA, { reemplazarHistorial: true });
         }
-        if (veredicto.permitir === false) {
-          return { ok: false, url: destino, bloqueado: true };
-        }
+        if (veredicto.permitir === false) return { ok: false, url: destino, bloqueado: true };
       }
     }
 
@@ -53,23 +100,34 @@ export function crearNavegadorMita(opciones = {}) {
       throw new Error('[MitaDOM] crearNavegadorMita requiere fetch disponible.');
     }
 
-    const urlApi = typeof opciones.resolverUrlEndpoint === 'function'
-      ? opciones.resolverUrlEndpoint(destino)
-      : `${endpointPagina}?url=${encodeURIComponent(destino)}`;
+    if (typeof window !== 'undefined' && typeof window.scrollY === 'number') {
+      scrollPorRuta.set(rutaActualLocal, window.scrollY);
+    }
 
     try {
-      const res = await fetchFn(urlApi, { headers: { Accept: 'application/json' } });
-      if (!res.ok) {
-        throw Object.assign(new Error(`Error HTTP ${res.status} al cargar ${destino}`), { status: res.status });
+      let data;
+      let status = 200;
+      let desdePrefetch = false;
+      const hit = !opts.omitirCache ? cachePrefetch.get(destino) : null;
+      if (hit && hit.expiraEn > Date.now()) {
+        data = hit.data;
+        status = hit.status;
+        desdePrefetch = true;
+      } else {
+        const res = await fetchFn(construirUrlApi(destino), { headers: { Accept: 'application/json' } });
+        status = res.status;
+        if (!res.ok) {
+          throw Object.assign(new Error(`Error HTTP ${res.status} al cargar ${destino}`), { status: res.status });
+        }
+        data = await res.json();
       }
-      const data = await res.json();
 
-      // Orden crítico: actualizar la URL en history ANTES de montar el nuevo <main>
+      // Orden crítico: actualizar URL en history ANTES de montar el nuevo <main>
       if (typeof window !== 'undefined' && window.history) {
         if (opts.reemplazarHistorial && typeof window.history.replaceState === 'function') {
-          window.history.replaceState({ url: destino }, '', destino);
+          window.history.replaceState({ url: destinoCompleto }, '', destinoCompleto);
         } else if (typeof window.history.pushState === 'function') {
-          window.history.pushState({ url: destino }, '', destino);
+          window.history.pushState({ url: destinoCompleto }, '', destinoCompleto);
         }
       }
 
@@ -78,15 +136,31 @@ export function crearNavegadorMita(opciones = {}) {
         if (typeof data.mainHtml === 'string') {
           const actualMain = document.querySelector(selectorMain);
           if (actualMain) {
-            actualMain.outerHTML = data.mainHtml;
+            const tpl = document.createElement('template');
+            tpl.innerHTML = data.mainHtml.trim();
+            const nuevoMain = tpl.content.firstElementChild;
+            if (nuevoMain) {
+              actualMain.replaceWith(nuevoMain);
+              if (typeof customElements !== 'undefined' && typeof customElements.upgrade === 'function') {
+                customElements.upgrade(nuevoMain);
+              }
+            }
           }
+        }
+        if (hashFrag) {
+          document.getElementById(hashFrag)?.scrollIntoView?.();
+        } else if (opts.restaurarScroll && scrollPorRuta.has(destino) && typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+          window.scrollTo(0, scrollPorRuta.get(destino) || 0);
+        } else if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+          window.scrollTo(0, 0);
         }
       }
 
+      rutaActualLocal = destino;
       if (typeof opciones.alNavegar === 'function') {
-        opciones.alNavegar({ url: destino, title: data.title, mainHtml: data.mainHtml, initialState: data.initialState });
+        opciones.alNavegar({ url: destinoCompleto, title: data.title, mainHtml: data.mainHtml, initialState: data.initialState, desdePrefetch });
       }
-      return { ok: true, url: destino, status: res.status };
+      return { ok: true, url: destinoCompleto, status, desdePrefetch };
     } catch (err) {
       const errorObj = err instanceof Error ? err : new Error(String(err));
       reportarErrorMita({
@@ -103,5 +177,10 @@ export function crearNavegadorMita(opciones = {}) {
     }
   }
 
-  return { navegarA };
+  return {
+    navegarA,
+    precargarRuta,
+    limpiarPrefetch: () => cachePrefetch.clear(),
+    obtenerScrollGuardado: (ruta) => scrollPorRuta.get(normalizarDestino(ruta).split('#')[0]) ?? 0
+  };
 }

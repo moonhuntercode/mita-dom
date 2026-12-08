@@ -57,7 +57,7 @@ function generarReferenciaAPI() {
     {
       titulo: '⚡ 1. Hooks / Signals, Vue 3 DX y Reactividad Granular',
       resumen: 'Equivalente a `useState`, `useMemo`, `useEffect`, `useContext`, `untrack` y Vue 3 (`computed`, `watch`, `defineProps`, `defineEmits`, `provide`/`inject`, `v-model`) sin Virtual DOM.',
-      archivos: ['src/core/signals.js', 'src/core/vueDx.js', 'src/core/render.js', 'src/core/renderLista.js', 'src/core/resource.js', 'src/core/httpClient.js']
+      archivos: ['src/core/signals.js', 'src/core/signalsDag.js', 'src/core/domGranular.js', 'src/core/vueDx.js', 'src/core/render.js', 'src/core/renderLista.js', 'src/core/resource.js', 'src/core/httpClient.js', 'src/core/httpSwr.js']
     },
     {
       titulo: '🧬 2. Componentes Nativos, Ciclo de Vida, Control de Errores (errorHub) y Props/@defer',
@@ -67,7 +67,7 @@ function generarReferenciaAPI() {
     {
       titulo: '🌐 3. Async Graph (Solid 2.0), Data Router Maduro, Streaming SSR, Suspense e Islands',
       resumen: 'Promesas en el grafo reactivo, `live()` SSE, Optimistic Rollback, Data Router multi-modo (nested routes, loaders, actions, fetchers, cookies/sesiones HMAC, blocker), Streaming SSR (`ReadableStream`) y Suspense/Await.',
-      archivos: ['src/core/asyncGraph.js', 'src/core/dataRouter.js', 'src/core/router/ssrBridge.js', 'src/core/streamingSsr.js', 'src/core/ssrInfraYRealtime.js', 'src/core/ssr.js', 'src/core/router.js', 'src/core/mitaRouter.js']
+      archivos: ['src/core/asyncGraph.js', 'src/core/dataRouter.js', 'src/core/router/ssrBridge.js', 'src/core/hydrationCursor.js', 'src/core/ormBridge.js', 'src/core/expressKit.js', 'src/core/streamingSsr.js', 'src/core/ssrInfraYRealtime.js', 'src/core/ssr.js', 'src/core/router.js', 'src/core/mitaRouter.js']
     },
     {
       titulo: '🦀 4. Seguridad, Protección de Memoria (RustGuard) y Animaciones',

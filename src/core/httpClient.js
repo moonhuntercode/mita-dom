@@ -82,25 +82,43 @@ export function crearClienteHttpMita(config = {}) {
     };
 
     const ejecutar = (async () => {
+      const maxReintentos = Math.max(0, Math.min(5, Number(opciones.reintentos) || 0));
+      const backoffBaseMs = Math.max(20, Number(opciones.backoffBaseMs) || 150);
       let respuesta;
-      try {
-        respuesta = await fetchFn(urlFinal, {
-          method: metodo,
-          headers,
-          signal: opciones.signal,
-          body: opciones.cuerpo !== undefined
-            ? (typeof opciones.cuerpo === 'string' ? opciones.cuerpo : JSON.stringify(opciones.cuerpo))
-            : undefined
-        });
-      } catch (err) {
-        if (err && err.name === 'AbortError') throw err;
-        circuitoAbiertoHasta = Date.now() + esperaSinConexionMs;
-        const errorRed = Object.assign(
-          new Error(`Error de red al conectar con ${urlFinal}: ${err?.message || err}`),
-          { codigo: 'MITA_HTTP_NETWORK_ERROR', esRed: true, causa: err }
-        );
-        reportarErrorMita({ codigo: 'MITA_HTTP_NETWORK_ERROR', tipo: 'HTTP_ERROR', componente: 'httpClient', fase: metodo, error: errorRed });
-        throw errorRed;
+      let intento = 0;
+
+      while (true) {
+        try {
+          respuesta = await fetchFn(urlFinal, {
+            method: metodo,
+            headers,
+            signal: opciones.signal,
+            body: opciones.cuerpo !== undefined
+              ? (typeof opciones.cuerpo === 'string' ? opciones.cuerpo : JSON.stringify(opciones.cuerpo))
+              : undefined
+          });
+          const esTransitorio = respuesta.status === 502 || respuesta.status === 503 || respuesta.status === 504;
+          if (esTransitorio && intento < maxReintentos) {
+            intento += 1;
+            await new Promise((r) => setTimeout(r, backoffBaseMs * (2 ** (intento - 1))));
+            continue;
+          }
+          break;
+        } catch (err) {
+          if (err && err.name === 'AbortError') throw err;
+          if (intento < maxReintentos) {
+            intento += 1;
+            await new Promise((r) => setTimeout(r, backoffBaseMs * (2 ** (intento - 1))));
+            continue;
+          }
+          circuitoAbiertoHasta = Date.now() + esperaSinConexionMs;
+          const errorRed = Object.assign(
+            new Error(`Error de red al conectar con ${urlFinal}: ${err?.message || err}`),
+            { codigo: 'MITA_HTTP_NETWORK_ERROR', esRed: true, causa: err }
+          );
+          reportarErrorMita({ codigo: 'MITA_HTTP_NETWORK_ERROR', tipo: 'HTTP_ERROR', componente: 'httpClient', fase: metodo, error: errorRed });
+          throw errorRed;
+        }
       }
 
       circuitoAbiertoHasta = 0;
@@ -248,3 +266,5 @@ export function crearConsultaReactiva({
     }
   };
 }
+
+export { crearConsultaSWR } from './httpSwr.js';

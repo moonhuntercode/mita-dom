@@ -1,6 +1,38 @@
-# 📜 Changelog Consolidado de MitaDOM (hasta v2.10.0)
+# 📜 Changelog Consolidado de MitaDOM (hasta v2.11.0)
 
-> Auto-consolidado el `2026-12-07` desde `changelogs/*.md` mediante `npm run docs:auto`.
+> Auto-consolidado el `2026-12-08` desde `changelogs/*.md` mediante `npm run docs:auto`.
+
+---
+
+<!-- Fuente: changelogs/2026-12-07-v2.11.0.md -->
+# Changelog `v2.11.0` — DOM Granular Cero `innerHTML`, Signals Push-Pull DAG Glitch-Free, Hidratación Determinista, Routing Avanzado y Data Fetching SWR
+
+**Fecha (Bolivia):** `2026-12-07` · **Rama Git Flow:** `feat/v2.11.0-granular-dom-dag-signals-hydrate-routing` (local, sin push)
+
+---
+
+## Resumen de Novedades (Antes vs Después)
+
+### 1. Motor Granular Cero `innerHTML` e Isomorfismo SSR (`mita-dom/dom`)
+- **Antes (`v2.10.0`):** No existía helper `h()`, `DocumentFragment` ni saneamiento `setHTML`; `renderCondicional` y `MitaDevtoolsPanel` dependían de `innerHTML`.
+- **Después (`v2.11.0`):** Nuevo módulo `src/core/domGranular.js` (`h`, `fragmento`, `reemplazarHijos`, `actualizarTexto`, `montarRaiz`, `establecerHtmlSeguro`, `conAmbitoDom`, `crearArbolVNode`, `renderizarVNodeAString`). `renderCondicional` ahora acepta `Node | DocumentFragment` (usando `replaceChildren`) y `devtoolsPanel.js` usa **0 `innerHTML`**.
+
+### 2. Motor Reactivo Push-Pull DAG Glitch-Free (`mita-dom/dag`)
+- **Antes (`v2.10.0`):** `SignalDerivado` recalculaba en cada cambio del padre sin batching transaccional ni detección de ciclos DFS.
+- **Después (`v2.11.0`):** Nuevo módulo `src/core/signalsDag.js` (`signal` / `crearSenalDag`, `computed` / `crearComputadoDag`, `effect` / `crearEfectoDag`, `batch` / `agruparActualizaciones`, `programarMicrotarea`) con Push-Pull lazy, orden topológico sin glitches en diamantes, DFS 3 colores (`MITA_DAG_CYCLE_ERROR`), poda dinámica de dependencias `if` y corte temprano `Object.is`.
+
+### 3. Hidratación Determinista e Islas (`mita-dom/hydrate`)
+- **Antes (`v2.10.0`):** Hidratación basada en strings sin cursor de adopción de nodos SSR ni aislamiento por mismatch.
+- **Después (`v2.11.0`):** Nuevo módulo `src/core/hydrationCursor.js` (`marcarIslaSSR`, `hidratarConCursor`, `hidratarIslaDiferida`) adoptando nodos SSR existentes sin recrearlos, con recuperación aislada ante mismatch y estrategias `client:load`, `client:idle` y `client:visible`.
+
+### 4. Routing Híbrido Avanzado (`src/core/router/ssrBridge.js`)
+- Agregados **middlewares encadenados (`middlewares: [...]`)**, **prefetch con caché TTL (`precargarRuta`)**, **scroll restoration**, preservación de `#hash` y `customElements.upgrade()` automático.
+
+### 5. Data Fetching Resiliente con Backoff y SWR (`src/core/httpClient.js`)
+- Agregados **reintentos con backoff exponencial** (`reintentos`, `backoffBaseMs`) ante red/`502`/`503`/`504` y **`crearConsultaSWR`** con **mutación optimista y rollback automático**.
+
+## Pruebas Automáticas
+- Nueva suite integral `test/v211-dom-granular-dag-hydration-routing-swr.test.js` cubriendo las 5 áreas + casos borde XSS, diamantes glitch-free, ciclos DFS, mismatch de hidratación, prefetch/middlewares y rollback SWR.
 
 ---
 
@@ -101,6 +133,22 @@ Además de **P0**, esta release `v2.10.0` incluye todas las piezas clave de **P1
 - **✅ P3.1 (`src/core/renderLista.js`):** `renderizarLista` keyed en Light DOM preservando nodos y foco de `<input>`.
 - **✅ P3.2 (`src/core/guiaErrorElement.js` → `mita-dom/guia-error`):** componente educativo `<mita-guia-error>` (0 `<div>`, tree-shakeable) conectado al `errorHub`.
 - **🧪 6 suites nuevas:** `test/error-hub-y-extensiones.test.js`, `test/dx-verbosa-mita-element.test.js`, `test/http-client-resiliencia.test.js`, `test/router-modular-y-ssr-bridge.test.js`, `test/auditor-anti-adblocker.test.js` y `test/render-lista-keyed.test.js`.
+
+
+---
+
+## Ampliación Fullstack `v2.10.0` (2026-12-07) — ORM (`mita-dom/orm`), Node.js + Express 5 (`mita-dom/express`), Vite (`mita-dom/vite`) y Documentación Ordenada
+
+- **✅ `mita-dom/orm` (`src/core/ormBridge.js`):** `crearRepositorioOrmMita`, `crearAdaptadorSequelizeMita` y `crearAdaptadorPrismaMita` con driver Memoria integrado (tests en 0 ms), anti Mass-Assignment (`camposPermitidos`), unicidad (`409 MITA_ORM_CONFLICT`), validación (`400 MITA_ORM_VALIDATION`) y paginación.
+- **✅ `mita-dom/express` (`src/core/expressKit.js`):** `crearRouterCrudExpressMita`, `crearMiddlewareErroresExpressMita` y `crearHandlerPaginaHibridaExpressMita` (`/api/v1/page`).
+- **✅ `mita-dom/vite` (`src/plugins/vite.js`):** `mitaVitePlugin` con inyección automática de alias (`@shared`, `@styles`, etc.), HMR para `.html?raw` y auditoría Anti-AdBlocker en `transform`.
+- **✅ Documentación ordenada con 2 rutas separadas:**
+  - `docs/INDEX_MAESTRO_DOCUMENTACION.md` (mapa ordenado)
+  - `docs/aprende/GUIA_BREVE_KEYWORDS_MITA_DOM_2026-12-07.md` (qué hace cada keyword en 1 frase)
+  - `docs/aprende/EJEMPLOS_Y_CASOS_DE_USO_POR_KEYWORD_2026-12-07.md` (ejemplos y casos de uso en ruta separada)
+  - `docs/referencia/GUIA_COMPLETA_NODE_EXPRESS_ORM_Y_VITE_2026-12-07.md`
+  - `docs/referencia/AUDITORIA_INTEGRAL_MITA_DOM_V2_10_2026-12-07.md`
+- **🧪 Suite nueva:** `test/orm-express-vite.test.js` (`4/4 PASS`).
 
 ---
 

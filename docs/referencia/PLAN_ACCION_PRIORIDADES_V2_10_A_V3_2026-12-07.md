@@ -27,6 +27,7 @@ La auditoría del código real de `mita-dom v2.9.0` reveló **7 brechas estructu
 ## 2. Matriz de Prioridades (Orden Estricto de Ejecución: P0 → P1 → P2 → P3)
 
 ### 🔴 Prioridad P0 — Crítico / Bloqueante (`v2.10.0` · ✅ COMPLETADO `2026-12-07`)
+
 *Objetivo: Cero errores ciegos, cero falsos positivos de extensiones y trazabilidad completa en cada fallo.*
 
 | ID | Cambio a Implementar | Archivos Objetivo | Justificación Técnica (Por qué es P0) | Estado |
@@ -38,6 +39,7 @@ La auditoría del código real de `mita-dom v2.9.0` reveló **7 brechas estructu
 ---
 
 ### 🟠 Prioridad P1 — Alto Impacto DX, Sintaxis Clara y Data Fetching Real (`v2.10.0` – `v2.11.0` · Semana 2)
+
 *Objetivo: Reducir el boilerplate en `>= 60%`, unificar la sintaxis en el "Núcleo Dorado de 8 Primitivas" y blindar la capa HTTP.*
 
 | ID | Cambio a Implementar | Archivos Objetivo | Justificación Técnica (Por qué es P1) | Criterio de Aceptación |
@@ -50,6 +52,7 @@ La auditoría del código real de `mita-dom v2.9.0` reveló **7 brechas estructu
 ---
 
 ### 🟡 Prioridad P2 — Arquitectura Sostenible, Routing Modular y Guardia Anti-AdBlocker (`v2.11.0` · Semana 3)
+
 *Objetivo: Eliminar deuda técnica estructural (`1.624` líneas en un archivo), consolidar tipos y proteger la UI contra AdBlockers.*
 
 | ID | Cambio a Implementar | Archivos Objetivo | Justificación Técnica (Por qué es P2) | Criterio de Aceptación |
@@ -61,6 +64,7 @@ La auditoría del código real de `mita-dom v2.9.0` reveló **7 brechas estructu
 ---
 
 ### 🟢 Prioridad P3 — Madurez `v3.0.0`, UI/UX Educativa y Migración Real (`v3.0.0` · Semana 4)
+
 *Objetivo: Renderizado de listas sin pérdida de foco, experiencia educativa de primera clase y validación cuantitativa de KPIs en producción.*
 
 | ID | Cambio a Implementar | Archivos Objetivo | Justificación Técnica (Por qué es P3) | Criterio de Aceptación |
@@ -138,7 +142,6 @@ Ninguna mejora (`P0.1` a `P3.3`) se considera terminada si no deja trazabilidad 
 - **Referencia Automática de API:** [docs/referencia/AUTO_API_REFERENCIA.md](./AUTO_API_REFERENCIA.md)
 - **Bitácora Histórica de Errores:** [docs/referencia/BITACORA_ERRORES_Y_APRENDIZAJE_2026-11-22.md](./BITACORA_ERRORES_Y_APRENDIZAJE_2026-11-22.md)
 
-
 ---
 
 ## 7. Tablero Vivo de Seguimiento (`✅ Hecho` vs `❌ Pendiente` — Corte `2026-12-07`)
@@ -154,7 +157,12 @@ Ninguna mejora (`P0.1` a `P3.3`) se considera terminada si no deja trazabilidad 
 | **P1.2** | Evolución `mostrarSi` / `renderCondicional` (`claveDeRender`, selector CSS, Error Boundary `siFalla`) | **✅ Hecho (`v2.10.0`)** | `src/core/render.js` + `test/dx-verbosa-mita-element.test.js`. |
 | **P1.3** | `crearEstadoCalculado({ nombre, dependeDe, calcular })` + opción `validar` en estados | **✅ Hecho (`v2.10.0`)** | `src/core/signals.js` + `test/dx-verbosa-mita-element.test.js`. |
 | **P1.4** | Cliente HTTP Profesional (`mita-dom/http`: `crearClienteHttpMita`, JSON check, `AbortController`, circuit breaker) | **✅ Hecho (`v2.10.0`)** | `src/core/httpClient.js` + `test/http-client-resiliencia.test.js`. |
-| **P2.1** | Puente SSR Express (`crearNavegadorMita` en `src/core/router/ssrBridge.js`) + módulos nuevos `<= 300` líneas | **✅ Hecho (`v2.10.0`)** | `src/core/router/ssrBridge.js` + `test/router-modular-y-ssr-bridge.test.js` (`dataRouter.js` legacy queda para v3.0). |
+| **P2.1** | Puente SSR Express (`crearNavegadorMita` en `src/core/router/ssrBridge.js`) + módulos nuevos `<= 300` líneas | **✅ Hecho (`v2.10.0` + `v2.11.0`)** | Evolucionado en `v2.11.0` con middlewares encadenados, `precargarRuta` (prefetch TTL), scroll restoration y `customElements.upgrade`. |
+| **P4.1** | **Motor Granular Cero `innerHTML` e Isomorfismo SSR (`src/core/domGranular.js` + `mita-dom/dom`)** | **✅ Hecho (`v2.11.0`)** | `h()` (Browser DOM + Node SSR VNode), `fragmento()`, `reemplazarHijos()`, `actualizarTexto()`, `montarRaiz()`, `establecerHtmlSeguro()`, `renderCondicional` con nodos y `devtoolsPanel` con `0 innerHTML`. |
+| **P4.2** | **Motor Reactivo Push-Pull DAG Glitch-Free (`src/core/signalsDag.js` + `mita-dom/dag`)** | **✅ Hecho (`v2.11.0`)** | Push-Pull lazy, orden topológico en diamantes, DFS 3 colores (`MITA_DAG_CYCLE_ERROR`), poda dinámica `if`, corte temprano `Object.is`, `batch()` y `programarMicrotarea()`. |
+| **P4.3** | **Hidratación Determinista e Islas (`src/core/hydrationCursor.js` + `mita-dom/hydrate`)** | **✅ Hecho (`v2.11.0`)** | `marcarIslaSSR`, `hidratarConCursor` (adopta nodos SSR sin recrear + fallback aislado en mismatch) y `hidratarIslaDiferida` (`load`, `idle`, `visible`). |
+| **P4.4** | **Data Fetching Resiliente (`crearConsultaSWR` + Reintentos Backoff Exponencial en `mita-dom/http`)** | **✅ Hecho (`v2.11.0`)** | Stale-While-Revalidate + `mutarOptimista` con rollback automático ante error + backoff `502/503/504`. |
+| **P5.1** | **Core `< 5 KB gzip` (`mita-dom/core`), CI Benchmarks (`js-framework-benchmark`) y Compilador Vite opcional (`v3.0.0`)** | **🔜 Siguiente Fase (`v3.0.0`)** | Planificado tras validar `v2.11.0` en `busca-en-potosi` y `example-mita-spa-01-js`. |
 | **P2.2** | Auditor Anti-AdBlocker (`.ad-*`/`.ads-*`/`.sponsor-*`) y Geometría (`mita-dom/audit` + `npx mita audit`) | **✅ Hecho (`v2.10.0`)** | `src/core/adBlockGuard.js` + `bin/mita.js` + `test/auditor-anti-adblocker.test.js`. |
 | **P2.3** | Unificar `mita-dom.d.ts` duplicado con `types/index.d.ts` (1 sola fuente de verdad) | **✅ Hecho (`v2.10.0`)** | `mita-dom.d.ts` re-exporta `./types/index` (retiro de demos legacy queda para v3.0 semver major). |
 | **P3.1** | `renderizarLista` keyed en Light DOM (actualización diferencial sin perder foco de inputs) | **✅ Hecho (`v2.10.0`)** | `src/core/renderLista.js` + `test/render-lista-keyed.test.js`. |
