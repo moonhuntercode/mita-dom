@@ -85,6 +85,7 @@ function generarReferenciaAPI() {
         'src/utils/crudCategorias.js',
         'src/utils/uiModeracionYComunidad.js',
         'src/utils/fullstackYDevtools.js',
+        'src/core/betaLab.js',
         'src/core/devtoolsPanel.js',
         'src/core/telemetry.js',
         'src/core/versionCheck.js',

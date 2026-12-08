@@ -1,6 +1,6 @@
 {
     "name": "mita-dom",
-    "version": "2.11.1",
+    "version": "2.12.0",
     "homepage": "https://github.com/moonhuntercode/mita-dom#readme",
     "repository": {
         "type": "git",
@@ -33,6 +33,14 @@
         ".": {
             "types": "./types/index.d.ts",
             "default": "./dist/mita-dom.js"
+        },
+        "./core": {
+            "types": "./types/index.d.ts",
+            "default": "./dist/mita-core.js"
+        },
+        "./beta": {
+            "types": "./types/index.d.ts",
+            "default": "./src/core/betaLab.js"
         },
         "./signals": {
             "types": "./types/index.d.ts",
@@ -151,14 +159,15 @@
     "scripts": {
         "dev": "vite",
         "prebuild": "node scripts/auto-docs.js",
-        "build": "vite build",
+        "build": "vite build && node scripts/build-core.js",
         "docs:auto": "node scripts/auto-docs.js",
+        "qa:bot": "node scripts/mita-gap-bot.js",
         "test": "node --test --test-reporter=spec test/*.test.js",
         "test:vitest": "vitest run",
         "test:ui": "vitest --ui",
         "lint": "eslint .",
         "lint:css": "stylelint \"src/**/*.css\" --allow-empty-input",
-        "qa": "npm run docs:auto && npm run build && npm run lint && npm run lint:css && npm run test",
+        "qa": "npm run docs:auto && npm run build && npm run lint && npm run lint:css && npm run test && npm run qa:bot",
         "release:check": "npm run qa && npm pack --dry-run",
         "preview": "vite preview",
         "changelog": "node scripts/generar-changelog.js"

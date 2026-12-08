@@ -1,7 +1,7 @@
 {
-  "version": "2.11.1",
+  "version": "2.12.0",
   "fecha": "2026-12-08",
-  "totalSimbolos": 211,
+  "totalSimbolos": 216,
   "simbolos": [
     {
       "nombre": "$",
@@ -50,6 +50,12 @@
       "tipo": "function",
       "subpath": "mita-dom/audit",
       "resumen": "Audita un árbol DOM en ejecución (Navegador o JSDOM) para detectar clases bloqueables y elementos cuyo estilo computado "
+    },
+    {
+      "nombre": "auditarBrechasProyectoMita",
+      "tipo": "function",
+      "subpath": "mita-dom/beta",
+      "resumen": "🧪 [BETA] Motor puro del Bot Auditor de Brechas de MitaDOM. Analiza qué exports públicos faltan testear, qué exports car"
     },
     {
       "nombre": "auditarCodigoAntiAdBlocker",
@@ -658,6 +664,12 @@
       "resumen": "🩺 `Mita Doc Advisor`: Analiza la aplicación en vivo y aconseja al desarrollador qué está usando BIEN y qué debería corr"
     },
     {
+      "nombre": "ejecutarMiniBenchmarkDom",
+      "tipo": "function",
+      "subpath": "mita-dom/beta",
+      "resumen": "🧪 [BETA] Ejecuta un micro-benchmark reproducible estilo `krausest/js-framework-benchmark` midiendo creación de `filas` "
+    },
+    {
       "nombre": "ejecutarSuiteVerificacionMita",
       "tipo": "function",
       "subpath": "mita-dom/rust",
@@ -778,6 +790,12 @@
       "resumen": "Crea un nodo DOM nativo (en navegador) o un VNode isomórfico (en Node SSR / modo adopción). Inmune a XSS: todo texto hij"
     },
     {
+      "nombre": "habilitarPrefetchEnlaces",
+      "tipo": "function",
+      "subpath": "mita-dom",
+      "resumen": "Habilita prefetch predictivo en enlaces internos (`<a href=\"/...\">`) al pasar el puntero (`pointerenter`) o recibir foco"
+    },
+    {
       "nombre": "hidratarConCursor",
       "tipo": "function",
       "subpath": "mita-dom/hydrate",
@@ -800,6 +818,18 @@
       "tipo": "function",
       "subpath": "mita-dom/streaming",
       "resumen": "Orquestador oficial de **Hidratación por Estrategia** (`CSR` | `SSR` | `SSG` | `HYBRID` Islands). - **`CSR`**: monta la "
+    },
+    {
+      "nombre": "iniciarIslasAutomaticas",
+      "tipo": "function",
+      "subpath": "mita-dom/hydrate",
+      "resumen": "Escanea un contenedor buscando islas declarativas `[data-mita-isla][data-mita-modulo]` y ejecuta su carga diferida (`loa"
+    },
+    {
+      "nombre": "inspeccionarGrafoDag",
+      "tipo": "function",
+      "subpath": "mita-dom/beta",
+      "resumen": "🧪 [BETA] Inspecciona un mapa de nodos DAG (`signal` / `computed`) y devuelve su snapshot diagnóstico para depuración en"
     },
     {
       "nombre": "invalidarConsultaHidratada",

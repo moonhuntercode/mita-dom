@@ -113,4 +113,17 @@ Al ejecutar `npm run qa` por primera vez en `v2.11.0`, el gate automático atrap
 
 - **Multi-Realm DOM (`nodeType` vs `instanceof Node`):** En entornos con múltiples contextos globales (iframes o JSDOM), `instanceof Node` puede devolver `false` para elementos válidos de otro realm; verificar `typeof val.nodeType === 'number'` es seguro y estándar.
 - **Presupuesto Modular (`<= 300` líneas en `mita-dom`):** Regla arquitectónica verificada por test automático que evita archivos monolíticos difíciles de mantener.
-- **Git Flow Local (Sin Push Prematuro):** Trabajar en rama `feat/v2.11.0-...` con commits atómicos y QA al 100% permite revisar, probar y auditar antes de fusionar en `main` y publicar en NPM.
+- **Git Flow Local (Sin Push Prematuro):** Trabajar en rama `feat/...` con commits atómicos y QA al 100% permite revisar, probar y auditar antes de fusionar en `main` y publicar en NPM.
+
+---
+
+## 🚀 Extensión `v2.12.0`: Cómo Aplicar los Nuevos Keywords Estables y Beta
+
+1. **Retornar nodos directo desde `MitaElement.render()` (0 `innerHTML`):** retorna `h(...)` o `fragmento(...)` y el motor usa `replaceChildren()` automáticamente.
+2. **Islas automáticas con `iniciarIslasAutomaticas()`:** etiqueta tu HTML SSR con `data-mita-isla` + `data-mita-modulo` + `data-mita-hydrate="visible"` y deja que Mita haga `import()` diferido.
+3. **Prefetch instantáneo con `habilitarPrefetchEnlaces(nav)`:** precarga rutas al pasar el mouse (`pointerenter`) o navegar con teclado (`focusin`).
+4. **Paquete ultracompacto `mita-dom/core` (`< 5 KB gzip`):** importa desde `'mita-dom/core'` si solo necesitas DOM granular + DAG + Hidratación.
+5. **Investigar y auditar con `mita-dom/beta` + `npm run qa:bot`:** usa `inspeccionarGrafoDag()`, `ejecutarMiniBenchmarkDom()` y `npx mita audit:gaps` para comprobar qué falta testear o ejemplificar.
+
+👉 **Profundiza cada keyword por niveles (N1 → N5) con justificación y casos de uso:** [GUIA_INVESTIGACION_CASOS_DE_USO_Y_KEYWORDS_V2_12.md](./GUIA_INVESTIGACION_CASOS_DE_USO_Y_KEYWORDS_V2_12.md)
+

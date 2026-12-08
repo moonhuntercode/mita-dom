@@ -1198,7 +1198,63 @@ export function crearConsultaSWR<T = any>(opciones: {
   reintentos?: number;
 }): {
   estado: Signal<{ datos: T | null; cargando: boolean; revalidando: boolean; error: string | null; esStale: boolean; actualizadoEn: number }>;
-  revalidar(opts?: { forzar?: boolean }): Promise<T | null>;
-  mutarOptimista(aplicarOptimistaFn: (anterior: T | null) => T, mutacionRemotaFn: () => Promise<T | void>): Promise<{ ok: boolean; datos?: T | null; revertido?: boolean; error?: string | null }>;
-  limpiar(): void;
+  cargar(opcionesCarga?: { forzar?: boolean }): Promise<{ ok: boolean; datos: T | null; error?: string; desdeCache?: boolean }>;
+  revalidar(): Promise<{ ok: boolean; datos: T | null; error?: string; desdeCache?: boolean }>;
+  mutarOptimista(
+    valorOptimista: T | ((actual: T | null) => T),
+    confirmarFn: () => Promise<T | void>
+  ): Promise<{ ok: boolean; revertido: boolean; datos: T | null; error?: string }>;
+  invalidar(): void;
+  destruir(): void;
+};
+
+// === v2.12.0: Core < 5KB, Islas Automáticas, Prefetch Predictivo y Laboratorio Beta ===
+export function iniciarIslasAutomaticas(
+  registroModulos: Record<string, () => Promise<any>>,
+  opciones?: {
+    raiz?: Document | Element;
+    alHidratar?: (info: { nombre: string; modulo: string; estrategia: string; elemento: Element }) => void;
+    alFallar?: (err: Error, info: { nombre: string; modulo: string; elemento: Element }) => void;
+  }
+): { total: number; islas: Array<{ nombre: string; modulo: string; estrategia: string }>; limpiar(): void };
+
+export function habilitarPrefetchEnlaces(
+  navegador: { precargarRuta(destino: string): Promise<any> },
+  opciones?: { raiz?: Document | Element; selector?: string; ignorarAtributo?: string; alPrecargar?: (href: string) => void }
+): () => void;
+
+export function inspeccionarGrafoDag(
+  mapaNodos?: Record<string, any>
+): { total: number; senales: number; computados: number; nodos: Array<{ nombre: string; tipo: 'signal' | 'computed' | 'desconocido'; valor: any; esReactivo: boolean }> };
+
+export function ejecutarMiniBenchmarkDom(opciones: {
+  contenedor: Element;
+  filas?: number;
+  mutaciones?: number;
+  presupuestoMs?: number;
+}): { filas: number; mutaciones: number; crearMs: number; actualizarMs: number; swapMs: number; limpiarMs: number; totalMs: number; presupuestoMs: number; cumplePresupuesto: boolean };
+
+export function auditarBrechasProyectoMita(entrada: {
+  exportsPublicos: string[];
+  textoTests: string;
+  textoDocsAprende: string;
+  textoRoadmap: string;
+}): {
+  resumen: {
+    totalExports: number;
+    testeados: number;
+    sinTest: number;
+    coberturaTestsPct: number;
+    ejemplificados: number;
+    sinEjemplo: number;
+    coberturaEjemplosPct: number;
+    roadmapCumplidos: number;
+    roadmapEnBeta: number;
+    roadmapPendientes: number;
+    roadmapAvancePct: number;
+  };
+  faltanTestear: string[];
+  faltanEjemplos: string[];
+  roadmap: { cumplidos: string[]; enBeta: string[]; pendientes: string[] };
+  recomendaciones: string[];
 };

@@ -184,3 +184,45 @@ export function crearNavegadorMita(opciones = {}) {
     obtenerScrollGuardado: (ruta) => scrollPorRuta.get(normalizarDestino(ruta).split('#')[0]) ?? 0
   };
 }
+
+/**
+ * Habilita prefetch predictivo en enlaces internos (`<a href="/...">`) al pasar el puntero (`pointerenter`)
+ * o recibir foco de teclado (`focusin`), reutilizando `navegador.precargarRuta()`.
+ * @param {{ precargarRuta: (destino: string) => Promise<any> }} navegador Instancia devuelta por `crearNavegadorMita`
+ * @param {{ raiz?: Document | Element, selector?: string, ignorarAtributo?: string, alPrecargar?: (href: string) => void }} [opciones]
+ * @returns {() => void} Función de limpieza RAII para desconectar los listeners
+ */
+export function habilitarPrefetchEnlaces(navegador, opciones = {}) {
+  const raiz = opciones.raiz || (typeof document !== 'undefined' ? document : null);
+  if (!raiz || !navegador || typeof navegador.precargarRuta !== 'function') return () => {};
+
+  const selector = opciones.selector || 'a[href^="/"]';
+  const ignorarAttr = opciones.ignorarAtributo || 'data-mita-no-prefetch';
+  const enVuelo = new Set();
+
+  const dispararPrefetch = (ev) => {
+    const objetivo = /** @type {Element | null} */ (ev?.target);
+    const enlace = objetivo && typeof objetivo.closest === 'function' ? objetivo.closest(selector) : null;
+    if (!enlace || enlace.hasAttribute(ignorarAttr)) return;
+    const href = enlace.getAttribute('href') || '';
+    if (!href || href.startsWith('//') || href.startsWith('#') || enVuelo.has(href)) return;
+
+    enVuelo.add(href);
+    Promise.resolve(navegador.precargarRuta(href))
+      .then(() => {
+        if (typeof opciones.alPrecargar === 'function') opciones.alPrecargar(href);
+      })
+      .finally(() => {
+        enVuelo.delete(href);
+      });
+  };
+
+  raiz.addEventListener('pointerenter', dispararPrefetch, true);
+  raiz.addEventListener('focusin', dispararPrefetch, true);
+
+  return () => {
+    raiz.removeEventListener('pointerenter', dispararPrefetch, true);
+    raiz.removeEventListener('focusin', dispararPrefetch, true);
+    enVuelo.clear();
+  };
+}

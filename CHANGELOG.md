@@ -1,6 +1,105 @@
-# 📜 Changelog Consolidado de MitaDOM (hasta v2.11.1)
+# 📜 Changelog Consolidado de MitaDOM (hasta v2.12.0)
 
 > Auto-consolidado el `2026-12-08` desde `changelogs/*.md` mediante `npm run docs:auto`.
+
+---
+
+<!-- Fuente: changelogs/2026-12-08-v2.12.0.md -->
+# 🚀 Changelog `v2.12.0` (`2026-12-08`) — `mita-dom/core` (`< 5 KB gzip`), `MitaElement` Granular, Islas Automáticas, Prefetch Predictivo, Bot Auditor y `mita-dom/beta`
+
+**Versión:** `2.12.0` (MINOR 100% retrocompatible sobre `v2.11.1`)
+
+---
+
+## 🎯 Resumen Ejecutivo
+
+1. **⚡ `mita-dom/core` (`dist/mita-core.js` <= 5.00 KB gzip):** Sub-paquete ultracompacto autocontenido con DOM Granular (`0 innerHTML`), Push-Pull DAG Signals e Hidratación Determinista/Islas, validado en cada `npm run build` (`scripts/build-core.js`) y en la suite de tests.
+2. **🧱 `MitaElement.render()` soportando `Node | DocumentFragment`:** Ahora puedes retornar `h(...)` o `fragmento(...)` directamente desde `render()` y MitaDOM monta los nodos con `replaceChildren()` (**0 `innerHTML`**) manteniendo 100% retrocompatibilidad.
+3. **🏝️ `iniciarIslasAutomaticas(registroModulos, opciones)` (`mita-dom/hydrate`):** Auto-descubrimiento declarativo de `[data-mita-isla][data-mita-modulo]` con carga perezosa `import()` según `load`, `idle` o `visible` + limpieza RAII.
+4. **⚡ `habilitarPrefetchEnlaces(navegador, opciones)` (`src/core/router/ssrBridge.js`):** Prefetch predictivo sobre enlaces internos `<a href="/...">` al `pointerenter` o `focusin`, respetando `data-mita-no-prefetch`.
+5. **🤖 Bot Auditor de Brechas (`scripts/mita-gap-bot.js` + `npm run qa:bot` + `npx mita audit:gaps`):** Escanea automáticamente exports, tests, `docs/aprende/` y planes del roadmap generando `INFORME_BOT_BRECHAS_Y_PENDIENTES_AUTO.md` y `AUTO_BOT_BRECHAS.json`.
+6. **🧪 `mita-dom/beta` (`src/core/betaLab.js`):** Laboratorio beta para investigar y testear `inspeccionarGrafoDag()`, `ejecutarMiniBenchmarkDom()` y `auditarBrechasProyectoMita()`.
+7. **📚 Documentación Reorganizada por Niveles + Auditoría Exhaustiva:** Nueva `GUIA_INVESTIGACION_CASOS_DE_USO_Y_KEYWORDS_V2_12.md`, `AUDITORIA_PLANIFICACION_CUMPLIMIENTO_Y_PENDIENTES_V2_12.md` y `GUIA_PUBLICAR_NUEVA_VERSION_NPM_Y_GITHUB_2026-12-07.md` ampliada con `gh release create` + Glosario.
+
+---
+
+## 🔄 Antes vs Después (Copiable)
+
+### 1. `MitaElement.render()` sin `innerHTML`
+
+```js
+// ❌ Antes (re-parseaba HTML)
+class MiContador extends MitaElement {
+  render() {
+    this.innerHTML = `<button>Clic</button>`;
+  }
+}
+
+// ✅ Después (v2.12.0 — 0 innerHTML, nodos reales + Signal directo)
+import { MitaElement, h, signal } from 'mita-dom';
+
+class MiContador extends MitaElement {
+  alCrear() { this.cuenta = signal(0); }
+  render() {
+    return h('button', { type: 'button', onClick: () => this.cuenta.update((n) => n + 1) }, 'Clics: ', this.cuenta);
+  }
+}
+```
+
+### 2. Carga Diferida de Islas Declarativas
+
+```js
+// ❌ Antes (IntersectionObserver manual por cada isla)
+// ✅ Después (v2.12.0 — 1 línea declarativa)
+import { iniciarIslasAutomaticas } from 'mita-dom/hydrate';
+
+const islas = iniciarIslasAutomaticas({
+  buscador: () => import('./islas/buscador.js'),
+  mapa: () => import('./islas/mapa.js')
+});
+```
+
+### 3. Prefetch Predictivo en Navegación Híbrida
+
+```js
+// ✅ Después (v2.12.0)
+import { crearNavegadorMita, habilitarPrefetchEnlaces } from 'mita-dom';
+
+const nav = crearNavegadorMita({ endpointPagina: '/api/v1/page', prefetchTtlMs: 30000 });
+const detenerPrefetch = habilitarPrefetchEnlaces(nav);
+```
+
+### 4. Sub-paquete Ligero `< 5 KB gzip` + Beta Lab
+
+```js
+import { h, signal, computed, hidratarConCursor } from 'mita-dom/core';
+import { inspeccionarGrafoDag, ejecutarMiniBenchmarkDom } from 'mita-dom/beta';
+```
+
+---
+
+<!-- Fuente: changelogs/2026-12-08-v2.11.1.md -->
+# 📝 Changelog `v2.11.1` (`2026-12-08`) — Parche de Empaquetado, Sincronización Documental y Seguimiento Estratégico
+
+**Versión:** `2.11.1` (PATCH 100% retrocompatible sobre `v2.11.0`) · **NPM:** `mita-dom@2.11.1` (`latest`)
+
+---
+
+## 🎯 Qué Corrige y Consolida `v2.11.1`
+
+- **Sincronización de metadatos y artefactos auto-generados:** regeneración limpia de `CHANGELOG.md`, `docs/changelogs/CHANGELOG.md`, `docs/referencia/AUTO_API_REFERENCIA.md` (`43` módulos, `211` símbolos) y `docs/referencia/AUTO_INDICE_KEYWORDS.json`.
+- **Seguimiento estratégico oficial:** inclusión de `docs/referencia/PLAN_MAESTRO_ESTRATEGICO_V2_11_A_V3_2026-12-08.md` y actualización de `README.md` + `docs/INDEX_MAESTRO_DOCUMENTACION.md` en el paquete publicado en NPM.
+- **Verificación de calidad completa:** `123/123` tests PASS (`0` errores ESLint/Stylelint) y verificación de tarball NPM (`158` archivos).
+
+---
+
+## 🔄 Antes vs Después
+
+### Antes (`v2.11.0`)
+- El paquete `2.11.0` se publicó antes del commit documental `1790793` (`PLAN_MAESTRO_ESTRATEGICO_V2_11_A_V3_2026-12-08.md`, `README.md` e índice maestro actualizados).
+
+### Después (`v2.11.1`)
+- `npm install mita-dom@2.11.1` incluye los 43 módulos, los 211 símbolos auto-documentados, las guías `v2.11`, el tutorial práctico y el tablero estratégico en el tarball oficial.
 
 ---
 

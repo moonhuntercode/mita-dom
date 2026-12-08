@@ -1,10 +1,10 @@
-# 🤖 Referencia de API Auto-Generada — MitaDOM v2.11.1
+# 🤖 Referencia de API Auto-Generada — MitaDOM v2.12.0
 
-- **Versión:** `v2.11.1`
+- **Versión:** `v2.12.0`
 - **Fecha de Auto-Generación:** `2026-12-08`
 - **Comando:** `npm run docs:auto` (`scripts/auto-docs.js`)
 - **Referencia Modular Estilo `react.dev/reference`:** `docs/referencia/REF_OVERVIEW_MITADOM.md`
-- **Total de Símbolos Públicos Indexados:** `211`
+- **Total de Símbolos Públicos Indexados:** `216`
 
 > Este documento se regenera automáticamente leyendo los `export` y JSDoc reales de `src/` y está verificado al 100% por `test/docs-cobertura-api.test.js`.
 
@@ -20,6 +20,7 @@
 | `ALTERNATIVAS_ANTI_ADBLOCK` | `const` | `mita-dom/audit` | Símbolo público exportado por el núcleo de MitaDOM. |
 | `aplicarETagAResponse` | `function` | `mita-dom/ssr-pro` | Aplica `ETag` a un `Response` y devuelve **`304 Not Modified`** (0 bytes de body) si coincide `If-None-Match`. |
 | `auditarAntiAdBlocker` | `function` | `mita-dom/audit` | Audita un árbol DOM en ejecución (Navegador o JSDOM) para detectar clases bloqueables y elementos cuyo estilo computado  |
+| `auditarBrechasProyectoMita` | `function` | `mita-dom/beta` | 🧪 [BETA] Motor puro del Bot Auditor de Brechas de MitaDOM. Analiza qué exports públicos faltan testear, qué exports car |
 | `auditarCodigoAntiAdBlocker` | `function` | `mita-dom/audit` | Escanea código fuente (HTML, JS o CSS) buscando clases CSS propensas a bloqueo por AdBlockers. |
 | `auditarHistorial$` | `function` | `mita-dom` | Símbolo público exportado por el núcleo de MitaDOM. |
 | `batch` | `const` | `mita-dom/dag` | Símbolo público exportado por el núcleo de MitaDOM. |
@@ -121,6 +122,7 @@
 | `effect` | `const` | `mita-dom/dag` | Símbolo público exportado por el núcleo de MitaDOM. |
 | `ejecutarCicloDeRuta` | `function` | `mita-dom/router` | Ejecuta middlewares + action (si aplica) + loaders en paralelo para una URL dada. Reutilizado tanto por el Data Router d |
 | `ejecutarConsejeroMitaDoc` | `function` | `mita-dom/devtools` | 🩺 `Mita Doc Advisor`: Analiza la aplicación en vivo y aconseja al desarrollador qué está usando BIEN y qué debería corr |
+| `ejecutarMiniBenchmarkDom` | `function` | `mita-dom/beta` | 🧪 [BETA] Ejecuta un micro-benchmark reproducible estilo `krausest/js-framework-benchmark` midiendo creación de `filas`  |
 | `ejecutarSuiteVerificacionMita` | `function` | `mita-dom/rust` | 🧪 Suite Automática de Auto-Verificación de Mita-DOM (Ejecutable en Browser y en Node Tests). Verifica las garantías tip |
 | `eliminarEstadoCompartido` | `function` | `mita-dom/signals` | 🧹 Elimina un Estado Compartido del registro y limpia sus suscriptores. Útil en tests o al cerrar sesión administrativa. |
 | `emitirDiagnosticoAgente` | `function` | `mita-dom/async` | 🤖 Emite un diagnóstico estructurado legible tanto por desarrolladores como por Agentes IA. |
@@ -141,10 +143,13 @@
 | `generarLinksPrefetch` | `function` | `mita-dom/ssr-pro` | Genera etiquetas `<link rel="prefetch">` y `<link rel="modulepreload">` para rutas futuras. |
 | `generarRuta` | `function` | `mita-dom/router` | Genera una URL concreta rellenando `:param`, `:param?` y `*` splat (`generatePath`). |
 | `h` | `function` | `mita-dom/dom` | Crea un nodo DOM nativo (en navegador) o un VNode isomórfico (en Node SSR / modo adopción). Inmune a XSS: todo texto hij |
+| `habilitarPrefetchEnlaces` | `function` | `mita-dom` | Habilita prefetch predictivo en enlaces internos (`<a href="/...">`) al pasar el puntero (`pointerenter`) o recibir foco |
 | `hidratarConCursor` | `function` | `mita-dom/hydrate` | Hidrata un contenedor SSR adoptando los nodos DOM existentes mediante Cursor Determinista. Si detecta un mismatch estruc |
 | `hidratarConsultaUnaVez` | `function` | `mita-dom/streaming` | Patrón **"Queries Render Once"** (adoptar datos SSR sin doble `fetch` en hidratación). - Si el servidor ya serializó la  |
 | `hidratarIslaDiferida` | `function` | `mita-dom/hydrate` | Hidrata una isla de forma diferida según su estrategia (`load`, `idle`, `visible`). |
 | `hidratarSegunEstrategia` | `function` | `mita-dom/streaming` | Orquestador oficial de **Hidratación por Estrategia** (`CSR` \| `SSR` \| `SSG` \| `HYBRID` Islands). - **`CSR`**: monta la  |
+| `iniciarIslasAutomaticas` | `function` | `mita-dom/hydrate` | Escanea un contenedor buscando islas declarativas `[data-mita-isla][data-mita-modulo]` y ejecuta su carga diferida (`loa |
+| `inspeccionarGrafoDag` | `function` | `mita-dom/beta` | 🧪 [BETA] Inspecciona un mapa de nodos DAG (`signal` / `computed`) y devuelve su snapshot diagnóstico para depuración en |
 | `invalidarConsultaHidratada` | `function` | `mita-dom/streaming` | Invalida una consulta cacheada tras una mutación (ej. `signIn`, `signOut`, creación de pedido). |
 | `invalidarTodasLasConsultasHidratadas` | `function` | `mita-dom/streaming` | Invalida TODAS las consultas hidratadas (útil al iniciar o cerrar sesión para refrescar `<Header>` y rutas protegidas). |
 | `inyectar` | `function` | `mita-dom/vue-dx` | Inyecta un valor provisto previamente por un ancestro o módulo raíz (`inject()` de Vue 3). |
@@ -257,8 +262,8 @@
 | 2. | `src/core/propsYDefer.js` | `obtenerUrlImagenCientifico`, `CIENTIFICOS_DEMO`, `pasarPropsAElemento`, `leerPropsDeElemento`, `renderizarVistaDiferida`, `crearFormularioReactivoConSignals` |
 | 3. | `src/core/asyncGraph.js` | `CATALOGO_DIAGNOSTICOS_AGENTE`, `emitirDiagnosticoAgente`, `obtenerDiagnosticosAgente`, `limpiarDiagnosticosAgente`, `crearMemoAsincrono`, `crearEstadoVinculado`, `crearEstadoOptimistaConRollback`, `crearFuncionServidor`, `crearFuncionServidorEnVivo`, `ESTRATEGIAS_RENDER_MITA`, `definirEstrategiaRenderRuta`, `cambiarEstrategiaRender`, `obtenerMapaEstrategiasRender` |
 | 3. | `src/core/dataRouter.js` | `parsearRuta`, `resolverRuta`, `crearSearchParams`, `generarRuta`, `matchRuta`, `matchRutas`, `redirigir`, `respuestaDatos`, `crearErrorDeRuta`, `esErrorDeRuta`, `crearContextoRouter`, `crearCookie`, `crearAlmacenSesionCookie`, `crearAlmacenSesionMemoria`, `ejecutarCicloDeRuta`, `crearRouterDatos`, `crearRouterMemoria`, `crearRouterNavegador`, `crearRouterHash`, `crearManejadorEstatico`, `montarRouterEnContenedor`, `crearStubRutas`, `validarSiguienteRutaSegura`, `crearGuardiaTresCapas` |
-| 3. | `src/core/router/ssrBridge.js` | `crearNavegadorMita` |
-| 3. | `src/core/hydrationCursor.js` | `marcarIslaSSR`, `hidratarConCursor`, `hidratarIslaDiferida` |
+| 3. | `src/core/router/ssrBridge.js` | `crearNavegadorMita`, `habilitarPrefetchEnlaces` |
+| 3. | `src/core/hydrationCursor.js` | `marcarIslaSSR`, `hidratarConCursor`, `hidratarIslaDiferida`, `iniciarIslasAutomaticas` |
 | 3. | `src/core/ormBridge.js` | `crearAdaptadorSequelizeMita`, `crearAdaptadorPrismaMita`, `crearRepositorioOrmMita` |
 | 3. | `src/core/expressKit.js` | `crearRouterCrudExpressMita`, `crearMiddlewareErroresExpressMita`, `crearHandlerPaginaHibridaExpressMita` |
 | 3. | `src/core/streamingSsr.js` | `escaparJsonParaHtml`, `esperarDatos`, `crearLimiteSuspense`, `diferirEnStream`, `esFragmentoStream`, `renderizarStreamSSR`, `leerStreamComoTexto`, `crearHeadPorPeticion`, `crearManejadorPeticionSSR`, `crearMiddlewareExpressSSR`, `leerDatosHidratacion`, `hidratarConsultaUnaVez`, `invalidarConsultaHidratada`, `invalidarTodasLasConsultasHidratadas`, `hidratarSegunEstrategia` |
@@ -279,6 +284,7 @@
 | 5. | `src/utils/crudCategorias.js` | `crearControladorCrudCategorias`, `crearControladorEstrategiaPorVista`, `crearGestorGamificacionLectura` |
 | 5. | `src/utils/uiModeracionYComunidad.js` | `obtenerHuellaDispositivoLocal`, `crearControladorPaginacion`, `crearFetcherConCacheYEstados`, `crearGestorPerfilesYDispositivo`, `crearControladorSalaChatYGrupos`, `crearSistemaModeracionAnuncios` |
 | 5. | `src/utils/fullstackYDevtools.js` | `crearControladorFetchingPorModo`, `crearAccionServidorIsomorfica`, `ejecutarConsejeroMitaDoc`, `calcularRecomendacionSemVer`, `PALETAS_COLORES_MITA`, `crearGestorTemaYAnimacionNavegacion`, `crearGestorBitacoraPorHora` |
+| 5. | `src/core/betaLab.js` | `inspeccionarGrafoDag`, `ejecutarMiniBenchmarkDom`, `auditarBrechasProyectoMita` |
 | 5. | `src/core/devtoolsPanel.js` | `crearSnapshotDevtools`, `MitaDevtoolsPanel`, `montarDevtoolsMita` |
 | 5. | `src/core/telemetry.js` | `telemetry`, `enableAIDevMode` |
 | 5. | `src/core/versionCheck.js` | `checkMitaDomVersion` |
@@ -1070,6 +1076,13 @@ Crea un navegador híbrido SSR+SPA avanzado, configurable y testeable.
 - `@param {(destino: string, error: Error) => void} [opciones.alFallarNavegacion]`
 - `@param {typeof fetch} [opciones.fetchImpl]`
 
+#### `function habilitarPrefetchEnlaces(navegador, opciones = {})`
+
+Habilita prefetch predictivo en enlaces internos (`<a href="/...">`) al pasar el puntero (`pointerenter`) o recibir foco de teclado (`focusin`), reutilizando `navegador.precargarRuta()`.
+- `@param {{ precargarRuta: (destino: string) => Promise<any> }} navegador Instancia devuelta por `crearNavegadorMita``
+- `@param {{ raiz?: Document | Element, selector?: string, ignorarAtributo?: string, alPrecargar?: (href: string) => void }} [opciones]`
+- `@returns {() => void} Función de limpieza RAII para desconectar los listeners`
+
 ### 📦 Módulo `src/core/hydrationCursor.js`
 
 #### `function marcarIslaSSR(nombreIsla, estrategia = 'load', props = {}, ...contenido)`
@@ -1095,6 +1108,13 @@ Hidrata una isla de forma diferida según su estrategia (`load`, `idle`, `visibl
 - `@param {() => void | Promise<void>} cargadorFn`
 - `@param {'load' | 'idle' | 'visible'} [estrategia='load']`
 - `@returns {() => void} Función para cancelar antes de que dispare`
+
+#### `function iniciarIslasAutomaticas(registroModulos = {}, opciones = {})`
+
+Escanea un contenedor buscando islas declarativas `[data-mita-isla][data-mita-modulo]` y ejecuta su carga diferida (`load`, `idle`, `visible`) mediante `import()` perezoso.
+- `@param {Record<string, () => Promise<any>>} registroModulos Mapa `{ nombreModulo: () => import('./isla.js') }``
+- `@param {{ raiz?: Document | Element, alHidratar?: (info: { nombre: string, modulo: string, estrategia: string, elemento: Element }) => void, alFallar?: (err: Error, info: { nombre: string, modulo: string, elemento: Element }) => void }} [opciones]`
+- `@returns {{ total: number, islas: Array<{ nombre: string, modulo: string, estrategia: string }>, limpiar: () => void }}`
 
 ### 📦 Módulo `src/core/ormBridge.js`
 
@@ -1691,6 +1711,26 @@ Símbolo público exportado por el núcleo de MitaDOM.
 #### `function crearGestorBitacoraPorHora(opciones = {})`
 
 🕒 Gestor de Changelogs Combinados, Versiones y Copias por Hora (Hourly Snapshots & Checklists) para la sección `/blog` y auditoría de entregas.
+
+### 📦 Módulo `src/core/betaLab.js`
+
+#### `function inspeccionarGrafoDag(mapaNodos = {})`
+
+🧪 [BETA] Inspecciona un mapa de nodos DAG (`signal` / `computed`) y devuelve su snapshot diagnóstico para depuración en consola o futuro visor visual dentro de `<mita-devtools>`.
+- `@param {Record<string, any>} mapaNodos Diccionario `{ nombreNodo: signalOComputado }``
+- `@returns {{ total: number, senales: number, computados: number, nodos: Array<{ nombre: string, tipo: 'signal' | 'computed' | 'desconocido', valor: any, esReactivo: boolean }> }}`
+
+#### `function ejecutarMiniBenchmarkDom(opciones)`
+
+🧪 [BETA] Ejecuta un micro-benchmark reproducible estilo `krausest/js-framework-benchmark` midiendo creación de `filas` con `h()` + `fragmento()`, mutación granular de `TextNode`, intercambio de nodos (swap) y limpieza final sin usar `innerHTML`.
+- `@param {{ contenedor: Element, filas?: number, mutaciones?: number, presupuestoMs?: number }} opciones`
+- `@returns {{ filas: number, mutaciones: number, crearMs: number, actualizarMs: number, swapMs: number, limpiarMs: number, totalMs: number, cumplePresupuesto: boolean, presupuestoMs: number }}`
+
+#### `function auditarBrechasProyectoMita(entrada)`
+
+🧪 [BETA] Motor puro del Bot Auditor de Brechas de MitaDOM. Analiza qué exports públicos faltan testear, qué exports carecen de ejemplo educativo y cuál es el porcentaje real de cumplimiento del Roadmap (`✅`, `🧪`, `❌`). resumen: { totalExports: number, testeados: number, sinTest: number, coberturaTestsPct: number, ejemplificados: number, sinEjemplo: number, coberturaEjemplosPct: number, roadmapCumplidos: number, roadmapEnBeta: number, roadmapPendientes: number, roadmapAvancePct: number }, faltanTestear: string[], faltanEjemplos: string[], roadmap: { cumplidos: string[], enBeta: string[], pendientes: string[] }, recomendaciones: string[] }}
+- `@param {{ exportsPublicos: string[], textoTests: string, textoDocsAprende: string, textoRoadmap: string }} entrada`
+- `@returns {{`
 
 ### 📦 Módulo `src/core/devtoolsPanel.js`
 

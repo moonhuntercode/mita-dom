@@ -481,11 +481,36 @@ export class MitaElement extends HTMLElement {
       `;
     };
 
+    const aplicarResultadoRender = (salida) => {
+      if (salida === undefined || salida === null) return;
+      if (typeof salida === 'object' && typeof salida.nodeType === 'number') {
+        if (typeof this.replaceChildren === 'function') {
+          this.replaceChildren(salida);
+        } else {
+          super.innerHTML = '';
+          this.appendChild(salida);
+        }
+        return;
+      }
+      if (Array.isArray(salida) && salida.every((item) => item && typeof item === 'object' && typeof item.nodeType === 'number')) {
+        if (typeof this.replaceChildren === 'function') {
+          this.replaceChildren(...salida);
+        } else {
+          super.innerHTML = '';
+          salida.forEach((n) => this.appendChild(n));
+        }
+      }
+    };
+
     if (result instanceof Promise) {
-      result.then(([err]) => handleErr(err));
+      result.then(([err, val]) => {
+        if (err) return handleErr(err);
+        aplicarResultadoRender(val);
+      });
     } else {
-      const [err] = result;
-      handleErr(err);
+      const [err, val] = result;
+      if (err) handleErr(err);
+      else aplicarResultadoRender(val);
     }
   }
 

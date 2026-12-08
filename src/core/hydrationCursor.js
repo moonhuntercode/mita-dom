@@ -218,3 +218,69 @@ export function hidratarIslaDiferida(elemento, cargadorFn, estrategia = 'load') 
   ejecutar();
   return () => { cancelado = true; };
 }
+
+/**
+ * Escanea un contenedor buscando islas declarativas `[data-mita-isla][data-mita-modulo]`
+ * y ejecuta su carga diferida (`load`, `idle`, `visible`) mediante `import()` perezoso.
+ * @param {Record<string, () => Promise<any>>} registroModulos Mapa `{ nombreModulo: () => import('./isla.js') }`
+ * @param {{ raiz?: Document | Element, alHidratar?: (info: { nombre: string, modulo: string, estrategia: string, elemento: Element }) => void, alFallar?: (err: Error, info: { nombre: string, modulo: string, elemento: Element }) => void }} [opciones]
+ * @returns {{ total: number, islas: Array<{ nombre: string, modulo: string, estrategia: string }>, limpiar: () => void }}
+ */
+export function iniciarIslasAutomaticas(registroModulos = {}, opciones = {}) {
+  const raiz = opciones.raiz || (typeof document !== 'undefined' ? document : null);
+  if (!raiz || typeof raiz.querySelectorAll !== 'function') {
+    return { total: 0, islas: [], limpiar: () => {} };
+  }
+
+  const nodos = Array.from(raiz.querySelectorAll('[data-mita-isla][data-mita-modulo]'));
+  const canceladores = [];
+  const islas = [];
+
+  for (const elemento of nodos) {
+    if (elemento.getAttribute('data-mita-hydrated') === 'true') continue;
+    const nombre = elemento.getAttribute('data-mita-isla') || 'isla';
+    const modulo = elemento.getAttribute('data-mita-modulo') || '';
+    const estrategiaRaw = elemento.getAttribute('data-mita-hydrate') || elemento.getAttribute('mita-client') || 'load';
+    /** @type {'load' | 'idle' | 'visible'} */
+    const estrategia = estrategiaRaw === 'idle' || estrategiaRaw === 'visible' ? estrategiaRaw : 'load';
+    const cargador = registroModulos[modulo];
+    if (typeof cargador !== 'function') continue;
+
+    islas.push({ nombre, modulo, estrategia });
+
+    const cancelar = hidratarIslaDiferida(elemento, async () => {
+      try {
+        const mod = await cargador();
+        const inicializar = typeof mod === 'function'
+          ? mod
+          : typeof mod?.default === 'function'
+            ? mod.default
+            : typeof mod?.hidratar === 'function'
+              ? mod.hidratar
+              : null;
+        if (inicializar) await inicializar(elemento);
+        if (typeof opciones.alHidratar === 'function') {
+          opciones.alHidratar({ nombre, modulo, estrategia, elemento });
+        }
+      } catch (err) {
+        const errorObj = err instanceof Error ? err : new Error(String(err));
+        if (typeof opciones.alFallar === 'function') {
+          opciones.alFallar(errorObj, { nombre, modulo, estrategia, elemento });
+        }
+      }
+    }, estrategia);
+
+    canceladores.push(cancelar);
+  }
+
+  return {
+    total: islas.length,
+    islas,
+    limpiar: () => {
+      while (canceladores.length > 0) {
+        const fn = canceladores.pop();
+        if (typeof fn === 'function') fn();
+      }
+    }
+  };
+}

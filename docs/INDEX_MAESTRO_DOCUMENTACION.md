@@ -1,4 +1,4 @@
-# 🗺️ Índice Maestro Ordenado de la Documentación — `mita-dom v2.11.0`
+# 🗺️ Índice Maestro Ordenado por Niveles y Responsabilidades — `mita-dom v2.12.0`
 
 **Última reorganización:** `2026-12-08 (-04:00, Bolivia)`  
 **Objetivo:** Poner orden total a toda la documentación de `mita-dom` con una ruta clara según tu objetivo (aprender rápido, consultar keywords, ver ejemplos por caso de uso, integrar Node/Express/ORM/Vite o publicar versiones).
@@ -9,6 +9,7 @@
 
 | Orden | Guía | Qué Aprendes |
 | :-: | :--- | :--- |
+| **0** | [🔬 Guía de Investigación, Casos de Uso y Justificación de CADA Keyword (`v2.11 → v2.12`)](./aprende/GUIA_INVESTIGACION_CASOS_DE_USO_Y_KEYWORDS_V2_12.md) | Organizada en **5 Niveles (N1 → N5)**: para qué sirve cada keyword nuevo, qué falla evita, ejemplos y glosario. |
 | **1** | [🧱 Guía Completa `v2.11.0`: Cero `innerHTML`, DAG Signals, Hidratación, Routing Prefetch y SWR](./aprende/DOM_GRANULAR_SIGNALS_DAG_HIDRATACION_ROUTING_Y_FETCHING_V2_11.md) | `mita-dom/dom`, `mita-dom/dag`, `mita-dom/hydrate`, `crearConsultaSWR`, `crearNavegadorMita` avanzado + Glosario completo. |
 | **2** | [🎓 Tutorial Práctico `v2.11.0`: Mejoras de Hoy Paso a Paso + Cómo se Reparó Cada Fallo QA](./aprende/TUTORIAL_PRACTICO_V2_11_HOY_DOM_DAG_HIDRATACION_SWR.md) | Construye un módulo completo sin `innerHTML` y entiende los 3 fallos QA resueltos hoy. |
 | **3** | [⏱️ Guía en 15 Minutos](./aprende/GUIA_EN_15_MINUTOS_MITA_DOM_2026-12-07.md) | De `npm install` a tu primera app Light DOM reactiva con `errorHub`. |
@@ -50,6 +51,8 @@
 
 ## 5. 🔍 Auditoría, Plan Priorizado y Publicación
 
+- [📋 Auditoría Exhaustiva de Planificación (`✅ Cumplido` vs `🧪 Beta` vs `❌ Pendiente` + Plan de Laboratorios)](./referencia/AUDITORIA_PLANIFICACION_CUMPLIMIENTO_Y_PENDIENTES_V2_12.md)
+- [🤖 Informe Automático del Bot Auditor de Brechas (Tests, Ejemplos y Roadmap)](./referencia/INFORME_BOT_BRECHAS_Y_PENDIENTES_AUTO.md)
 - [🧭 Plan Maestro Estratégico y Seguimiento `✅ Hecho vs 🔜 Pendiente` (`v2.11 → v3.0`)](./referencia/PLAN_MAESTRO_ESTRATEGICO_V2_11_A_V3_2026-12-08.md)
 - [🔍 Auditoría Integral `mita-dom v2.10.0` (Qué Faltaba, Mejoras y Fallas)](./referencia/AUDITORIA_INTEGRAL_MITA_DOM_V2_10_2026-12-07.md)
 - [🗺️ Plan de Acción Priorizado `P0–P5` + Tablero `✅/❌` + KPIs](./referencia/PLAN_ACCION_PRIORIDADES_V2_10_A_V3_2026-12-07.md)

@@ -63,9 +63,15 @@ export {
 export {
   marcarIslaSSR,
   hidratarConCursor,
-  hidratarIslaDiferida
+  hidratarIslaDiferida,
+  iniciarIslasAutomaticas
 } from './core/hydrationCursor.js';
-export { crearNavegadorMita } from './core/router/ssrBridge.js';
+export { crearNavegadorMita, habilitarPrefetchEnlaces } from './core/router/ssrBridge.js';
+export {
+  inspeccionarGrafoDag,
+  ejecutarMiniBenchmarkDom,
+  auditarBrechasProyectoMita
+} from './core/betaLab.js';
 export {
   ALTERNATIVAS_ANTI_ADBLOCK,
   REGEX_CLASES_BLOQUEABLES_ADBLOCK,
