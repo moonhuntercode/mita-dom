@@ -1,6 +1,6 @@
-# 🤖 Referencia de API Auto-Generada — MitaDOM v2.11.0
+# 🤖 Referencia de API Auto-Generada — MitaDOM v2.11.1
 
-- **Versión:** `v2.11.0`
+- **Versión:** `v2.11.1`
 - **Fecha de Auto-Generación:** `2026-12-08`
 - **Comando:** `npm run docs:auto` (`scripts/auto-docs.js`)
 - **Referencia Modular Estilo `react.dev/reference`:** `docs/referencia/REF_OVERVIEW_MITADOM.md`

@@ -1,4 +1,4 @@
-# 📜 Changelog Consolidado de MitaDOM (hasta v2.11.0)
+# 📜 Changelog Consolidado de MitaDOM (hasta v2.11.1)
 
 > Auto-consolidado el `2026-12-08` desde `changelogs/*.md` mediante `npm run docs:auto`.
 
